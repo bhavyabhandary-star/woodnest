@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* WoodNest design tokens (docs/01-design-tokens.md) */
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-alt: #f3ede4;
+  --ink: #1f1b16;
+  --ink-muted: #6b6259;
+  --border: #e7dfd4;
+  --primary: #5b3a29;
+  --primary-hover: #472d20;
+  --accent: #c8a27a;
+  --sage: #7a8b6f;
+  --success: #2f7d4f;
+  --warning: #b7791f;
+  --danger: #b3261e;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-sage: var(--sage);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --radius-card: 12px;
+  --shadow-card: 0 1px 2px rgb(31 27 22 / 0.06), 0 4px 12px rgb(31 27 22 / 0.04);
+  --shadow-pop: 0 8px 24px rgb(31 27 22 / 0.12);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

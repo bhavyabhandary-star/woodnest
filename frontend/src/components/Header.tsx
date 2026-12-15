@@ -1,0 +1,94 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useAuth } from "./AuthProvider";
+import { ROOMS } from "@/lib/format";
+
+export function Header() {
+  const { user, cartCount, logout, loading } = useAuth();
+  const router = useRouter();
+  const [q, setQ] = useState("");
+  const [menu, setMenu] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
+      <div className="mx-auto flex max-w-[1200px] items-center gap-4 px-4 py-3 md:px-6">
+        <Link href="/" className="font-display text-2xl font-semibold text-primary">
+          WoodNest
+        </Link>
+        <nav className="hidden items-center gap-4 text-sm md:flex">
+          <Link href="/products" className="hover:text-primary">Shop all</Link>
+          {ROOMS.map((r) => (
+            <Link key={r.value} href={`/rooms/${r.slug}`} className="text-muted hover:text-primary">
+              {r.label}
+            </Link>
+          ))}
+        </nav>
+        <form
+          className="ml-auto hidden flex-1 md:block md:max-w-xs"
+          onSubmit={(e) => {
+            e.preventDefault();
+            router.push(`/products?q=${encodeURIComponent(q.trim())}`);
+          }}
+        >
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search sofas, beds, teak…"
+            aria-label="Search products"
+            className="w-full rounded-full border border-line bg-surface px-4 py-2 text-sm focus:border-accent focus:outline-none"
+          />
+        </form>
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <Link href="/cart" className="relative rounded-full px-3 py-2 text-sm hover:bg-surface-alt" aria-label={`Cart, ${cartCount} items`}>
+            Cart
+            {cartCount > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-semibold text-white">
+                {cartCount}
+              </span>
+            )}
+          </Link>
+          {loading ? null : user ? (
+            <div className="relative">
+              <button onClick={() => setMenu((m) => !m)} className="rounded-full px-3 py-2 text-sm hover:bg-surface-alt" aria-expanded={menu}>
+                Hi, {user.name.split(" ")[0]} ▾
+              </button>
+              {menu && (
+                <div className="absolute right-0 mt-2 w-48 overflow-hidden rounded-xl border border-line bg-surface text-sm shadow-pop" onClick={() => setMenu(false)}>
+                  <Link href="/orders" className="block px-4 py-2.5 hover:bg-surface-alt">My orders</Link>
+                  {user.role === "ADMIN" && (
+                    <Link href="/admin" className="block px-4 py-2.5 hover:bg-surface-alt">Admin</Link>
+                  )}
+                  <button
+                    className="block w-full px-4 py-2.5 text-left hover:bg-surface-alt"
+                    onClick={async () => {
+                      await logout();
+                      router.push("/");
+                      router.refresh();
+                    }}
+                  >
+                    Log out
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link href="/login" className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary-hover">
+              Log in
+            </Link>
+          )}
+        </div>
+      </div>
+      <nav className="flex gap-4 overflow-x-auto px-4 pb-2 text-sm md:hidden">
+        <Link href="/products" className="whitespace-nowrap">Shop all</Link>
+        {ROOMS.map((r) => (
+          <Link key={r.value} href={`/rooms/${r.slug}`} className="whitespace-nowrap text-muted">
+            {r.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
+  );
+}
