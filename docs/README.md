@@ -1,16 +1,12 @@
-# WoodNest design pack (Phase 0)
+# WoodNest docs
 
-Written before any feature code, for sign-off. Each file is one Phase 0 step.
+| Folder | What is in it |
+|---|---|
+| [PRD/](PRD/PRD.md) | What WoodNest must do: users, requirements FR01 to FR15, business rules, acceptance tests |
+| [Architecture/](Architecture/) | [System overview](Architecture/overview.md), [site map](Architecture/sitemap.md), [ERD](Architecture/erd.md), [API routes](Architecture/api-routes.md), [analytics spec](Architecture/analytics-spec.md) |
+| [Component/](Component/) | [Design tokens](Component/design-tokens.md) and the [component inventory](Component/component-inventory.md) |
+| [Wireframes/](Wireframes/wireframes.md) | Page layouts: catalogue, product, cart, checkout, orders, login, admin |
+| [Decisions/](Decisions/decision-log.md) | Every decision, who made it and why, open questions and design sign-off |
+| [Audit_Logs/](Audit_Logs/build-log.md) | Dated record of what was built, changed and checked, with commits |
 
-| # | File | What it settles |
-|---|---|---|
-| 1 | [00-decisions.md](00-decisions.md) | Audit log of every decision: who made it, why, what it replaced |
-| 2 | [01-design-tokens.md](01-design-tokens.md) | Colours, type, spacing, radius, shadows |
-| 3 | [02-component-inventory.md](02-component-inventory.md) | Every reusable UI piece and its states |
-| 4 | [03-wireframes.md](03-wireframes.md) | Catalogue, product, cart, checkout, payment, account, admin |
-| 5 | [04-sitemap.md](04-sitemap.md) | Every page, who can open it, how they connect |
-| 6 | [05-erd.md](05-erd.md) | Tables, fields and relations |
-| 7 | [06-api-routes.md](06-api-routes.md) | Every API route, its access rule and what it changes |
-| 8 | [07-analytics-spec.md](07-analytics-spec.md) | Events we record and the admin numbers they feed |
-
-Sign-off: mark each file Approved / Change in the table in `00-decisions.md` (section "Sign-off").
+Claude Code session transcripts (from `/export`) live in the repo-level [`logs/`](../logs/) folder, as the brief asks.

@@ -17,6 +17,7 @@ Every decision about scope, stack and rules goes here, newest last. "Owner" says
 | D10 | 15 Dec | Auth: email + password (bcrypt), JWT in an httpOnly cookie. Browser calls the API only through the Next.js rewrite `/api/*`, so the cookie is first-party and works in incognito | Bhavya (PLAN.md) | Third-party cookies are blocked in private windows | - |
 | D11 | 15 Dec | Product images: drawn SVG illustrations per category stored in the repo, with an optional `imageUrl` an admin can paste | Claude | No copyright risk from scraped photos; never breaks on the live site | - |
 | D12 | 15 Dec | Prisma 6 (not 7) | Claude | Stable, well documented, no driver-adapter setup; fewer surprises on Render | - |
+| D14 | 15 Dec | Docs organised into folders: PRD, Architecture, Component, Wireframes, Decisions, Audit_Logs | Bhavya | Easier to find each kind of document in the demo | Flat docs/00-07 files |
 | D13 | 15 Dec | Analytics: our own `Event` table in Postgres plus an admin "Store stats" card; no third-party tracker | Claude | No extra account or cookie banner; the evaluator can see the rows | - |
 
 ## Open questions
@@ -30,10 +31,10 @@ Every decision about scope, stack and rules goes here, newest last. "Owner" says
 
 | File | Status | Comment |
 |---|---|---|
-| 01-design-tokens.md | Pending | |
-| 02-component-inventory.md | Pending | |
-| 03-wireframes.md | Pending | |
-| 04-sitemap.md | Pending | |
-| 05-erd.md | Pending | |
-| 06-api-routes.md | Pending | |
-| 07-analytics-spec.md | Pending | |
+| Component/design-tokens.md | Approved (15 Dec) | |
+| Component/component-inventory.md | Approved (15 Dec) | |
+| Wireframes/wireframes.md | Approved (15 Dec) | |
+| Architecture/sitemap.md | Approved (15 Dec) | |
+| Architecture/erd.md | Approved (15 Dec) | |
+| Architecture/api-routes.md | Approved (15 Dec) | |
+| Architecture/analytics-spec.md | Approved (15 Dec) | |
