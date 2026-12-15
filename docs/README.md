@@ -3,7 +3,8 @@
 | Folder | What is in it |
 |---|---|
 | [PRD/](PRD/PRD.md) | What WoodNest must do: users, requirements FR01 to FR15, business rules, acceptance tests |
-| [Architecture/](Architecture/) | [System overview](Architecture/overview.md), [site map](Architecture/sitemap.md), [ERD](Architecture/erd.md), [API routes](Architecture/api-routes.md), [analytics spec](Architecture/analytics-spec.md) |
+| [Architecture/](Architecture/) | [System overview](Architecture/overview.md), [ERD](Architecture/erd.md), [API routes](Architecture/api-routes.md), [analytics spec](Architecture/analytics-spec.md) |
+| [Sitemap/](Sitemap/sitemap.md) | Every page, who can open it, and how pages connect |
 | [Component/](Component/) | [Design tokens](Component/design-tokens.md) and the [component inventory](Component/component-inventory.md) |
 | [Wireframes/](Wireframes/wireframes.md) | Page layouts: catalogue, product, cart, checkout, orders, login, admin |
 | [Decisions/](Decisions/decision-log.md) | Every decision, who made it and why, open questions and design sign-off |

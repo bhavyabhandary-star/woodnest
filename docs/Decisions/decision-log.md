@@ -34,7 +34,7 @@ Every decision about scope, stack and rules goes here, newest last. "Owner" says
 | Component/design-tokens.md | Approved (15 Dec) | |
 | Component/component-inventory.md | Approved (15 Dec) | |
 | Wireframes/wireframes.md | Approved (15 Dec) | |
-| Architecture/sitemap.md | Approved (15 Dec) | |
+| Sitemap/sitemap.md | Approved (15 Dec) | |
 | Architecture/erd.md | Approved (15 Dec) | |
 | Architecture/api-routes.md | Approved (15 Dec) | |
 | Architecture/analytics-spec.md | Approved (15 Dec) | |

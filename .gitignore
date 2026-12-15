@@ -1,10 +1,41 @@
-node_modules/
+# ---- Secrets: never commit ----
 .env
-.env*.local
+.env.*
 !.env.example
+*.pem
+*.key
+
+# ---- Dependencies ----
+node_modules/
+
+# ---- Build output ----
 dist/
+build/
 .next/
 out/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- Deploy tool folders ----
+.vercel/
+.render/
+
+# ---- Logs and debug files (Claude session logs in logs/*.md ARE committed) ----
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 *.log
+
+# ---- Test output ----
+coverage/
+
+# ---- Editors and OS ----
+.vscode/*
+!.vscode/extensions.json
+.idea/
 .DS_Store
-.vercel
+Thumbs.db
+desktop.ini
+
+# ---- Local Claude Code settings ----
+.claude/settings.local.json
