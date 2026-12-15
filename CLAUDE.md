@@ -17,7 +17,7 @@ Admins manage products, serviceable pincodes and orders. Follow PLAN.md for the 
 - Expected delivery date = order date + 5 to 10 days, saved on the order.
 - Assembly costs Rs 499 per unit, only for items where it is selected (499 x quantity).
 - Prices and totals are always calculated on the server from the database. Never trust prices sent by the browser.
-- Payment is simulated. No real payment provider, no card data stored.
+- Payment is test mode only: Stripe Checkout with an sk_test_ key, or the built-in simulated payment when no Stripe key is set. Never live keys, never store card data. An order is paid only after the server confirms it with Stripe.
 - Cart, checkout, orders and wishlist need login. A user can only read their own cart and orders.
 - Admin routes check role = ADMIN on the server.
 
