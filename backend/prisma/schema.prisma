@@ -1,0 +1,143 @@
+// WoodNest database schema.
+// Money is stored in whole rupees (Int). Sizes are in centimetres (Int).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Room {
+  LIVING
+  BEDROOM
+  DINING
+  STUDY
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PLACED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum PaymentProvider {
+  STRIPE
+  SIMULATED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(USER)
+  createdAt    DateTime   @default(now())
+  cartItems    CartItem[]
+  orders       Order[]
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  name        String
+  description String
+  room        Room
+  category    String
+  lengthCm    Int
+  widthCm     Int
+  heightCm    Int
+  material    String
+  finish      String
+  price       Int
+  stock       Int         @default(0)
+  imageUrl    String?
+  isActive    Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
+
+  @@index([room])
+  @@index([category])
+}
+
+model Pincode {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  city      String
+  state     String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  quantity  Int      @default(1)
+  assembly  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id                   String        @id @default(cuid())
+  orderNumber          String        @unique
+  userId               String
+  status               OrderStatus     @default(PENDING_PAYMENT)
+  paymentStatus        PaymentStatus   @default(PENDING)
+  paymentProvider      PaymentProvider
+  paymentRef           String?
+  paidAt               DateTime?
+  deliveredAt          DateTime?
+  fullName             String
+  phone                String
+  addressLine          String
+  city                 String
+  pincode              String
+  subtotal             Int
+  assemblyFee          Int
+  total                Int
+  expectedDeliveryFrom DateTime
+  expectedDeliveryTo   DateTime
+  createdAt            DateTime      @default(now())
+  user                 User          @relation(fields: [userId], references: [id])
+  items                OrderItem[]
+
+  @@index([userId])
+}
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  productId   String
+  productName String
+  unitPrice   Int
+  quantity    Int
+  assembly    Boolean
+  assemblyFee Int
+  lineTotal   Int
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product @relation(fields: [productId], references: [id])
+}
