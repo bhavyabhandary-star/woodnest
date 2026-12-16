@@ -20,6 +20,7 @@ export function Header() {
         </Link>
         <nav className="hidden items-center gap-4 text-sm md:flex">
           <Link href="/products" className="hover:text-primary">Shop all</Link>
+          <Link href="/design-room" className="font-medium text-primary hover:text-primary-hover">Design Your Room</Link>
           <Link href="/room-helper" className="font-medium text-sage hover:text-primary">Room Helper</Link>
           {ROOMS.map((r) => (
             <Link key={r.value} href={`/rooms/${r.slug}`} className="text-muted hover:text-primary">
@@ -85,6 +86,7 @@ export function Header() {
       </div>
       <nav className="flex gap-4 overflow-x-auto px-4 pb-2 text-sm md:hidden">
         <Link href="/products" className="whitespace-nowrap">Shop all</Link>
+        <Link href="/design-room" className="whitespace-nowrap font-medium text-primary">Design Your Room</Link>
         <Link href="/room-helper" className="whitespace-nowrap font-medium text-sage">Room Helper</Link>
         {ROOMS.map((r) => (
           <Link key={r.value} href={`/rooms/${r.slug}`} className="whitespace-nowrap text-muted">

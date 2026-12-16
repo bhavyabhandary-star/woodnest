@@ -28,6 +28,7 @@ Every decision about scope, stack and rules goes here, newest last. "Owner" says
 | D21 | 16 Dec | Voyage free tier (3 requests a minute without billing): cache query embeddings in memory; keyword ranking takes over when the limit is hit | Claude | Repeated searches in a demo cost no extra calls | Paying for Voyage |
 | D22 | 16 Dec | Run the live site without Anthropic API credit. Room Helper explains picks from product data; review summaries hidden until Claude is available; server pauses Claude calls 30 min after a billing/key error | Bhavya | No paid API spend for the evaluation; Voyage search still covers retrieval | Adding about $5 of API credit |
 | D23 | 16 Dec | Product photos: Bhavya generates one AI image per product from prompts with exact size, wood and finish (docs/Component/product-image-prompts.md), saved as public/products/<slug>.jpg; drawings stay for products without one; README discloses they are AI-generated | Bhavya | Free stock photos didn't match our sizes and finishes | Stock photos; 3D renders |
+| D24 | 16 Dec | Design Your Room: React Three Fiber + drei, furniture modelled from simple shapes at each product's exact cm size and finish colour; first milestone is one living room | Bhavya (3D designer), Claude (approach) | Accurate fit in real units by Friday; no 3D asset licensing | Photoreal 3D scans (not feasible by the deadline) |
 
 ## Open questions
 

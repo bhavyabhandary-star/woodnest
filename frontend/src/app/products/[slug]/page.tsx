@@ -12,6 +12,7 @@ import { PincodeChecker } from "@/components/PincodeChecker";
 import { useAuth } from "@/components/AuthProvider";
 import { Reviews } from "@/components/Reviews";
 import { WishlistButton } from "@/components/WishlistButton";
+import { modelKind } from "@/components/room3d/materials";
 import { Badge, Button, EmptyState, buttonClass } from "@/components/ui";
 
 export default function ProductPage() {
@@ -116,6 +117,9 @@ export default function ProductPage() {
                 {out ? "Out of stock" : `Add to cart · ${formatPrice(lineTotal)}`}
               </Button>
             </div>
+            {p.room === "LIVING" && modelKind(p.category) && (
+              <Link href={`/design-room?add=${p.slug}`} className={buttonClass("secondary", "sm")}>See it in a 3D room</Link>
+            )}
             <p className="text-xs text-muted">Delivery in 5 to 10 days. Orders to pincodes we don&apos;t serve are blocked at checkout. 30-day easy returns.</p>
           </div>
 
