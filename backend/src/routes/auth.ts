@@ -2,7 +2,7 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
-import { clearAuthCookie, requireAuth, setAuthCookie } from "../lib/auth.js";
+import { clearAuthCookie, setAuthCookie } from "../lib/auth.js";
 import { HttpError } from "../lib/errors.js";
 
 export const authRouter = Router();
@@ -52,12 +52,13 @@ authRouter.post("/logout", (_req, res) => {
   res.json({ ok: true });
 });
 
-// GET /api/auth/me: who is logged in (role is read from the database, not trusted from the token alone)
-authRouter.get("/me", requireAuth, async (req, res) => {
-  const user = await prisma.user.findUnique({ where: { id: req.user!.id } });
+// GET /api/auth/me: who is logged in (role is read from the database, not trusted from the token alone).
+// Logged-out visitors get { user: null } rather than an error.
+authRouter.get("/me", async (req, res) => {
+  const user = req.user ? await prisma.user.findUnique({ where: { id: req.user.id } }) : null;
   if (!user) {
-    clearAuthCookie(res);
-    throw new HttpError(401, "Please log in to continue.", "UNAUTHENTICATED");
+    if (req.user) clearAuthCookie(res);
+    return res.json({ user: null, cartCount: 0 });
   }
   const cartCount = await prisma.cartItem.aggregate({ where: { userId: user.id }, _sum: { quantity: true } });
   res.json({ user: publicUser(user), cartCount: cartCount._sum.quantity ?? 0 });

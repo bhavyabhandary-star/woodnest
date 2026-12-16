@@ -31,7 +31,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     try {
-      const me = await api<{ user: User; cartCount: number }>("/auth/me");
+      const me = await api<{ user: User | null; cartCount: number }>("/auth/me");
       setUser(me.user);
       setCartCount(me.cartCount);
     } catch {
