@@ -1,7 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Product } from "@/lib/types";
+import photos from "@/lib/photo-manifest.json";
 
-// Drawn illustrations (no copyrighted photos). Wood colour follows the product's finish.
+const PHOTOS = new Set<string>(photos);
+
+// Product picture: an admin-set imageUrl, else our own photo in public/products/<slug>.jpg,
+// else a drawn illustration whose wood colour follows the product's finish.
 function woodColour(finish: string) {
   const f = finish.toLowerCase();
   if (f.includes("dark")) return ["#4a2f22", "#6b4632"];
@@ -114,9 +118,10 @@ function Drawing({ kind, dark, light }: { kind: Kind; dark: string; light: strin
   }
 }
 
-export function ProductImage({ product, className = "" }: { product: Pick<Product, "name" | "category" | "finish" | "imageUrl">; className?: string }) {
-  if (product.imageUrl) {
-    return <img src={product.imageUrl} alt={product.name} className={`h-full w-full object-cover ${className}`} />;
+export function ProductImage({ product, className = "" }: { product: Pick<Product, "name" | "category" | "finish" | "imageUrl"> & { slug?: string }; className?: string }) {
+  const src = product.imageUrl || (product.slug && PHOTOS.has(product.slug) ? `/products/${product.slug}.jpg` : null);
+  if (src) {
+    return <img src={src} alt={product.name} loading="lazy" className={`h-full w-full object-cover ${className}`} />;
   }
   const [dark, light] = woodColour(product.finish);
   return (

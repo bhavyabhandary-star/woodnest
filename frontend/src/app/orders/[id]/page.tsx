@@ -129,7 +129,7 @@ function OrderInner() {
           {order.items.map((i) => (
             <div key={i.id} className="flex gap-4 p-4">
               <div className="h-16 w-20 shrink-0 overflow-hidden rounded-md bg-surface-alt">
-                <ProductImage product={{ name: i.productName, category: i.product?.category ?? "", finish: "", imageUrl: i.product?.imageUrl ?? null }} />
+                <ProductImage product={{ slug: i.product?.slug, name: i.productName, category: i.product?.category ?? "", finish: "", imageUrl: i.product?.imageUrl ?? null }} />
               </div>
               <div className="flex-1 text-sm">
                 {i.product ? <Link href={`/products/${i.product.slug}`} className="font-medium hover:text-primary">{i.productName}</Link> : <span className="font-medium">{i.productName}</span>}
