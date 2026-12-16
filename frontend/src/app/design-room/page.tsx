@@ -9,7 +9,7 @@ import type { Cart, Product } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { useAuth } from "@/components/AuthProvider";
 import { Alert, Badge, Button, Card, Field, Input, PageTitle } from "@/components/ui";
-import { modelKind } from "@/components/room3d/materials";
+import { modelKind, OPENABLE } from "@/components/room3d/materials";
 import { clampToRoom, findFreeSpot, fitsRoom, floorUsedPercent, overlapping, type Placed } from "@/components/room3d/layout";
 
 // three.js needs the browser, so the 3D view loads only on the client.
@@ -39,6 +39,7 @@ function DesignRoom() {
   const [roomInput, setRoomInput] = useState({ l: String(DEFAULT_ROOM.l), w: String(DEFAULT_ROOM.w) });
   const [items, setItems] = useState<Placed[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
+  const [opened, setOpened] = useState<Set<string>>(new Set());
   const [loaded, setLoaded] = useState(false);
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState("");
@@ -171,10 +172,26 @@ function DesignRoom() {
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="space-y-3">
           <div className="relative h-[460px] overflow-hidden rounded-2xl border border-line bg-surface-alt md:h-[560px]">
-            {loaded && <RoomScene roomL={room.l} roomW={room.w} items={known} products={products} selected={selected} clashes={clashes} onSelect={setSelected} onMove={(k, x, z) => update(k, { x, z })} />}
+            {loaded && <RoomScene roomL={room.l} roomW={room.w} items={known} products={products} selected={selected} clashes={clashes} opened={opened} onSelect={setSelected} onMove={(k, x, z) => update(k, { x, z })} />}
             {sel && (
-              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2 rounded-full border border-line bg-surface/95 p-1.5 shadow-pop">
+              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2 whitespace-nowrap [&>*]:whitespace-nowrap rounded-full border border-line bg-surface/95 p-1.5 shadow-pop">
                 <Button size="sm" variant="secondary" onClick={() => rotate(sel.key)}>↻ Rotate</Button>
+                {OPENABLE.includes(modelKind(products[sel.slug].category)!) && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={() =>
+                      setOpened((cur) => {
+                        const next = new Set(cur);
+                        if (next.has(sel.key)) next.delete(sel.key);
+                        else next.add(sel.key);
+                        return next;
+                      })
+                    }
+                  >
+                    {opened.has(sel.key) ? "Close doors" : "Open doors"}
+                  </Button>
+                )}
                 <Link href={`/products/${sel.slug}`} className="rounded-full px-3 py-1.5 text-sm hover:bg-surface-alt">Details</Link>
                 <Button size="sm" variant="ghost" onClick={() => remove(sel.key)}>Remove</Button>
               </div>

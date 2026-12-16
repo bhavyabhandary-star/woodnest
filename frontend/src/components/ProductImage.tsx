@@ -2,7 +2,12 @@
 import type { Product } from "@/lib/types";
 import photos from "@/lib/photo-manifest.json";
 
-const PHOTOS = new Set<string>(photos);
+const PHOTOS = photos as Record<string, string[]>;
+
+/** Our own photos for a product, main view first. Empty when there are none. */
+export function productPhotos(slug?: string): string[] {
+  return (slug && PHOTOS[slug]) || [];
+}
 
 // Product picture: an admin-set imageUrl, else our own photo in public/products/<slug>.jpg,
 // else a drawn illustration whose wood colour follows the product's finish.
@@ -119,7 +124,7 @@ function Drawing({ kind, dark, light }: { kind: Kind; dark: string; light: strin
 }
 
 export function ProductImage({ product, className = "" }: { product: Pick<Product, "name" | "category" | "finish" | "imageUrl"> & { slug?: string }; className?: string }) {
-  const src = product.imageUrl || (product.slug && PHOTOS.has(product.slug) ? `/products/${product.slug}.jpg` : null);
+  const src = product.imageUrl || productPhotos(product.slug)[0] || null;
   if (src) {
     return <img src={src} alt={product.name} loading="lazy" className={`h-full w-full object-cover ${className}`} />;
   }

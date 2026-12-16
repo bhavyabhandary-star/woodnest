@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import type { Cart, Product } from "@/lib/types";
 import { dims, formatPrice, roomLabel, ROOMS } from "@/lib/format";
-import { ProductImage } from "@/components/ProductImage";
+import { ProductGallery } from "@/components/ProductGallery";
 import { ProductCard } from "@/components/ProductCard";
 import { PincodeChecker } from "@/components/PincodeChecker";
 import { useAuth } from "@/components/AuthProvider";
@@ -67,9 +67,7 @@ export default function ProductPage() {
         <Link href={`/rooms/${roomSlug}`} className="hover:text-primary">{roomLabel(p.room)}</Link> / {p.name}
       </nav>
       <div className="grid gap-10 md:grid-cols-2">
-        <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface-alt">
-          <ProductImage product={p} />
-        </div>
+        <ProductGallery product={p} />
         <div className="space-y-5">
           <div>
             <div className="flex items-center gap-2">

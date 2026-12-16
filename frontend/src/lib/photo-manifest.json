@@ -1,1 +1,73 @@
-[]
+{
+  "almira-3-door-wardrobe": [
+    "/products/almira-3-door-wardrobe.jpg",
+    "/products/almira-3-door-wardrobe_2.jpg"
+  ],
+  "aranya-3-seater-sofa": [
+    "/products/aranya-3-seater-sofa.jpg"
+  ],
+  "chandni-bedside-table": [
+    "/products/chandni-bedside-table.jpg",
+    "/products/chandni-bedside-table_2.jpg"
+  ],
+  "dhyan-ergonomic-chair": [
+    "/products/dhyan-ergonomic-chair.jpg"
+  ],
+  "ekta-round-dining-table": [
+    "/products/ekta-round-dining-table.jpg"
+  ],
+  "granth-bookcase-with-doors": [
+    "/products/granth-bookcase-with-doors.jpg"
+  ],
+  "kona-corner-desk": [
+    "/products/kona-corner-desk.jpg"
+  ],
+  "lekhan-study-desk": [
+    "/products/lekhan-study-desk.jpg"
+  ],
+  "neem-lounge-armchair": [
+    "/products/neem-lounge-armchair.jpg"
+  ],
+  "nidra-queen-bed-with-storage": [
+    "/products/nidra-queen-bed-with-storage.jpg",
+    "/products/nidra-queen-bed-with-storage_2.jpg"
+  ],
+  "panghat-dining-bench": [
+    "/products/panghat-dining-bench.jpg"
+  ],
+  "patra-filing-cabinet": [
+    "/products/patra-filing-cabinet.jpg"
+  ],
+  "rasoi-crockery-unit": [
+    "/products/rasoi-crockery-unit.jpg"
+  ],
+  "ridge-5-tier-bookshelf": [
+    "/products/ridge-5-tier-bookshelf.jpg"
+  ],
+  "roop-dresser-with-mirror": [
+    "/products/roop-dresser-with-mirror.jpg",
+    "/products/roop-dresser-with-mirror_2.jpg"
+  ],
+  "saanjh-l-shaped-sofa": [
+    "/products/saanjh-l-shaped-sofa.jpg"
+  ],
+  "sangam-4-seater-dining-set": [
+    "/products/sangam-4-seater-dining-set.jpg"
+  ],
+  "shanti-king-bed": [
+    "/products/shanti-king-bed.jpg",
+    "/products/shanti-king-bed_2.jpg"
+  ],
+  "swapna-single-bed": [
+    "/products/swapna-single-bed.jpg"
+  ],
+  "tala-tv-unit": [
+    "/products/tala-tv-unit.jpg"
+  ],
+  "thali-dining-chair-set-of-2": [
+    "/products/thali-dining-chair-set-of-2.jpg"
+  ],
+  "vidya-wall-shelf-set": [
+    "/products/vidya-wall-shelf-set.jpg"
+  ]
+}

@@ -19,6 +19,9 @@ export const METAL = "#2a2623";
 // Which products have a 3D model. Others show "3D model coming soon".
 export type ModelKind = "sofa" | "armchair" | "coffeeTable" | "tvUnit" | "bookshelf";
 
+/** Models with doors that can open in the 3D room. */
+export const OPENABLE: ModelKind[] = ["tvUnit"];
+
 export function modelKind(category: string): ModelKind | null {
   switch (category.toLowerCase()) {
     case "sofa":

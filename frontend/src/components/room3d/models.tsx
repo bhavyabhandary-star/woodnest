@@ -3,10 +3,44 @@
 // Furniture built from simple shapes at each product's real size (1 unit = 1 metre).
 // Each model sits on the floor (y = 0) and is centred on x and z.
 import { RoundedBox } from "@react-three/drei";
-import type { ReactNode } from "react";
+import { useFrame } from "@react-three/fiber";
+import { useRef, type ReactNode } from "react";
+import type { Group } from "three";
 import { LINEN, LINEN_DARK, METAL, type ModelKind } from "./materials";
 
-type Dims = { l: number; w: number; h: number; wood: string };
+type Dims = { l: number; w: number; h: number; wood: string; open?: boolean };
+
+/** A drop-down door hinged at its bottom edge that eases open and shut. */
+function FlapDoor({ open, width, height, wood, delay }: { open: boolean; width: number; height: number; wood: string; delay: number }) {
+  const ref = useRef<Group>(null);
+  const started = useRef(0);
+  useFrame((state, dt) => {
+    const g = ref.current;
+    if (!g) return;
+    if (open && started.current === 0) started.current = state.clock.elapsedTime;
+    if (!open) started.current = 0;
+    const ready = !open || state.clock.elapsedTime - started.current > delay;
+    const target = open && ready ? 1.4 : 0;
+    g.rotation.x += (target - g.rotation.x) * Math.min(1, dt * 5);
+  });
+  return (
+    <group ref={ref} position={[0, -height / 2, 0]}>
+      <group position={[0, height / 2, 0]}>
+        <Box size={[width, height, 0.012]} position={[0, 0, 0]}><Wood colour={wood} rough={0.45} /></Box>
+        {Array.from({ length: 6 }, (_, g) => (
+          <mesh key={g} position={[-width / 2 + (width / 7) * (g + 1), 0, 0.008]}>
+            <boxGeometry args={[0.006, height - 0.04, 0.004]} />
+            <meshStandardMaterial color="#000000" transparent opacity={0.18} />
+          </mesh>
+        ))}
+        <mesh position={[0, height / 2 - 0.035, 0.016]}>
+          <boxGeometry args={[0.08, 0.012, 0.012]} />
+          <meshStandardMaterial color={METAL} metalness={0.6} roughness={0.35} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
 
 function Wood({ colour, rough = 0.55 }: { colour: string; rough?: number }) {
   return <meshStandardMaterial color={colour} roughness={rough} metalness={0.02} />;
@@ -144,7 +178,7 @@ function CoffeeTable({ l, w, h, wood }: Dims) {
   );
 }
 
-function TvUnit({ l, w, h, wood }: Dims) {
+function TvUnit({ l, w, h, wood, open = false }: Dims) {
   const leg = 0.1;
   const body = h - leg;
   const doors = Math.max(2, Math.round(l / 0.6));
@@ -155,18 +189,16 @@ function TvUnit({ l, w, h, wood }: Dims) {
       <Box size={[l, body, w]} position={[0, leg + body / 2, 0]} radius={0.01}><Wood colour={wood} /></Box>
       {Array.from({ length: doors }, (_, i) => (
         <group key={i} position={[-l / 2 + 0.02 + doorW * (i + 0.5), leg + body / 2, w / 2 + 0.006]}>
-          <Box size={[doorW - 0.012, body - 0.05, 0.012]} position={[0, 0, 0]}><Wood colour={wood} rough={0.45} /></Box>
-          {/* fluted grooves */}
-          {Array.from({ length: 6 }, (_, g) => (
-            <mesh key={g} position={[-doorW / 2 + (doorW / 7) * (g + 1), 0, 0.008]}>
-              <boxGeometry args={[0.006, body - 0.09, 0.004]} />
-              <meshStandardMaterial color="#000000" transparent opacity={0.18} />
-            </mesh>
-          ))}
-          <mesh position={[0, body / 2 - 0.06, 0.016]}>
-            <boxGeometry args={[0.08, 0.012, 0.012]} />
-            <meshStandardMaterial color={METAL} metalness={0.6} roughness={0.35} />
+          {/* the shelf space behind each door, seen when it opens */}
+          <mesh position={[0, 0, -0.004]}>
+            <boxGeometry args={[doorW - 0.03, body - 0.07, 0.002]} />
+            <meshStandardMaterial color="#2b1f17" roughness={0.9} />
           </mesh>
+          <mesh position={[0, 0, -0.002]}>
+            <boxGeometry args={[doorW - 0.03, 0.014, 0.004]} />
+            <Wood colour={wood} />
+          </mesh>
+          <FlapDoor open={open} width={doorW - 0.012} height={body - 0.05} wood={wood} delay={i * 0.12} />
         </group>
       ))}
     </group>
@@ -203,8 +235,8 @@ function Bookshelf({ l, w, h, wood }: Dims) {
   );
 }
 
-export function FurnitureModel({ kind, lengthCm, widthCm, heightCm, wood }: { kind: ModelKind; lengthCm: number; widthCm: number; heightCm: number; wood: string }) {
-  const d: Dims = { l: lengthCm / 100, w: widthCm / 100, h: heightCm / 100, wood };
+export function FurnitureModel({ kind, lengthCm, widthCm, heightCm, wood, open = false }: { kind: ModelKind; lengthCm: number; widthCm: number; heightCm: number; wood: string; open?: boolean }) {
+  const d: Dims = { l: lengthCm / 100, w: widthCm / 100, h: heightCm / 100, wood, open };
   switch (kind) {
     case "sofa":
       return <Sofa {...d} />;

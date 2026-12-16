@@ -54,3 +54,15 @@ body {
     animation: none !important;
   }
 }
+
+/* Product gallery: measurement lines draw in, labels pop in. */
+@keyframes wn-draw { from { stroke-dasharray: 400; stroke-dashoffset: 400; } to { stroke-dasharray: 400; stroke-dashoffset: 0; } }
+@keyframes wn-pop { from { opacity: 0; transform: translateY(6px) scale(0.96); } to { opacity: 1; } }
+@keyframes wn-fade { from { opacity: 0; } to { opacity: 1; } }
+.wn-draw { animation: wn-draw 0.7s ease-out both; }
+.wn-pop { animation: wn-pop 0.35s ease-out 0.45s both; }
+.wn-fade { animation: wn-fade 0.3s ease-out both; }
+.wn-delay { animation-delay: 0.25s; }
+.wn-pop.wn-delay { animation-delay: 0.7s; }
+.wn-pop.wn-delay2 { animation-delay: 0.9s; }
+@media (prefers-reduced-motion: reduce) { .wn-draw, .wn-pop, .wn-fade { animation: none; } }

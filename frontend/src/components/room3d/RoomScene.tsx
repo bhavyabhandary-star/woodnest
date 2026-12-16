@@ -106,6 +106,7 @@ type ItemProps = {
   product: Product;
   selected: boolean;
   clash: boolean;
+  open: boolean;
   roomL: number;
   roomW: number;
   onSelect: () => void;
@@ -115,7 +116,7 @@ type ItemProps = {
 
 const FLOOR = new Plane(new Vector3(0, 1, 0), 0);
 
-function Item({ placed, product, selected, clash, roomL, roomW, onSelect, onMove, setDragging }: ItemProps) {
+function Item({ placed, product, selected, clash, open, roomL, roomW, onSelect, onMove, setDragging }: ItemProps) {
   const kind = modelKind(product.category)!;
   const drag = useRef<{ dx: number; dz: number } | null>(null);
   const [hx, hz] = halfExtents(product, placed.rot);
@@ -145,7 +146,7 @@ function Item({ placed, product, selected, clash, roomL, roomW, onSelect, onMove
   return (
     <group position={[placed.x, 0, placed.z]}>
       <group rotation={[0, (-placed.rot * Math.PI) / 180, 0]} onPointerDown={down} onPointerMove={move} onPointerUp={up}>
-        <FurnitureModel kind={kind} lengthCm={product.lengthCm} widthCm={product.widthCm} heightCm={product.heightCm} wood={woodColour(product.finish)} />
+        <FurnitureModel kind={kind} lengthCm={product.lengthCm} widthCm={product.widthCm} heightCm={product.heightCm} wood={woodColour(product.finish)} open={open} />
       </group>
       {(selected || clash) && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]}>
@@ -173,11 +174,12 @@ export type RoomSceneProps = {
   products: Record<string, Product>;
   selected: string | null;
   clashes: Set<string>;
+  opened: Set<string>;
   onSelect: (key: string | null) => void;
   onMove: (key: string, x: number, z: number) => void;
 };
 
-export default function RoomScene({ roomL, roomW, items, products, selected, clashes, onSelect, onMove }: RoomSceneProps) {
+export default function RoomScene({ roomL, roomW, items, products, selected, clashes, opened, onSelect, onMove }: RoomSceneProps) {
   const [dragging, setDragging] = useState(false);
   const l = roomL / 100;
   const w = roomW / 100;
@@ -214,6 +216,7 @@ export default function RoomScene({ roomL, roomW, items, products, selected, cla
             product={products[p.slug]}
             selected={selected === p.key}
             clash={clashes.has(p.key)}
+            open={opened.has(p.key)}
             roomL={roomL}
             roomW={roomW}
             onSelect={() => onSelect(p.key)}
