@@ -29,6 +29,16 @@ See [docs/](docs/README.md) for the PRD, architecture, ERD, API routes, site map
 - Order history and order detail (your own orders only; someone else's order id gives "not found"), cancel before shipping.
 - Admin: dashboard, add/edit products (with live preview), manage pincodes, move orders through shipped/delivered/cancelled.
 
+### Extras (beyond FR01 to FR08)
+
+- **AI Room Helper** (`/room-helper`): enter room type, size in cm, style and budget. Retrieval first: the server picks in-stock products from the database that fit the room (each piece at most half the floor) and the budget, ranked by meaning with pgvector + Voyage embeddings when that key is set, or by keywords otherwise. Then Claude (Sonnet 5.5, structured output) chooses 3 or 4 of those and says why. Its picks are checked against the list, the budget and the floor space before they are shown. Without an AI key it falls back to the best-ranked matches and says so.
+- **Reviews with an AI summary**: only shoppers who bought a product can review it (one review each, editable). Once a product has 3 reviews, Claude (Haiku 5.5) writes a short "Customers say" summary with tags, labelled as AI-generated.
+- **Wishlist**: heart on every product, `/wishlist` page, move to cart.
+- **30-day returns**: a delivered order shows "Request a return" for 30 days. Admin approves (refund marked, stock restored) or rejects on `/admin/returns`.
+- **Use my location** at checkout: with the shopper's permission, the browser location is turned into a pincode and city (BigDataCloud's free client-side lookup). It is used once and not stored.
+
+**Sample data note:** the seed adds 11 sample reviews from three demo buyer accounts (`demo-buyer-N@woodnest.test`) with sample delivered orders, so the review summary can be shown in the demo. They are seeded test data, not real customers.
+
 ## Run it locally
 
 You need Node 22+ and a PostgreSQL database (a free Neon project works).
@@ -73,3 +83,11 @@ Run against the live URL on 16 Dec 2026 (scripted through the Vercel site, so th
 | 10 | Wrong use: opening another user's order id returns "Order not found" (404) | Pass |
 | 11 | Admin adds a product and it appears in the store; admin edits its price | Pass |
 | 12 | Wrong use: a shopper can't cancel an order once the admin has marked it shipped | Pass |
+| 13 | Wishlist: logged-out call gets 401; saving twice keeps one row; move to cart empties the wishlist and adds to cart | Pass |
+| 14 | Wrong use: reviewing a product you haven't bought is refused (NOT_A_BUYER); after buying, the review posts and the count goes up | Pass |
+| 15 | Wrong use: a return before delivery is refused; after delivery it is accepted once, and a second request is refused | Pass |
+| 16 | Admin approves the return: payment shows Refunded and the stock goes back up by one; a shopper calling the admin returns API gets 403 | Pass |
+| 17 | Room Helper (study, 300 × 280 cm, ₹60,000): 4 picks totalling ₹47,496, 27% of the floor, all within budget | Pass |
+| 18 | Wrong use: Room Helper with ₹1,000 says nothing fits; a 50 cm room is refused with "Room length must be at least 150 cm" | Pass |
+
+Tests 13 to 18 ran on the live site on 16 Dec (AI keys not yet set, so the Room Helper used its non-AI fallback). Test accounts were deleted afterwards.

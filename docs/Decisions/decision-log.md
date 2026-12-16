@@ -19,6 +19,12 @@ Every decision about scope, stack and rules goes here, newest last. "Owner" says
 | D12 | 15 Dec | Prisma 6 (not 7) | Claude | Stable, well documented, no driver-adapter setup; fewer surprises on Render | - |
 | D13 | 15 Dec | Analytics: our own `Event` table in Postgres plus an admin "Store stats" card; no third-party tracker | Claude | No extra account or cookie banner; the evaluator can see the rows | - |
 | D14 | 15 Dec | Docs organised into folders: PRD, Architecture, Component, Wireframes, Decisions, Audit_Logs | Bhavya | Easier to find each kind of document in the demo | Flat docs/00-07 files |
+| D15 | 16 Dec | Room Helper is retrieval first, then generation: SQL filters (room, stock, budget, floor fit) and pgvector similarity pick at most 12 candidates; Claude may only choose from those; server re-checks budget and floor share | Claude, from Bhavya's RAG brief | Claude can't invent products or prices; works without AI too | Letting the model search the whole catalogue |
+| D16 | 16 Dec | Models: Claude Sonnet 5.5 for the Room Helper (with server-side refusal fallback), Claude Haiku 5.5 for review summaries; Voyage voyage-4-lite 512-dim embeddings | Bhavya (plan) | Quality where it matters, cheap for short summaries | One model for both |
+| D17 | 16 Dec | Reviews only from buyers with a paid order; summary only at 3+ reviews, labelled AI-generated | Claude | Trust; a summary of one review is misleading | Open reviews |
+| D18 | 16 Dec | Seed 11 sample reviews from demo buyer accounts, disclosed in the README as test data | Claude | The AI summary needs reviews to show in the demo | Showing an empty state |
+| D19 | 16 Dec | "Use my location" via the browser Geolocation API + BigDataCloud client-side reverse geocode, only on click, nothing stored | Claude | Free, no key, no server-side location data | Google Maps API (needs a key and billing) |
+| D20 | 16 Dec | Prisma transaction timeout raised to 20 s | Claude | A slow link to Neon aborted an admin status change in local testing | Default 5 s |
 
 ## Open questions
 

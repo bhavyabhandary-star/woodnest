@@ -55,14 +55,22 @@ Access: **P** public, **S** logged-in shopper (own data only), **A** admin. Erro
 | PATCH / DELETE | `/api/admin/pincodes/:id` | Toggle active, edit / remove |
 | GET | `/api/admin/orders?status=` | All orders |
 | PATCH | `/api/admin/orders/:id` `{ status }` | Ship, deliver, cancel |
-| GET / PATCH | `/api/admin/returns`, `/api/admin/returns/:id` | Phase 4 |
+| GET / PATCH | `/api/admin/returns`, `/api/admin/returns/:id` `{ status: APPROVED\|REJECTED, adminNote? }` | List returns; approve (refund + restock) or reject |
+
+## Extras (built 16 Dec)
+
+| Method | Path | Access | Notes |
+|---|---|---|---|
+| GET | `/api/wishlist` | S | Saved products and their ids |
+| POST / DELETE | `/api/wishlist/:productId` | S | Save (idempotent) / remove |
+| POST | `/api/wishlist/:productId/move-to-cart` | S | Returns the cart |
+| GET | `/api/products/:slug/reviews` | P | Average, count, reviews, AI summary, canReview |
+| POST | `/api/products/:slug/reviews` `{ rating, text }` | S, buyers only | 403 NOT_A_BUYER otherwise |
+| POST | `/api/orders/:id/return` `{ reason }` | S, own order | Delivered and within 30 days, once |
+| POST | `/api/room-helper` `{ room, lengthCm, widthCm, style, budget }` | P | Retrieval + Claude picks |
 
 ## Later phases
 
 | Method | Path | Access | Phase |
 |---|---|---|---|
-| GET / POST / DELETE | `/api/wishlist`, `/api/wishlist/:productId` | S | 3 |
-| POST | `/api/wishlist/:productId/move-to-cart` | S | 3 |
-| GET / POST | `/api/products/:slug/reviews` | P / S (buyers) | 3 |
-| POST | `/api/room-helper` `{ room, lengthCm, widthCm, style, budget }` | P | 3 |
 | POST | `/api/events` `{ name, props }` | P | 5 |
