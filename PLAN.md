@@ -75,3 +75,16 @@ Review (user, product, rating, text), ReviewSummary (product, summary, tags), Wi
   before testing and before the demo.
 - Cross-site cookies are blocked in private windows: avoided with the Next.js `/api` rewrite.
 - AI provider outage or quota: Room Helper falls back to the SQL-ranked products without the AI text.
+
+## Changes since this plan was written
+
+The plan above is kept as it was on Tue 15 Dec, before prompting. What changed, and why, is recorded here
+(details in [docs/Decisions/decision-log.md](docs/Decisions/decision-log.md)).
+
+| Date | Change | Why |
+|---|---|---|
+| 15 Dec | Added a Phase 0 before coding: PRD, design tokens, components, wireframes, site map, ERD, API routes, analytics spec, decision log, signed off before code | I wanted the design agreed before building |
+| 15 Dec | Payment: Stripe Checkout in test mode, with the simulated payment kept as a fallback (instead of simulated only) | My notes chose Stripe; test mode takes no real money; the fallback keeps the demo safe |
+| 15 Dec | Orders are saved as "awaiting payment" and only become paid when the server confirms the payment | Stops anyone faking a paid order from the browser |
+| 15 Dec | Added 30-day returns and order cancellation before shipping to the extensions | Customer confidence, like the big furniture stores |
+| 16 Dec | Step 1 and Step 2 done a day early: everything required is live and tested | Moved straight on to Step 3 extensions |
