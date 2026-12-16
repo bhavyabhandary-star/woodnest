@@ -11,7 +11,7 @@ import { METAL } from "./materials";
 const T = 0.018; // panel thickness
 
 /** Eases a group's rotation or position toward open/closed each frame, with a small stagger. */
-function useEase(open: boolean, delay: number, apply: (g: Group, t: number) => void) {
+export function useEase(open: boolean, delay: number, apply: (g: Group, t: number) => void) {
   const ref = useRef<Group>(null);
   const progress = useRef(0);
   const since = useRef<number | null>(null);

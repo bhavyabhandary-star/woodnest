@@ -3,6 +3,7 @@
 import { Canvas, type ThreeEvent } from "@react-three/fiber";
 import { ContactShadows, Html, OrbitControls } from "@react-three/drei";
 import { useMemo, useRef, useState } from "react";
+import { StudioLight } from "./StudioLight";
 import { CanvasTexture, Plane, RepeatWrapping, SRGBColorSpace, Vector3 } from "three";
 import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
@@ -192,7 +193,8 @@ export default function RoomScene({ roomL, roomW, items, products, selected, cla
       gl={{ preserveDrawingBuffer: true }}
     >
       <color attach="background" args={["#f6f1ea"]} />
-      <hemisphereLight args={["#fff4e0", "#b89a74", 1.05]} />
+      <StudioLight intensity={0.4} />
+      <hemisphereLight args={["#fff4e0", "#b89a74", 0.75]} />
       <ambientLight intensity={0.25} color="#fff1dc" />
       <directionalLight
         position={[-l / 2 + 0.5, 4.5, 2.5]}

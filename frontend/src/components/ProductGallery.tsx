@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { viewerInfo } from "./room3d/viewerInfo";
 import type { Product } from "@/lib/types";
 import { ProductImage, productPhotos } from "./ProductImage";
@@ -54,7 +54,36 @@ export function ProductGallery({ product: p }: { product: Product }) {
   const [mode, setMode] = useState<"photo" | "3d">("photo");
   const [open3d, setOpen3d] = useState(false);
   const [view, setView] = useState<"overview" | "closeup">("overview");
+  const [spin, setSpin] = useState(false);
+  const timers = useRef<number[]>([]);
   const info = viewerInfo(p);
+
+  const stopShow = () => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+    setSpin(false);
+  };
+  useEffect(() => stopShow, []);
+
+  /** Click on the photo: switch to the 3D model and play a short show. Open it up, draw its size, then spin it slowly. */
+  const playShow = () => {
+    stopShow();
+    setMode("3d");
+    setShowSize(false);
+    setOpen3d(false);
+    setView("overview");
+    const at = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms));
+    if (info.openLabels) {
+      at(900, () => setOpen3d(true));
+      at(2400, () => setShowSize(true));
+      at(4200, () => setSpin(true));
+      at(9500, () => setSpin(false));
+    } else {
+      at(700, () => setShowSize(true));
+      at(1600, () => setSpin(true));
+      at(7500, () => setSpin(false));
+    }
+  };
   const open = OPEN_VIEWS[p.slug];
   const canOpen = Boolean(open && photos.length > 1);
   const is3d = mode === "3d";
@@ -73,6 +102,7 @@ export function ProductGallery({ product: p }: { product: Product }) {
               role="tab"
               aria-selected={mode === m}
               onClick={() => {
+                stopShow();
                 setMode(m);
                 setShowSize(false);
                 setOpen3d(false);
@@ -87,8 +117,11 @@ export function ProductGallery({ product: p }: { product: Product }) {
       )}
       {is3d ? (
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-[#f3ede4]">
-          <ProductViewer3D product={p} open={open3d} showSize={showSize} view={view} />
+          <div className="h-full w-full" onPointerDown={stopShow}>
+            <ProductViewer3D product={p} open={open3d} showSize={showSize} view={view} spin={spin} />
+          </div>
           <p className="pointer-events-none absolute left-3 top-3 rounded-full bg-surface/90 px-2.5 py-1 text-[11px] text-muted">Drag to turn · scroll to zoom</p>
+          <button type="button" onClick={playShow} className="absolute right-3 top-3 rounded-full bg-surface/95 px-3 py-1 text-xs font-medium shadow-pop hover:bg-surface">▶ Replay</button>
         </div>
       ) : null}
       {is3d && (
@@ -110,10 +143,9 @@ export function ProductGallery({ product: p }: { product: Product }) {
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface-alt">
         <button
           type="button"
-          onClick={() => setShowSize((v) => !v)}
-          className="absolute inset-0 h-full w-full cursor-zoom-in"
-          aria-label={showSize ? "Hide measurements" : "Show measurements"}
-          aria-pressed={showSize}
+          onClick={() => (info.has3d ? playShow() : setShowSize((v) => !v))}
+          className="group absolute inset-0 h-full w-full cursor-pointer"
+          aria-label={info.has3d ? "Play the 3D view: open it up and show its size" : showSize ? "Hide measurements" : "Show measurements"}
         >
           {photos.length > 0 && !p.imageUrl ? (
             photos.map((src, i) => (
@@ -128,6 +160,12 @@ export function ProductGallery({ product: p }: { product: Product }) {
             <ProductImage product={p} />
           )}
         </button>
+        {info.has3d && !showSize && (
+          <span className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-surface/95 px-3 py-1.5 text-xs font-medium text-ink shadow-pop">
+            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-primary" /></span>
+            Tap to see it open in 3D
+          </span>
+        )}
         {showSize && (
           <>
             <SizeOverlay />
@@ -172,7 +210,7 @@ export function ProductGallery({ product: p }: { product: Product }) {
       <p className="text-xs text-muted">
         {is3d
           ? "The 3D model is drawn to this product's exact size and finish."
-          : `Tap the picture to see its measurements.${info.has3d ? " Try the 3D view to open it up and turn it around." : ""} Product photos are AI-generated from the listed size and finish.`}
+          : `${info.has3d ? "Tap the picture to see it in 3D at its real size." : "Tap the picture to see its measurements."} Product photos are AI-generated from the listed size and finish.`}
       </p>
     </div>
   );

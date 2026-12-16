@@ -8,7 +8,9 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { Product } from "@/lib/types";
 import { FurnitureModel } from "./models";
 import { BookcaseWithDoors, Chest, Dresser, Sideboard, Wardrobe } from "./storage";
+import { Bed, Bench, ChairPair, CornerDesk, Desk, DiningSet, DiningTable, OfficeChair, WallShelves } from "./more";
 import { modelKind, woodColour } from "./materials";
+import { StudioLight } from "./StudioLight";
 import { viewerKind } from "./viewerInfo";
 
 function Model({ p, open }: { p: Product; open: boolean }) {
@@ -26,6 +28,30 @@ function Model({ p, open }: { p: Product; open: boolean }) {
       return <BookcaseWithDoors {...d} />;
     case "sideboard":
       return <Sideboard {...d} />;
+    case "storageBed":
+      return <Bed {...d} storage />;
+    case "slattedBed":
+      return <Bed {...d} slatted />;
+    case "bed":
+      return <Bed {...d} />;
+    case "table":
+      return <DiningTable {...d} />;
+    case "roundTable":
+      return <DiningTable {...d} round />;
+    case "diningSet":
+      return <DiningSet {...d} />;
+    case "chairPair":
+      return <ChairPair {...d} />;
+    case "bench":
+      return <Bench {...d} />;
+    case "desk":
+      return <Desk {...d} />;
+    case "cornerDesk":
+      return <CornerDesk {...d} />;
+    case "officeChair":
+      return <OfficeChair {...d} />;
+    case "wallShelf":
+      return <WallShelves {...d} />;
     default:
       return <FurnitureModel kind={modelKind(p.category)!} lengthCm={p.lengthCm} widthCm={p.widthCm} heightCm={p.heightCm} wood={d.wood} open={open} />;
   }
@@ -106,7 +132,7 @@ function CameraRig({ view, l, w, h }: { view: View; l: number; w: number; h: num
   return null;
 }
 
-export default function ProductViewer3D({ product: p, open, showSize, view }: { product: Product; open: boolean; showSize: boolean; view: View }) {
+export default function ProductViewer3D({ product: p, open, showSize, view, spin = false }: { product: Product; open: boolean; showSize: boolean; view: View; spin?: boolean }) {
   const l = p.lengthCm / 100;
   const w = p.widthCm / 100;
   const h = p.heightCm / 100;
@@ -121,9 +147,9 @@ export default function ProductViewer3D({ product: p, open, showSize, view }: { 
   return (
     <Canvas shadows dpr={[1, 2]} camera={{ position: [3, 2, 4], fov: 38 }}>
       <color attach="background" args={["#f3ede4"]} />
-      <hemisphereLight args={["#fff4e0", "#b89a74", 1]} />
-      <ambientLight intensity={0.3} color="#fff1dc" />
-      <directionalLight position={[-2.5, 4, 3]} intensity={1.7} color="#ffe7c4" castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0004} />
+      <StudioLight />
+      <hemisphereLight args={["#fff4e0", "#b89a74", 0.55]} />
+      <directionalLight position={[-2.5, 4, 3]} intensity={1.6} color="#ffe7c4" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-radius={6} />
       <directionalLight position={[3, 2, 2]} intensity={0.5} color="#fff" />
       <Model p={p} open={open} />
       {dims}
@@ -132,7 +158,7 @@ export default function ProductViewer3D({ product: p, open, showSize, view }: { 
         <meshStandardMaterial color="#e9dfd0" roughness={1} />
       </mesh>
       <ContactShadows position={[0, 0.002, 0]} scale={Math.max(l, w) * 2.5 + 1} opacity={0.4} blur={2.2} far={2} />
-      <OrbitControls makeDefault enableDamping minDistance={0.4} maxDistance={8} maxPolarAngle={Math.PI / 2.05} />
+      <OrbitControls makeDefault enableDamping autoRotate={spin} autoRotateSpeed={2.2} minDistance={0.4} maxDistance={8} maxPolarAngle={Math.PI / 2.05} />
       <CameraRig view={view} l={l} w={w} h={h} />
     </Canvas>
   );
