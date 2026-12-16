@@ -3,13 +3,15 @@ import type { Product } from "@/lib/types";
 import { dims, formatPrice, roomLabel } from "@/lib/format";
 import { ProductImage } from "./ProductImage";
 import { Badge } from "./ui";
+import { WishlistButton } from "./WishlistButton";
 
 export function ProductCard({ product }: { product: Product }) {
   const out = product.stock < 1;
   return (
+    <div className="relative">
     <Link
       href={`/products/${product.slug}`}
-      className={`group flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-card transition-transform duration-150 hover:-translate-y-0.5 ${out ? "opacity-60" : ""}`}
+      className={`group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-card transition-transform duration-150 hover:-translate-y-0.5 ${out ? "opacity-60" : ""}`}
     >
       <div className="aspect-[4/3] overflow-hidden bg-surface-alt">
         <ProductImage product={product} />
@@ -29,5 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </div>
     </Link>
+    {product.id !== "preview" && <WishlistButton productId={product.id} className="absolute right-3 top-3" />}
+    </div>
   );
 }

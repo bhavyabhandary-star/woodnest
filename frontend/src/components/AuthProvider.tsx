@@ -12,6 +12,8 @@ type AuthState = {
   setCartCount: (n: number) => void;
   logout: () => Promise<void>;
   toast: (message: string, tone?: "success" | "error") => void;
+  wishlist: Set<string>;
+  setWishlist: (ids: Set<string>) => void;
 };
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -26,6 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [cartCount, setCartCount] = useState(0);
+  const [wishlist, setWishlist] = useState<Set<string>>(new Set());
   const [toastMsg, setToastMsg] = useState<{ text: string; tone: "success" | "error" } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -34,6 +37,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const me = await api<{ user: User | null; cartCount: number }>("/auth/me");
       setUser(me.user);
       setCartCount(me.cartCount);
+      if (me.user) {
+        const w = await api<{ productIds: string[] }>("/wishlist").catch(() => ({ productIds: [] as string[] }));
+        setWishlist(new Set(w.productIds));
+      } else {
+        setWishlist(new Set());
+      }
     } catch {
       setUser(null);
       setCartCount(0);
@@ -50,6 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await api("/auth/logout", { method: "POST" }).catch(() => {});
     setUser(null);
     setCartCount(0);
+    setWishlist(new Set());
   }, []);
 
   const toast = useCallback((text: string, tone: "success" | "error" = "success") => {
@@ -59,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, cartCount, refresh, setCartCount, logout, toast }}>
+    <AuthContext.Provider value={{ user, loading, cartCount, refresh, setCartCount, logout, toast, wishlist, setWishlist }}>
       {children}
       {toastMsg && (
         <div

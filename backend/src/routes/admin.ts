@@ -4,6 +4,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { requireAdmin } from "../lib/auth.js";
 import { HttpError } from "../lib/errors.js";
+import { embedProducts } from "../lib/ai.js";
 
 export const adminRouter = Router();
 
@@ -41,6 +42,7 @@ adminRouter.get("/stats", async (_req, res) => {
     orders7d,
     revenue7d: revenue7d._sum.total ?? 0,
     pendingShip,
+    openReturns: await prisma.returnRequest.count({ where: { status: "REQUESTED" } }),
     assemblyShare: allLines ? Math.round((assemblyLines / allLines) * 100) : 0,
     lowStock,
   });
@@ -100,6 +102,7 @@ adminRouter.post("/products", async (req, res) => {
   const body = productSchema.parse(req.body);
   const slug = await uniqueSlug(body.slug || slugify(body.name));
   const product = await prisma.product.create({ data: { ...body, slug, imageUrl: body.imageUrl ?? null } });
+  void embedProducts([product.id]); // so the Room Helper can find it (skipped without a Voyage key)
   res.status(201).json({ product });
 });
 
@@ -111,6 +114,7 @@ adminRouter.patch("/products/:id", async (req, res) => {
   if (body.slug) data.slug = await uniqueSlug(body.slug, existing.id);
   if ("imageUrl" in req.body) data.imageUrl = body.imageUrl ?? null;
   const product = await prisma.product.update({ where: { id: existing.id }, data });
+  void embedProducts([product.id]);
   res.json({ product });
 });
 
@@ -157,7 +161,7 @@ adminRouter.get("/orders", async (req, res) => {
   const status = z.enum(STATUSES).optional().parse(req.query.status || undefined);
   const orders = await prisma.order.findMany({
     where: status ? { status } : { NOT: { status: "PENDING_PAYMENT" } },
-    include: { items: true, user: { select: { name: true, email: true } } },
+    include: { items: true, returnRequest: true, user: { select: { name: true, email: true } } },
     orderBy: { createdAt: "desc" },
     take: 200,
   });
@@ -194,4 +198,31 @@ adminRouter.patch("/orders/:id", async (req, res) => {
     include: { items: true, user: { select: { name: true, email: true } } },
   });
   res.json({ order: fresh });
+});
+
+// ---------- Returns ----------
+adminRouter.get("/returns", async (_req, res) => {
+  const returns = await prisma.returnRequest.findMany({
+    include: { order: { include: { items: true, user: { select: { name: true, email: true } } } } },
+    orderBy: [{ status: "asc" }, { createdAt: "desc" }],
+  });
+  res.json({ returns });
+});
+
+// Approve (stock goes back, payment marked refunded in test mode) or reject, with an optional note to the shopper.
+adminRouter.patch("/returns/:id", async (req, res) => {
+  const body = z.object({ status: z.enum(["APPROVED", "REJECTED"]), adminNote: z.string().trim().max(300).optional() }).parse(req.body);
+  const rr = await prisma.returnRequest.findUnique({ where: { id: req.params.id }, include: { order: { include: { items: true } } } });
+  if (!rr) throw new HttpError(404, "Return request not found.");
+  if (rr.status !== "REQUESTED") throw new HttpError(400, "This return has already been decided.");
+  await prisma.$transaction(async (tx) => {
+    await tx.returnRequest.update({ where: { id: rr.id }, data: { status: body.status, adminNote: body.adminNote || null } });
+    if (body.status === "APPROVED") {
+      await tx.order.update({ where: { id: rr.orderId }, data: { paymentStatus: "REFUNDED" } });
+      for (const i of rr.order.items) {
+        await tx.product.update({ where: { id: i.productId }, data: { stock: { increment: i.quantity } } });
+      }
+    }
+  });
+  res.json({ ok: true });
 });

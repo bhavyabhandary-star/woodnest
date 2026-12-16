@@ -11,6 +11,10 @@ import { pincodesRouter } from "./routes/pincodes.js";
 import { cartRouter } from "./routes/cart.js";
 import { ordersRouter } from "./routes/orders.js";
 import { adminRouter } from "./routes/admin.js";
+import { wishlistRouter } from "./routes/wishlist.js";
+import { reviewsRouter } from "./routes/reviews.js";
+import { roomHelperRouter } from "./routes/roomHelper.js";
+import { anthropic, voyageConfigured } from "./lib/ai.js";
 import { prisma } from "./lib/prisma.js";
 
 const app = express();
@@ -31,14 +35,17 @@ const health = async (_req: express.Request, res: express.Response) => {
   } catch {
     database = "unreachable";
   }
-  res.json({ status: "ok", time: new Date().toISOString(), database, payments: activeProvider() });
+  res.json({ status: "ok", time: new Date().toISOString(), database, payments: activeProvider(), ai: Boolean(anthropic()), embeddings: voyageConfigured() });
 };
 app.get("/health", health);
 app.get("/api/health", health);
 
 app.get("/api/config", (_req, res) => res.json({ paymentProvider: activeProvider() }));
 app.use("/api/auth", authRouter);
+app.use("/api/products/:slug/reviews", reviewsRouter);
 app.use("/api/products", productsRouter);
+app.use("/api/wishlist", wishlistRouter);
+app.use("/api/room-helper", roomHelperRouter);
 app.use("/api/pincodes", pincodesRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/orders", ordersRouter);

@@ -1,0 +1,72 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { prisma } from "./prisma.js";
+
+// AI helpers. Keys live only in environment variables (backend/.env locally, Render in production).
+// Every caller must cope with these returning null: the store keeps working without AI.
+
+export const ROOM_HELPER_MODEL = "claude-sonnet-5-5";
+export const SUMMARY_MODEL = "claude-haiku-5-5";
+const VOYAGE_MODEL = "voyage-4-lite";
+export const EMBEDDING_DIMS = 512;
+
+let client: Anthropic | null = null;
+export function anthropic(): Anthropic | null {
+  if (!process.env.ANTHROPIC_API_KEY) return null;
+  client ??= new Anthropic({ timeout: 45_000, maxRetries: 1 });
+  return client;
+}
+
+export function voyageConfigured() {
+  return Boolean(process.env.VOYAGE_API_KEY);
+}
+
+// Turns text into vectors with Voyage. "document" for products, "query" for what a shopper typed.
+export async function embed(texts: string[], inputType: "document" | "query"): Promise<number[][] | null> {
+  const key = process.env.VOYAGE_API_KEY;
+  if (!key || texts.length === 0) return null;
+  try {
+    const res = await fetch("https://api.voyageai.com/v1/embeddings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+      body: JSON.stringify({ input: texts, model: VOYAGE_MODEL, input_type: inputType, output_dimension: EMBEDDING_DIMS }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!res.ok) {
+      console.error("Voyage error", res.status, (await res.text()).slice(0, 200));
+      return null;
+    }
+    const data = (await res.json()) as { data: { embedding: number[]; index: number }[] };
+    return data.data.sort((a, b) => a.index - b.index).map((d) => d.embedding);
+  } catch (e) {
+    console.error("Voyage request failed", (e as Error).message);
+    return null;
+  }
+}
+
+type EmbeddableProduct = {
+  id: string; name: string; room: string; category: string; material: string; finish: string;
+  description: string; lengthCm: number; widthCm: number; heightCm: number;
+};
+
+export function productText(p: EmbeddableProduct) {
+  return `${p.name}. ${p.category} for the ${p.room.toLowerCase()} room. ${p.material}, ${p.finish} finish. ${p.lengthCm} x ${p.widthCm} x ${p.heightCm} cm. ${p.description}`;
+}
+
+// Stores embeddings for the given products (or every product missing one). Returns how many were stored.
+export async function embedProducts(ids?: string[]): Promise<number> {
+  if (!voyageConfigured()) return 0;
+  const products = ids
+    ? await prisma.product.findMany({ where: { id: { in: ids } } })
+    : await prisma.$queryRaw<EmbeddableProduct[]>`SELECT id, name, room::text AS room, category, material, finish, description, "lengthCm", "widthCm", "heightCm" FROM "Product" WHERE embedding IS NULL`;
+  let stored = 0;
+  for (let i = 0; i < products.length; i += 64) {
+    const batch = products.slice(i, i + 64);
+    const vectors = await embed(batch.map(productText), "document");
+    if (!vectors) break;
+    for (let j = 0; j < batch.length; j++) {
+      await prisma.$executeRaw`UPDATE "Product" SET embedding = ${JSON.stringify(vectors[j])}::vector WHERE id = ${batch[j].id}`;
+      stored++;
+    }
+  }
+  return stored;
+}

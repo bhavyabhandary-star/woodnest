@@ -19,6 +19,7 @@ const checkoutSchema = z.object({
 });
 
 const orderInclude = {
+  returnRequest: true,
   items: { include: { product: { select: { slug: true, imageUrl: true, category: true, room: true } } } },
 } as const;
 
@@ -175,6 +176,22 @@ ordersRouter.post("/:id/cancel", async (req, res) => {
   });
   const fresh = await prisma.order.findUniqueOrThrow({ where: { id: order.id }, include: orderInclude });
   res.json({ order: fresh });
+});
+
+export const RETURN_WINDOW_DAYS = 30;
+
+// POST /api/orders/:id/return: request a return within 30 days of delivery.
+ordersRouter.post("/:id/return", async (req, res) => {
+  const { reason } = z.object({ reason: z.string().trim().min(5, "Tell us briefly why").max(500) }).parse(req.body);
+  const order = await prisma.order.findFirst({ where: { id: req.params.id, userId: req.user!.id }, include: { returnRequest: true } });
+  if (!order) throw new HttpError(404, "Order not found.");
+  if (order.status !== "DELIVERED" || !order.deliveredAt) throw new HttpError(400, "You can request a return once the order is delivered.");
+  const days = (Date.now() - order.deliveredAt.getTime()) / 86_400_000;
+  if (days > RETURN_WINDOW_DAYS) throw new HttpError(400, "The 30-day return window for this order has closed.");
+  if (order.returnRequest) throw new HttpError(409, "A return has already been requested for this order.");
+  await prisma.returnRequest.create({ data: { orderId: order.id, reason } });
+  const fresh = await prisma.order.findUniqueOrThrow({ where: { id: order.id }, include: orderInclude });
+  res.status(201).json({ order: fresh });
 });
 
 // GET /api/orders: the logged-in shopper's own orders (unpaid attempts are hidden).

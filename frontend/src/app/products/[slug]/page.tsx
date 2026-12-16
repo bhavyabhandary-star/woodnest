@@ -10,6 +10,8 @@ import { ProductImage } from "@/components/ProductImage";
 import { ProductCard } from "@/components/ProductCard";
 import { PincodeChecker } from "@/components/PincodeChecker";
 import { useAuth } from "@/components/AuthProvider";
+import { Reviews } from "@/components/Reviews";
+import { WishlistButton } from "@/components/WishlistButton";
 import { Badge, Button, EmptyState, buttonClass } from "@/components/ui";
 
 export default function ProductPage() {
@@ -73,7 +75,10 @@ export default function ProductPage() {
               <Badge tone="sage">{roomLabel(p.room)}</Badge>
               <span className="text-sm text-muted">{p.category}</span>
             </div>
-            <h1 className="mt-2 font-display text-3xl md:text-4xl">{p.name}</h1>
+            <div className="mt-2 flex items-start justify-between gap-3">
+              <h1 className="font-display text-3xl md:text-4xl">{p.name}</h1>
+              <WishlistButton productId={p.id} withLabel />
+            </div>
             <div className="mt-3 flex items-center gap-3">
               <span className="text-2xl font-semibold tabular-nums">{formatPrice(p.price)}</span>
               {out ? <Badge tone="danger">Out of stock</Badge> : p.stock <= 3 ? <Badge tone="warning">Only {p.stock} left</Badge> : <Badge tone="success">In stock</Badge>}
@@ -121,6 +126,8 @@ export default function ProductPage() {
           </div>
         </div>
       </div>
+
+      <Reviews slug={p.slug} />
 
       {related.length > 0 && (
         <section>

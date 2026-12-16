@@ -10,6 +10,7 @@ type Stats = {
   productCount: number; activePincodes: number; ordersToday: number; revenueToday: number;
   orders7d: number; revenue7d: number; pendingShip: number; assemblyShare: number;
   lowStock: { id: string; name: string; stock: number }[];
+  openReturns: number;
 };
 
 export default function AdminDashboard() {
@@ -26,6 +27,7 @@ export default function AdminDashboard() {
     { label: "Orders, last 7 days", value: s.orders7d },
     { label: "Revenue, last 7 days", value: formatPrice(s.revenue7d) },
     { label: "Waiting to ship", value: s.pendingShip, href: "/admin/orders?status=PLACED" },
+    { label: "Open return requests", value: s.openReturns, href: "/admin/returns" },
     { label: "Order lines with assembly", value: `${s.assemblyShare}%` },
     { label: "Active products", value: s.productCount, href: "/admin/products" },
     { label: "Serviceable pincodes", value: s.activePincodes, href: "/admin/pincodes" },

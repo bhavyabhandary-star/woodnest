@@ -8,6 +8,7 @@ import type { Cart, Order, PincodeResult } from "@/lib/types";
 import { formatPrice, formatShortDate } from "@/lib/format";
 import { useAuth } from "@/components/AuthProvider";
 import { OrderSummary } from "@/components/OrderSummary";
+import { findMyLocation } from "@/lib/location";
 import { Alert, Button, Card, EmptyState, Field, Input, PageTitle, buttonClass } from "@/components/ui";
 
 type CheckoutResult = { orderId: string; provider: "STRIPE" | "SIMULATED"; redirectUrl?: string; total: number };
@@ -23,6 +24,22 @@ function CheckoutInner() {
   const [placing, setPlacing] = useState(false);
   const [pending, setPending] = useState<CheckoutResult | null>(null);
   const [paying, setPaying] = useState<"success" | "failure" | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [locError, setLocError] = useState("");
+
+  async function fillFromLocation() {
+    setLocError("");
+    setLocating(true);
+    try {
+      const loc = await findMyLocation();
+      if (!loc.pincode) setLocError("We found your area but not its pincode. Please type it.");
+      setForm((f) => ({ ...f, pincode: loc.pincode ?? f.pincode, city: loc.city ?? f.city }));
+    } catch (e) {
+      setLocError((e as Error).message);
+    } finally {
+      setLocating(false);
+    }
+  }
 
   useEffect(() => {
     api<Cart>("/cart")
@@ -111,6 +128,11 @@ function CheckoutInner() {
                 <Input inputMode="numeric" maxLength={6} autoComplete="postal-code" value={form.pincode} onChange={(e) => setForm({ ...form, pincode: e.target.value.replace(/\D/g, "") })} disabled={!!pending} />
               </Field>
               <Field label="City"><Input autoComplete="address-level2" value={form.city} onChange={set("city")} disabled={!!pending} /></Field>
+              <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
+                <Button type="button" variant="secondary" size="sm" onClick={fillFromLocation} loading={locating} disabled={!!pending}>📍 Use my location</Button>
+                <span className="text-xs text-muted">Fills pincode and city. Your location is used once and not saved.</span>
+                {locError && <span className="w-full text-xs text-danger">{locError}</span>}
+              </div>
               {pin && (
                 <div className="sm:col-span-2">
                   {pin.serviceable ? (

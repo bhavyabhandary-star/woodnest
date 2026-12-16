@@ -11,6 +11,7 @@ const NAV = [
   { href: "/admin/products", label: "Products" },
   { href: "/admin/pincodes", label: "Pincodes" },
   { href: "/admin/orders", label: "Orders" },
+  { href: "/admin/returns", label: "Returns" },
 ];
 
 export function AdminShell({ children }: { children: ReactNode }) {

@@ -77,6 +77,16 @@ export type Order = {
   createdAt: string;
   items: OrderItem[];
   user?: { name: string; email: string };
+  returnRequest?: ReturnRequest | null;
+};
+
+export type ReturnRequest = {
+  id: string;
+  orderId: string;
+  reason: string;
+  status: "REQUESTED" | "APPROVED" | "REJECTED";
+  adminNote: string | null;
+  createdAt: string;
 };
 
 export type PincodeResult = {
@@ -90,3 +100,24 @@ export type PincodeResult = {
 };
 
 export type Pincode = { id: string; code: string; city: string; state: string; active: boolean };
+
+export type ReviewsResponse = {
+  average: number | null;
+  count: number;
+  reviews: { id: string; rating: number; text: string; name: string; createdAt: string; mine: boolean }[];
+  summary: { text: string; tags: { aspect: string; verdict: string }[]; reviewCount: number; updatedAt: string } | null;
+  canReview: boolean;
+  hasReviewed: boolean;
+};
+
+export type RoomHelperResult = {
+  picks: { reason: string; product: Product }[];
+  total: number;
+  budget?: number;
+  floorUsedPercent?: number;
+  overview: string | null;
+  ai: boolean;
+  model: string | null;
+  retrieval: "vector" | "keyword";
+  message: string | null;
+};

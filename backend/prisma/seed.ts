@@ -1,6 +1,7 @@
 // Seed data for WoodNest. Safe to re-run: every row is upserted by a unique key.
 import { PrismaClient, type Room } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { randomBytes } from "node:crypto";
 
 try {
   process.loadEnvFile();
@@ -86,6 +87,77 @@ async function upsertUser(name: string, email: string | undefined, password: str
   console.log(`${role} login ready: ${email}`);
 }
 
+// Sample reviews so the ratings and the AI "Customers say" summary can be shown in the demo.
+// They come from three seeded demo buyer accounts with delivered orders (not real customers).
+const demoBuyers = [
+  { key: "1", name: "Ananya" },
+  { key: "2", name: "Rohit" },
+  { key: "3", name: "Meera" },
+];
+const sampleReviews: Record<string, [number, string][]> = {
+  "aranya-3-seater-sofa": [
+    [5, "Really solid frame and the honey finish looks warmer than in the photos. Cushions are firm but comfortable."],
+    [4, "Comfortable and well built. Assembly took our two-person team about 40 minutes, worth paying for it."],
+    [4, "Good sofa for the price. The fabric picks up a little lint, otherwise very happy after two months."],
+  ],
+  "nidra-queen-bed-with-storage": [
+    [5, "The hydraulic storage is a lifesaver in a small flat. Lifts easily even with the mattress on."],
+    [3, "Sturdy bed, but assembly was tricky and one panel had a small scratch. Support replaced it quickly."],
+    [4, "Exactly the size listed and fits our 152 x 198 mattress perfectly. Lots of storage space underneath."],
+  ],
+  "lekhan-study-desk": [
+    [5, "Perfect for working from home. Fits my laptop and a 27 inch monitor with room to spare."],
+    [4, "Solid sheesham, drawers slide smoothly. Wish it had a keyboard tray, but the cable slot is handy."],
+    [5, "Easy to assemble myself in 20 minutes. Feels much sturdier than the engineered wood desk I had before."],
+  ],
+  "utsav-6-seater-dining-table": [
+    [5, "Beautiful table, seats six without elbows bumping."],
+    [4, "Lovely grain. Heavy, so make sure you have help when it arrives."],
+  ],
+};
+
+async function seedSampleReviews() {
+  for (const b of demoBuyers) {
+    const email = `demo-buyer-${b.key}@woodnest.test`;
+    const user = await prisma.user.upsert({
+      where: { email },
+      update: {},
+      // random password nobody knows: these accounts exist only to own the sample reviews
+      create: { email, name: b.name, passwordHash: await bcrypt.hash(randomBytes(16).toString("hex"), 10) },
+    });
+    for (const [slug, reviews] of Object.entries(sampleReviews)) {
+      const idx = demoBuyers.indexOf(b);
+      const review = reviews[idx];
+      if (!review) continue;
+      const product = await prisma.product.findUnique({ where: { slug } });
+      if (!product) continue;
+      const orderNumber = `WN-SAMPLE-${b.key}-${product.id.slice(-6).toUpperCase()}`;
+      const exists = await prisma.order.findUnique({ where: { orderNumber } });
+      if (!exists) {
+        const placed = new Date(Date.now() - 40 * 86_400_000);
+        const delivered = new Date(Date.now() - 33 * 86_400_000);
+        const from = new Date(placed.getTime() + 5 * 86_400_000);
+        const to = new Date(placed.getTime() + 10 * 86_400_000);
+        await prisma.order.create({
+          data: {
+            orderNumber, userId: user.id, status: "DELIVERED", paymentStatus: "PAID", paymentProvider: "SIMULATED",
+            paymentRef: "SIM-SAMPLE", fullName: b.name, phone: "9000000000", addressLine: "Sample address",
+            city: "Bengaluru", pincode: "560001", subtotal: product.price, assemblyFee: 0, total: product.price,
+            expectedDeliveryFrom: from, expectedDeliveryTo: to, paidAt: placed, deliveredAt: delivered, createdAt: placed,
+            items: { create: { productId: product.id, productName: product.name, unitPrice: product.price, quantity: 1, assembly: false, assemblyFee: 0, lineTotal: product.price } },
+          },
+        });
+      }
+      await prisma.review.upsert({
+        where: { userId_productId: { userId: user.id, productId: product.id } },
+        update: { rating: review[0], text: review[1] },
+        create: { userId: user.id, productId: product.id, rating: review[0], text: review[1] },
+      });
+    }
+  }
+  console.log(`Sample reviews: ${await prisma.review.count()}`);
+}
+
 async function main() {
   for (const p of products) {
     const slug = slugify(p.name);
@@ -100,6 +172,7 @@ async function main() {
     await prisma.pincode.upsert({ where: { code: pin.code }, update: { ...pin, active: true }, create: pin });
   }
   await upsertUser("WoodNest Admin", process.env.SEED_ADMIN_EMAIL, process.env.SEED_ADMIN_PASSWORD, "ADMIN");
+  await seedSampleReviews();
   await upsertUser("Demo Shopper", process.env.SEED_SHOPPER_EMAIL, process.env.SEED_SHOPPER_PASSWORD, "USER");
 
   const counts = await Promise.all([

@@ -20,6 +20,7 @@ export function Header() {
         </Link>
         <nav className="hidden items-center gap-4 text-sm md:flex">
           <Link href="/products" className="hover:text-primary">Shop all</Link>
+          <Link href="/room-helper" className="font-medium text-sage hover:text-primary">Room Helper</Link>
           {ROOMS.map((r) => (
             <Link key={r.value} href={`/rooms/${r.slug}`} className="text-muted hover:text-primary">
               {r.label}
@@ -58,6 +59,7 @@ export function Header() {
               {menu && (
                 <div className="absolute right-0 mt-2 w-48 overflow-hidden rounded-xl border border-line bg-surface text-sm shadow-pop" onClick={() => setMenu(false)}>
                   <Link href="/orders" className="block px-4 py-2.5 hover:bg-surface-alt">My orders</Link>
+                  <Link href="/wishlist" className="block px-4 py-2.5 hover:bg-surface-alt">Wishlist</Link>
                   {user.role === "ADMIN" && (
                     <Link href="/admin" className="block px-4 py-2.5 hover:bg-surface-alt">Admin</Link>
                   )}
@@ -83,6 +85,7 @@ export function Header() {
       </div>
       <nav className="flex gap-4 overflow-x-auto px-4 pb-2 text-sm md:hidden">
         <Link href="/products" className="whitespace-nowrap">Shop all</Link>
+        <Link href="/room-helper" className="whitespace-nowrap font-medium text-sage">Room Helper</Link>
         {ROOMS.map((r) => (
           <Link key={r.value} href={`/rooms/${r.slug}`} className="whitespace-nowrap text-muted">
             {r.label}
