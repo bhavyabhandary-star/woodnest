@@ -1,9 +1,16 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import dynamic from "next/dynamic";
 import { useState } from "react";
+import { viewerInfo } from "./room3d/viewerInfo";
 import type { Product } from "@/lib/types";
 import { ProductImage, productPhotos } from "./ProductImage";
+
+const ProductViewer3D = dynamic(() => import("./room3d/ProductViewer3D"), {
+  ssr: false,
+  loading: () => <div className="flex h-full items-center justify-center text-sm text-muted">Loading 3D view…</div>,
+});
 
 // Second photos that show the piece opened up, and what the button says.
 const OPEN_VIEWS: Record<string, [string, string]> = {
@@ -44,11 +51,62 @@ export function ProductGallery({ product: p }: { product: Product }) {
   const photos = productPhotos(p.slug);
   const [index, setIndex] = useState(0);
   const [showSize, setShowSize] = useState(false);
+  const [mode, setMode] = useState<"photo" | "3d">("photo");
+  const [open3d, setOpen3d] = useState(false);
+  const [view, setView] = useState<"overview" | "closeup">("overview");
+  const info = viewerInfo(p);
   const open = OPEN_VIEWS[p.slug];
   const canOpen = Boolean(open && photos.length > 1);
+  const is3d = mode === "3d";
+  const pill = "rounded-full px-3 py-1.5 text-xs font-medium shadow-pop transition-colors";
+  const idle = `${pill} bg-surface/95 hover:bg-surface`;
+  const on = `${pill} bg-primary text-white`;
 
   return (
     <div className="space-y-3">
+      {info.has3d && (
+        <div className="inline-flex rounded-full border border-line bg-surface p-1 text-sm" role="tablist" aria-label="View">
+          {(["photo", "3d"] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="tab"
+              aria-selected={mode === m}
+              onClick={() => {
+                setMode(m);
+                setShowSize(false);
+                setOpen3d(false);
+                setView("overview");
+              }}
+              className={`rounded-full px-4 py-1 font-medium ${mode === m ? "bg-primary text-white" : "text-muted hover:text-ink"}`}
+            >
+              {m === "photo" ? "Photo" : "3D view"}
+            </button>
+          ))}
+        </div>
+      )}
+      {is3d ? (
+        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-[#f3ede4]">
+          <ProductViewer3D product={p} open={open3d} showSize={showSize} view={view} />
+          <p className="pointer-events-none absolute left-3 top-3 rounded-full bg-surface/90 px-2.5 py-1 text-[11px] text-muted">Drag to turn · scroll to zoom</p>
+        </div>
+      ) : null}
+      {is3d && (
+          <div className="flex flex-wrap gap-2">
+            {info.openLabels && (
+              <button type="button" onClick={() => setOpen3d((v) => !v)} className={open3d ? on : idle}>
+                {open3d ? info.openLabels[1] : info.openLabels[0]}
+              </button>
+            )}
+            <button type="button" onClick={() => setShowSize((v) => !v)} className={showSize ? on : idle}>
+              📏 {showSize ? "Hide size" : "Show size"}
+            </button>
+            <button type="button" onClick={() => setView((v) => (v === "overview" ? "closeup" : "overview"))} className={view === "closeup" ? on : idle}>
+              🔍 {view === "closeup" ? "Full view" : "Close-up"}
+            </button>
+          </div>
+      )}
+      {!is3d && (
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface-alt">
         <button
           type="button"
@@ -95,7 +153,8 @@ export function ProductGallery({ product: p }: { product: Product }) {
           </button>
         </div>
       </div>
-      {photos.length > 1 && !p.imageUrl && (
+      )}
+      {!is3d && photos.length > 1 && !p.imageUrl && (
         <div className="flex gap-2">
           {photos.map((src, i) => (
             <button
@@ -110,7 +169,11 @@ export function ProductGallery({ product: p }: { product: Product }) {
           ))}
         </div>
       )}
-      <p className="text-xs text-muted">Tap the picture to see its measurements. Product photos are AI-generated from the listed size and finish.</p>
+      <p className="text-xs text-muted">
+        {is3d
+          ? "The 3D model is drawn to this product's exact size and finish."
+          : `Tap the picture to see its measurements.${info.has3d ? " Try the 3D view to open it up and turn it around." : ""} Product photos are AI-generated from the listed size and finish.`}
+      </p>
     </div>
   );
 }

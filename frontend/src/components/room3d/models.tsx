@@ -42,14 +42,14 @@ function FlapDoor({ open, width, height, wood, delay }: { open: boolean; width: 
   );
 }
 
-function Wood({ colour, rough = 0.55 }: { colour: string; rough?: number }) {
+export function Wood({ colour, rough = 0.55 }: { colour: string; rough?: number }) {
   return <meshStandardMaterial color={colour} roughness={rough} metalness={0.02} />;
 }
-function Fabric({ colour = LINEN }: { colour?: string }) {
+export function Fabric({ colour = LINEN }: { colour?: string }) {
   return <meshStandardMaterial color={colour} roughness={0.95} metalness={0} />;
 }
 
-function Box({ size, position, children, radius = 0 }: { size: [number, number, number]; position: [number, number, number]; children: ReactNode; radius?: number }) {
+export function Box({ size, position, children, radius = 0 }: { size: [number, number, number]; position: [number, number, number]; children: ReactNode; radius?: number }) {
   if (radius > 0) {
     return (
       <RoundedBox args={size} radius={Math.min(radius, ...size.map((s) => s / 2 - 0.001))} smoothness={3} position={position} castShadow receiveShadow>
@@ -65,7 +65,7 @@ function Box({ size, position, children, radius = 0 }: { size: [number, number, 
   );
 }
 
-function Legs({ l, w, h, colour, inset = 0.06, r = 0.022 }: { l: number; w: number; h: number; colour: string; inset?: number; r?: number }) {
+export function Legs({ l, w, h, colour, inset = 0.06, r = 0.022 }: { l: number; w: number; h: number; colour: string; inset?: number; r?: number }) {
   const xs = [-l / 2 + inset, l / 2 - inset];
   const zs = [-w / 2 + inset, w / 2 - inset];
   return (
@@ -192,7 +192,7 @@ function TvUnit({ l, w, h, wood, open = false }: Dims) {
           {/* the shelf space behind each door, seen when it opens */}
           <mesh position={[0, 0, -0.004]}>
             <boxGeometry args={[doorW - 0.03, body - 0.07, 0.002]} />
-            <meshStandardMaterial color="#2b1f17" roughness={0.9} />
+            <meshStandardMaterial color="#7a5a3e" roughness={0.9} />
           </mesh>
           <mesh position={[0, 0, -0.002]}>
             <boxGeometry args={[doorW - 0.03, 0.014, 0.004]} />
