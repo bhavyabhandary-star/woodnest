@@ -3,8 +3,9 @@
 An online furniture store built for LEAP AI Residency Evaluation 1, from an empty folder with Claude Code.
 Shoppers check delivery for their pincode, pick furniture, add assembly and pay in test mode. Admins manage products, serviceable pincodes and orders.
 
-- **Live store:** _to be added after deploy_
-- **API health:** _to be added after deploy_ (`/health`)
+- **Live store:** https://woodnest-black.vercel.app
+- **API health:** https://woodnest-api.onrender.com/health (free Render server: the first request after a quiet spell can take about a minute)
+- **Repo:** https://github.com/bhavyabhandary-star/woodnest
 
 ## Tech stack
 
@@ -56,4 +57,19 @@ npm run dev              # store on http://localhost:3000
 
 ## Tests
 
-_To be filled in on Friday: 8 to 10 checks with Pass/Fail, including wrong use._
+Run against the live URL on 16 Dec 2026 (scripted through the Vercel site, so the /api rewrite and login cookie were exercised too). To re-check by hand before submitting.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | A new shopper can sign up; logging in with a wrong password shows "Wrong email or password." | Pass |
+| 2 | Searching "sofa" returns only sofas; filtering Study + teak returns only matching products | Pass |
+| 3 | Pincode 560001 shows "Delivers to Bengaluru" with dates 5 and 10 days from today | Pass |
+| 4 | Pincode 999999 shows "Sorry, we don't deliver to 999999 yet" | Pass |
+| 5 | Wrong use: checkout to 999999 is blocked by the server even when called directly (PINCODE_NOT_SERVICEABLE) | Pass |
+| 6 | Wrong use: checkout with an empty cart is blocked ("Your cart is empty.") | Pass |
+| 7 | 2 sofas with assembly + 1 desk without: assembly adds ₹998 (499 × 2) only for the sofas | Pass |
+| 8 | Paying (simulated) saves the order as Placed/Paid with expected delivery from +5 to +10 days, and empties the cart | Pass |
+| 9 | Wrong use: logged-out visitor opening /cart is sent to /login; a shopper calling an admin API gets 403 | Pass |
+| 10 | Wrong use: opening another user's order id returns "Order not found" (404) | Pass |
+| 11 | Admin adds a product and it appears in the store; admin edits its price | Pass |
+| 12 | Wrong use: a shopper can't cancel an order once the admin has marked it shipped | Pass |
