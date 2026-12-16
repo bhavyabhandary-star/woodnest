@@ -14,7 +14,7 @@ import { adminRouter } from "./routes/admin.js";
 import { wishlistRouter } from "./routes/wishlist.js";
 import { reviewsRouter } from "./routes/reviews.js";
 import { roomHelperRouter } from "./routes/roomHelper.js";
-import { anthropic, voyageConfigured } from "./lib/ai.js";
+import { aiStatus, voyageConfigured } from "./lib/ai.js";
 import { prisma } from "./lib/prisma.js";
 
 const app = express();
@@ -35,7 +35,7 @@ const health = async (_req: express.Request, res: express.Response) => {
   } catch {
     database = "unreachable";
   }
-  res.json({ status: "ok", time: new Date().toISOString(), database, payments: activeProvider(), ai: Boolean(anthropic()), embeddings: voyageConfigured() });
+  res.json({ status: "ok", time: new Date().toISOString(), database, payments: activeProvider(), ai: aiStatus(), embeddings: voyageConfigured() });
 };
 app.get("/health", health);
 app.get("/api/health", health);

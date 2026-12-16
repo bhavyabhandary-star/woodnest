@@ -108,8 +108,8 @@ export default function RoomHelperPage() {
               {result.picks.length > 0 && (
                 <>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Badge tone={result.ai ? "sage" : "neutral"}>{result.ai ? "AI suggestion" : "Best matches (AI not available right now)"}</Badge>
-                    <Badge tone="neutral">Retrieval: {result.retrieval === "vector" ? "semantic search" : "keyword match"}</Badge>
+                    <Badge tone="sage">{result.retrieval === "vector" ? "Found by AI semantic search" : "Found by keyword match"}</Badge>
+                    <Badge tone="neutral">{result.ai ? `Explained by Claude` : "Explained from product data"}</Badge>
                   </div>
                   {result.overview && <p className="text-sm leading-relaxed">{result.overview}</p>}
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -133,7 +133,7 @@ export default function RoomHelperPage() {
                     </dl>
                     <Button onClick={addAll} loading={adding}>Add all to cart</Button>
                   </Card>
-                  {result.ai && <p className="text-xs text-muted">Suggestions written by AI ({result.model}) from our product data. Check sizes before you buy.</p>}
+                  <p className="text-xs text-muted">{result.ai ? `Reasons written by AI (${result.model}) from our product data.` : "Products ranked with Voyage embeddings over our catalogue; sizes, budget and floor space checked by the server."} Check sizes before you buy.</p>
                 </>
               )}
             </>

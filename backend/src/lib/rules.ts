@@ -37,3 +37,8 @@ export function priceCart(lines: Line[]) {
 export function isValidPincodeFormat(code: string) {
   return /^[1-9][0-9]{5}$/.test(code);
 }
+
+/** ₹ with Indian digit grouping, e.g. ₹1,12,496. */
+export function formatInr(amount: number) {
+  return `₹${Math.round(amount).toLocaleString("en-IN")}`;
+}

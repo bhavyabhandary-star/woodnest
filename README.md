@@ -37,6 +37,8 @@ See [docs/](docs/README.md) for the PRD, architecture, ERD, API routes, site map
 - **30-day returns**: a delivered order shows "Request a return" for 30 days. Admin approves (refund marked, stock restored) or rejects on `/admin/returns`.
 - **Use my location** at checkout: with the shopper's permission, the browser location is turned into a pincode and city (BigDataCloud's free client-side lookup). It is used once and not stored.
 
+**How the AI runs on the live site:** semantic search (Voyage embeddings in pgvector) is on for the Room Helper. Claude is built in and tested, but the live site runs **without Anthropic API credit by choice** (a paid add-on separate from a Claude subscription). Without it, the Room Helper still retrieves and ranks products with Voyage and explains each pick from product data (style match, size and share of the floor, total against budget), clearly labelled "Explained from product data". Review summaries only appear when Claude is available; otherwise the reviews show on their own. Adding credit to the same key turns both Claude features on with no code change. After a billing or key error the server stops calling Claude for 30 minutes, so pages stay fast.
+
 **Sample data note:** the seed adds 11 sample reviews from three demo buyer accounts (`demo-buyer-N@woodnest.test`) with sample delivered orders, so the review summary can be shown in the demo. They are seeded test data, not real customers.
 
 ## Run it locally

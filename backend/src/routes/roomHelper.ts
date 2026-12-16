@@ -3,7 +3,8 @@ import { z } from "zod";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { prisma } from "../lib/prisma.js";
 import { HttpError } from "../lib/errors.js";
-import { anthropic, embed, ROOM_HELPER_MODEL } from "../lib/ai.js";
+import { anthropic, embed, noteAiFailure, ROOM_HELPER_MODEL } from "../lib/ai.js";
+import { formatInr } from "../lib/rules.js";
 
 // AI Room Helper (RAG):
 // 1. Retrieve: SQL picks products for that room that physically fit and are in stock and within budget.
@@ -140,16 +141,27 @@ roomHelperRouter.post("/", async (req, res) => {
         }
       }
     } catch (e) {
+      noteAiFailure(e);
       console.error("Room Helper AI failed", (e as Error).message);
     }
   }
 
-  // 3. Fallback without AI: best-ranked candidates that fit together.
+  // 3. Without Claude: the best-ranked candidates that fit together, explained from product data.
   if (!aiUsed) {
-    picks = enforceLimits(candidates, input.budget, floorLimit).map((c) => ({
-      product: c,
-      reason: `${c.lengthCm} × ${c.widthCm} cm fits your room, in ${c.material.toLowerCase()} with a ${c.finish.toLowerCase()} finish.`,
-    }));
+    const roomM2 = (input.lengthCm * input.widthCm) / 10_000;
+    picks = enforceLimits(candidates, input.budget, floorLimit).map((c, i) => {
+      const share = Math.round((footprint(c) / floorArea) * 100);
+      const match = c.similarity != null && i === 0 ? "Closest match to your style" : "Matches your style";
+      return {
+        product: c,
+        reason: `${match}: ${c.material.toLowerCase()} in a ${c.finish.toLowerCase()} finish. At ${c.lengthCm} × ${c.widthCm} cm it takes ${share}% of your ${roomM2.toFixed(1)} m² floor.`,
+      };
+    });
+    if (picks.length > 0) {
+      const sum = picks.reduce((n, p) => n + p.product.price, 0);
+      const left = input.budget - sum;
+      overview = `${picks.length} pieces chosen from in-stock ${input.room.toLowerCase()} furniture that fits a ${input.lengthCm} × ${input.widthCm} cm room, one of each kind, ranked by how closely they match "${input.style}". Together they cost ${formatInr(sum)}${left > 0 ? `, leaving ${formatInr(left)} of your budget` : ""}.`;
+    }
   }
 
   const total = picks.reduce((n, p) => n + p.product.price, 0);

@@ -10,10 +10,25 @@ const VOYAGE_MODEL = "voyage-4-lite";
 export const EMBEDDING_DIMS = 512;
 
 let client: Anthropic | null = null;
+let pausedUntil = 0;
+
 export function anthropic(): Anthropic | null {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
+  if (!process.env.ANTHROPIC_API_KEY || Date.now() < pausedUntil) return null;
   client ??= new Anthropic({ timeout: 45_000, maxRetries: 1 });
   return client;
+}
+
+/** "on", "off" (no key) or "paused" (the account can't be used right now, e.g. no credit). */
+export function aiStatus(): "on" | "off" | "paused" {
+  if (!process.env.ANTHROPIC_API_KEY) return "off";
+  return Date.now() < pausedUntil ? "paused" : "on";
+}
+
+/** After an account problem (no credit, bad key), stop calling Claude for 30 minutes so pages stay fast. */
+export function noteAiFailure(e: unknown) {
+  const status = (e as { status?: number }).status;
+  const msg = (e as Error).message ?? "";
+  if (status === 401 || status === 403 || /credit balance/i.test(msg)) pausedUntil = Date.now() + 30 * 60_000;
 }
 
 export function voyageConfigured() {

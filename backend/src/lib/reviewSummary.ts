@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { prisma } from "./prisma.js";
-import { anthropic, SUMMARY_MODEL } from "./ai.js";
+import { anthropic, SUMMARY_MODEL, noteAiFailure } from "./ai.js";
 
 export const MIN_REVIEWS_FOR_SUMMARY = 3;
 
@@ -45,6 +45,7 @@ export async function refreshReviewSummary(productId: string, force = false) {
     const data = { summary: parsed.summary.slice(0, 600), tags, reviewCount: reviews.length, model: SUMMARY_MODEL };
     await prisma.reviewSummary.upsert({ where: { productId }, update: data, create: { productId, ...data } });
   } catch (e) {
+    noteAiFailure(e);
     console.error("Review summary failed", (e as Error).message);
   }
 }
