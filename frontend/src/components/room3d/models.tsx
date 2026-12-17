@@ -4,7 +4,7 @@
 // Each model sits on the floor (y = 0) and is centred on x and z.
 import { RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { useRef, type ReactNode } from "react";
+import { createContext, useContext, useRef, type ReactNode } from "react";
 import type { Group } from "three";
 import { LINEN, LINEN_DARK, METAL, type ModelKind } from "./materials";
 import { linenWeave, woodGrain } from "./textures";
@@ -47,8 +47,13 @@ export function Wood({ colour, rough = 0.55 }: { colour: string; rough?: number 
   const tex = woodGrain();
   return <meshStandardMaterial color={colour} map={tex?.map ?? null} bumpMap={tex?.bump ?? null} bumpScale={0.6} roughness={rough} metalness={0.02} />;
 }
-export function Fabric({ colour = LINEN }: { colour?: string }) {
-  return <meshStandardMaterial color={colour} map={linenWeave()} roughness={0.95} metalness={0} />;
+/** The upholstery colours in use: main (cushions) and dark (base and back). Set by the product viewer. */
+export const FabricColours = createContext<{ main: string; dark: string }>({ main: LINEN, dark: LINEN_DARK });
+
+export function Fabric({ colour }: { colour?: string }) {
+  const chosen = useContext(FabricColours);
+  const c = colour === undefined || colour === LINEN ? chosen.main : colour === LINEN_DARK ? chosen.dark : colour;
+  return <meshStandardMaterial color={c} map={linenWeave()} roughness={0.95} metalness={0} />;
 }
 
 export function Box({ size, position, children, radius = 0 }: { size: [number, number, number]; position: [number, number, number]; children: ReactNode; radius?: number }) {

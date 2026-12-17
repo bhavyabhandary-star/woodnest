@@ -4,6 +4,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { viewerInfo } from "./room3d/viewerInfo";
+import { FABRICS, WOOD_FINISHES, swapOptions, type FabricChoice } from "./room3d/finishes";
 import type { Product } from "@/lib/types";
 import { ProductImage, productPhotos } from "./ProductImage";
 
@@ -55,6 +56,36 @@ export function ProductGallery({ product: p }: { product: Product }) {
   const [open3d, setOpen3d] = useState(false);
   const [view, setView] = useState<"overview" | "closeup">("overview");
   const [spin, setSpin] = useState(false);
+  const [finish, setFinish] = useState<string | null>(null); // null: the listing's own finish
+  const [fabric, setFabric] = useState<FabricChoice | null>(null);
+  const swaps = swapOptions(p.category);
+  const listingFinish = WOOD_FINISHES.find((f) => f.name.toLowerCase() === p.finish.trim().toLowerCase());
+  const shownFinish = finish ?? listingFinish?.name ?? p.finish;
+  const slugOf = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
+  // A real photo of the chosen finish or fabric, if one has been made: <slug>--<finish>.jpg
+  const variantPhoto =
+    (fabric && productPhotos(`${p.slug}--${slugOf(fabric.name)}`)[0]) ||
+    (finish && finish !== listingFinish?.name && productPhotos(`${p.slug}--${slugOf(finish)}`)[0]) ||
+    null;
+
+  /** Pick a finish or fabric: the 3D model morphs to it; the photo swaps if a real one exists, otherwise we go to 3D. */
+  const choose = (next: { finish?: string | null; fabric?: FabricChoice | null }) => {
+    const nf = next.finish !== undefined ? next.finish : finish;
+    const nfab = next.fabric !== undefined ? next.fabric : fabric;
+    setFinish(nf);
+    setFabric(nfab);
+    const isDefault = (!nf || nf === listingFinish?.name) && (!nfab || nfab.name === FABRICS[0].name);
+    const hasPhoto =
+      (nfab && productPhotos(`${p.slug}--${slugOf(nfab.name)}`).length > 0) ||
+      (nf && productPhotos(`${p.slug}--${slugOf(nf)}`).length > 0);
+    if (!isDefault && !hasPhoto && info.has3d && mode === "photo") {
+      stopShow();
+      setShowSize(false);
+      setOpen3d(false);
+      setView("overview");
+      setMode("3d");
+    }
+  };
   const timers = useRef<number[]>([]);
   const info = viewerInfo(p);
 
@@ -118,7 +149,7 @@ export function ProductGallery({ product: p }: { product: Product }) {
       {is3d ? (
         <div data-fly-source className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-[#f3ede4]">
           <div className="h-full w-full" onPointerDown={stopShow}>
-            <ProductViewer3D product={p} open={open3d} showSize={showSize} view={view} spin={spin} />
+            <ProductViewer3D product={p} open={open3d} showSize={showSize} view={view} spin={spin} finish={shownFinish} fabric={fabric} />
           </div>
           <p className="pointer-events-none absolute left-3 top-3 rounded-full bg-surface/90 px-2.5 py-1 text-[11px] text-muted">Drag to turn · scroll to zoom</p>
           <button type="button" onClick={playShow} className="absolute right-3 top-3 rounded-full bg-surface/95 px-3 py-1 text-xs font-medium shadow-pop hover:bg-surface">▶ Replay</button>
@@ -160,6 +191,9 @@ export function ProductGallery({ product: p }: { product: Product }) {
             <ProductImage product={p} />
           )}
         </button>
+        {variantPhoto && (
+          <img key={variantPhoto} src={variantPhoto} alt={`${p.name} in ${fabric?.name ?? finish}`} className="wn-fade pointer-events-none absolute inset-0 h-full w-full object-cover" />
+        )}
         {info.has3d && !showSize && (
           <span className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-surface/95 px-3 py-1.5 text-xs font-medium text-ink shadow-pop">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-primary" /></span>
@@ -205,6 +239,56 @@ export function ProductGallery({ product: p }: { product: Product }) {
               <img src={src} alt="" className="h-full w-full object-cover" />
             </button>
           ))}
+        </div>
+      )}
+      {info.has3d && (swaps.wood || swaps.fabric) && (
+        <div className="space-y-2 rounded-xl border border-line bg-surface p-3">
+          {swaps.wood && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="w-16 text-xs font-medium text-muted">Wood</span>
+              {WOOD_FINISHES.map((f) => {
+                const active = shownFinish.toLowerCase() === f.name.toLowerCase();
+                return (
+                  <button
+                    key={f.name}
+                    type="button"
+                    title={f.name === listingFinish?.name ? `${f.label} (this listing)` : f.label}
+                    aria-label={`Preview in ${f.label}`}
+                    aria-pressed={active}
+                    onClick={() => choose({ finish: f.name })}
+                    className={`group flex items-center gap-1.5 rounded-full border px-1.5 py-1 pr-2.5 text-xs transition ${active ? "border-primary bg-surface-alt font-medium" : "border-line hover:border-accent"}`}
+                  >
+                    <span className="h-5 w-5 rounded-full border border-black/10 shadow-inner" style={{ background: `linear-gradient(135deg, ${f.colour}, ${f.colour}cc 60%, #00000022)` }} />
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          {swaps.fabric && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="w-16 text-xs font-medium text-muted">Fabric</span>
+              {FABRICS.map((f) => {
+                const active = (fabric?.name ?? FABRICS[0].name) === f.name;
+                return (
+                  <button
+                    key={f.name}
+                    type="button"
+                    aria-label={`Preview in ${f.name} fabric`}
+                    aria-pressed={active}
+                    onClick={() => choose({ fabric: f.name === FABRICS[0].name ? null : f })}
+                    className={`flex items-center gap-1.5 rounded-full border px-1.5 py-1 pr-2.5 text-xs transition ${active ? "border-primary bg-surface-alt font-medium" : "border-line hover:border-accent"}`}
+                  >
+                    <span className="h-5 w-5 rounded-full border border-black/10" style={{ background: f.main }} />
+                    {f.name}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          <p className="text-[11px] text-muted">
+            Preview only: this listing is made in {p.finish.toLowerCase()}{swaps.fabric ? " with natural linen" : ""}. Other options are shown on the 3D model.
+          </p>
         </div>
       )}
       <p className="text-xs text-muted">

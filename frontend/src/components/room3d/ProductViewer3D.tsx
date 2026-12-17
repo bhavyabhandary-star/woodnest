@@ -6,15 +6,16 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Vector3, type Group } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { Product } from "@/lib/types";
-import { FurnitureModel } from "./models";
+import { FabricColours, FurnitureModel } from "./models";
+import { mixHex } from "./finishes";
 import { BookcaseWithDoors, Chest, Dresser, Sideboard, Wardrobe } from "./storage";
 import { Bed, Bench, ChairPair, CornerDesk, Desk, DiningSet, DiningTable, OfficeChair, WallShelves } from "./more";
 import { modelKind, woodColour } from "./materials";
 import { StudioLight } from "./StudioLight";
 import { viewerKind } from "./viewerInfo";
 
-function Model({ p, open }: { p: Product; open: boolean }) {
-  const d = { l: p.lengthCm / 100, w: p.widthCm / 100, h: p.heightCm / 100, wood: woodColour(p.finish), open };
+function Model({ p, open, wood }: { p: Product; open: boolean; wood: string }) {
+  const d = { l: p.lengthCm / 100, w: p.widthCm / 100, h: p.heightCm / 100, wood, open };
   switch (viewerKind(p)) {
     case "wardrobe":
       return <Wardrobe {...d} />;
@@ -132,7 +133,48 @@ function CameraRig({ view, l, w, h }: { view: View; l: number; w: number; h: num
   return null;
 }
 
-export default function ProductViewer3D({ product: p, open, showSize, view, spin = false }: { product: Product; open: boolean; showSize: boolean; view: View; spin?: boolean }) {
+/** Eases from the current colours to the new ones over about 0.7 s, so a finish swap morphs instead of jumping. */
+function useMorph(target: string[]) {
+  const [shown, setShown] = useState(target);
+  const from = useRef(target);
+  const key = target.join();
+  useEffect(() => {
+    const start = performance.now();
+    const begin = from.current;
+    let raf = 0;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / 700);
+      const e = t * t * (3 - 2 * t);
+      const next = target.map((c, i) => mixHex(begin[i] ?? c, c, e));
+      from.current = next;
+      setShown(next);
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return shown;
+}
+
+export default function ProductViewer3D({
+  product: p,
+  open,
+  showSize,
+  view,
+  spin = false,
+  finish,
+  fabric,
+}: {
+  product: Product;
+  open: boolean;
+  showSize: boolean;
+  view: View;
+  spin?: boolean;
+  finish?: string;
+  fabric?: { main: string; dark: string } | null;
+}) {
+  const [wood, fabMain, fabDark] = useMorph([woodColour(finish ?? p.finish), fabric?.main ?? "#d8cbb2", fabric?.dark ?? "#c4b497"]);
   const l = p.lengthCm / 100;
   const w = p.widthCm / 100;
   const h = p.heightCm / 100;
@@ -151,7 +193,9 @@ export default function ProductViewer3D({ product: p, open, showSize, view, spin
       <hemisphereLight args={["#fff4e0", "#b89a74", 0.55]} />
       <directionalLight position={[-2.5, 4, 3]} intensity={1.6} color="#ffe7c4" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-radius={6} />
       <directionalLight position={[3, 2, 2]} intensity={0.5} color="#fff" />
-      <Model p={p} open={open} />
+      <FabricColours.Provider value={{ main: fabMain, dark: fabDark }}>
+        <Model p={p} open={open} wood={wood} />
+      </FabricColours.Provider>
       {dims}
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[Math.max(l, w) * 1.6 + 1, 48]} />
