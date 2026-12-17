@@ -83,7 +83,7 @@ Run against the live URL on 16 Dec 2026 (scripted through the Vercel site, so th
 |---|---|---|
 | 1 | A new shopper can sign up; logging in with a wrong password shows "Wrong email or password." | Pass |
 | 2 | Searching "sofa" returns only sofas; filtering Study + teak returns only matching products | Pass |
-| 4 | Pincode 999999 shows "Sorry, we don't deliver to 999999 yet" | Pass |
+| 4 | Pincode 999999 shows "999999 isn't a valid Indian pincode"; a real but unserved pincode (560999) shows "valid pincode in Karnataka, but we don't deliver there yet" with the list of cities | Pass |
 | 5 | Wrong use: checkout to 999999 is blocked by the server even when called directly (PINCODE_NOT_SERVICEABLE) | Pass |
 | 6 | Wrong use: checkout with an empty cart is blocked ("Your cart is empty.") | Pass |
 | 7 | 2 sofas with assembly + 1 desk without: assembly adds ₹998 (499 × 2) only for the sofas | Pass |
