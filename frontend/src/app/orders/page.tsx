@@ -7,6 +7,7 @@ import { api, ApiError } from "@/lib/api";
 import type { Order } from "@/lib/types";
 import { formatDate, formatPrice, formatShortDate } from "@/lib/format";
 import { EmptyState, PageTitle, StatusBadge, buttonClass } from "@/components/ui";
+import { MiniTracker } from "@/components/DeliveryTracker";
 
 export default function OrdersPage() {
   const router = useRouter();
@@ -49,6 +50,7 @@ export default function OrdersPage() {
                     <span>Delivery {formatShortDate(o.expectedDeliveryFrom)} – {formatShortDate(o.expectedDeliveryTo)}</span>
                   )}
                 </div>
+                {o.status !== "CANCELLED" && o.status !== "PENDING_PAYMENT" && <MiniTracker order={o} />}
               </Link>
             </li>
           ))}

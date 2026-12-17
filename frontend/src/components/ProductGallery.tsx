@@ -116,7 +116,7 @@ export function ProductGallery({ product: p }: { product: Product }) {
         </div>
       )}
       {is3d ? (
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-[#f3ede4]">
+        <div data-fly-source className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-[#f3ede4]">
           <div className="h-full w-full" onPointerDown={stopShow}>
             <ProductViewer3D product={p} open={open3d} showSize={showSize} view={view} spin={spin} />
           </div>
@@ -140,7 +140,7 @@ export function ProductGallery({ product: p }: { product: Product }) {
           </div>
       )}
       {!is3d && (
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface-alt">
+      <div data-fly-source className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface-alt">
         <button
           type="button"
           onClick={() => (info.has3d ? playShow() : setShowSize((v) => !v))}

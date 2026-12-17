@@ -44,10 +44,10 @@ export function Header() {
           />
         </form>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
-          <Link href="/cart" className="relative rounded-full px-3 py-2 text-sm hover:bg-surface-alt" aria-label={`Cart, ${cartCount} items`}>
+          <Link href="/cart" data-cart-icon className="relative rounded-full px-3 py-2 text-sm hover:bg-surface-alt" aria-label={`Cart, ${cartCount} items`}>
             Cart
             {cartCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-semibold text-white">
+              <span key={cartCount} className="wn-count absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-semibold text-white">
                 {cartCount}
               </span>
             )}

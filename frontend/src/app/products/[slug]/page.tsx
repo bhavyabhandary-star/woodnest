@@ -13,6 +13,8 @@ import { useAuth } from "@/components/AuthProvider";
 import { Reviews } from "@/components/Reviews";
 import { WishlistButton } from "@/components/WishlistButton";
 import { modelKind } from "@/components/room3d/materials";
+import { flyToCart } from "@/lib/flyToCart";
+import { productPhotos } from "@/components/ProductImage";
 import { Badge, Button, EmptyState, buttonClass } from "@/components/ui";
 
 export default function ProductPage() {
@@ -50,7 +52,8 @@ export default function ProductPage() {
     setAdding(true);
     try {
       const cart = await api<Cart>("/cart", { method: "POST", body: { productId: p.id, quantity: qty, assembly } });
-      setCartCount(cart.count);
+      flyToCart(document.querySelector("[data-fly-source]"), productPhotos(p.slug)[0] ?? p.imageUrl ?? null, `+ ${formatPrice(lineTotal)}`);
+      window.setTimeout(() => setCartCount(cart.count), 850);
       toast(`Added ${p.name} to your cart`);
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) router.push(`/login?next=/products/${slug}`);

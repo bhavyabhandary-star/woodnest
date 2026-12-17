@@ -8,9 +8,8 @@ import type { Order } from "@/lib/types";
 import { formatDate, formatPrice } from "@/lib/format";
 import { useAuth } from "@/components/AuthProvider";
 import { ProductImage } from "@/components/ProductImage";
+import { DeliveryTracker } from "@/components/DeliveryTracker";
 import { Alert, Button, Card, EmptyState, StatusBadge, buttonClass } from "@/components/ui";
-
-const STEPS = ["PLACED", "SHIPPED", "DELIVERED"] as const;
 
 function OrderInner() {
   const { id } = useParams<{ id: string }>();
@@ -87,7 +86,6 @@ function OrderInner() {
 
   const returnDeadline = order.deliveredAt ? new Date(new Date(order.deliveredAt).getTime() + 30 * 86_400_000).toISOString() : null;
   const returnable = order.status === "DELIVERED" && !!returnDeadline && new Date(returnDeadline) > new Date();
-  const stepIndex = STEPS.indexOf(order.status as (typeof STEPS)[number]);
 
   return (
     <div className="space-y-6">
@@ -113,14 +111,7 @@ function OrderInner() {
           <p className="font-display text-2xl">
             {formatDate(order.expectedDeliveryFrom)} – {formatDate(order.expectedDeliveryTo)}
           </p>
-          <ol className="mt-5 grid grid-cols-3 gap-2 text-xs">
-            {STEPS.map((s, i) => (
-              <li key={s} className="flex flex-col gap-2">
-                <span className={`h-1.5 rounded-full ${i <= stepIndex ? "bg-primary" : "bg-line"}`} />
-                <span className={i <= stepIndex ? "font-medium" : "text-muted"}>{s.charAt(0) + s.slice(1).toLowerCase()}</span>
-              </li>
-            ))}
-          </ol>
+          <DeliveryTracker order={order} autoPreview={placed} />
         </Card>
       )}
 
