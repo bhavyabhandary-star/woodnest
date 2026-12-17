@@ -6,8 +6,30 @@
 |---|---|---|---|---|---|---|
 | 1 | Local (my PC: backend :4000, frontend :3000) | 68 | 68 | 0 | 0 | 26 s |
 | 2 | Live (Render API + Vercel site) | 68 | 68 | 0 | 0 | 22 s |
+| 3 | Live, rerun on request | 68 | 68 | 0 | 0 | 25 s |
 
 Test data was removed after each run with `npm run eval:cleanup` (catalogue back to 34 products).
+
+## UI cases (run 3, in the browser)
+
+Run by Claude Code in a real browser. The cases that need a login ran on my PC against the same database, so no passwords were typed into the live site. The admin session was handed to the browser by a local script, so the admin password was never shown.
+
+| ID | Where | Result | What was seen |
+|---|---|---|---|
+| TC-UI-01 | Live | ✅ Pass | Maharani sofa in 3D in a room; drag turns it |
+| TC-UI-02 | Live | ✅ Pass | Almira wardrobe: Replay swings all three doors open |
+| TC-UI-03 | Live | ✅ Pass | Show size: Length 220, Depth 95, Height 88 cm, same as the listing |
+| TC-UI-04 | Live | ✅ Pass | Starts in Emerald velvet; Light oak + Mustard recolour it live |
+| TC-UI-05 | Live | ✅ Pass | 450 × 380 room; Aranya, Yatra, Wazir added; Rotate and drag work; "covers 38% of the floor" |
+| TC-UI-06 | PC | ✅ Pass | Add to cart (2 + assembly): header count goes to 2 |
+| TC-UI-07 | Live | ✅ Pass | 375 px wide: no sideways scroll on Shop all or a product page |
+| TC-UI-08 | Live | ✅ Pass | 4 picks with reasons, ₹57,496 of ₹80,000, 16% of floor |
+| TC-UI-09 | Live | ✅ Pass | Teak care note; "Yes, 560110 in Bengaluru, 5 to 10 days"; Aranya ₹42,999 |
+| TC-UI-10 | PC | ✅ Pass | New account, 2 × Chandni + assembly = ₹13,996 (₹998 assembly), city filled from 560110, simulated pay, order WN-20261217-…, delivery 22–27 Dec, shows in My orders |
+| TC-UI-11 | PC | ✅ Pass | Admin added "Eval Test Stool UI", edited price to ₹2,499, hid it (shop returns 404) |
+| TC-UI-12 | PC | ✅ Pass | Added 560999: becomes serviceable; Pause: not serviceable again |
+
+Afterwards the test pincode, test accounts, the test order and the test product were removed, and stock was put back. Catalogue is 34 products, with 48 active pincodes.
 
 ## Bugs found
 

@@ -51,10 +51,10 @@ Status as of 17 Dec 2026, after the run in [results.md](results.md). "Auto" mean
 | Order lifecycle: cancel, ship, deliver, return, refund | TC-ORD-03, TC-ADM-08 | Yes | ✅ Pass |
 | Failed payment keeps the cart | TC-CHK-03 | Yes | ✅ Pass |
 | All pages load, 404 page, /api proxy | TC-WEB-01…15 | Yes | ✅ Pass |
-| 3D product viewer (drag, zoom, doors/drawers, measurements) | TC-UI-01…03 | Manual | ✅ Checked 17 Dec |
-| Finish and fabric swap in 3D | TC-UI-04 | Manual | ✅ Checked 17 Dec |
-| Design Your Room (true-size 3D room) | TC-UI-05 | Manual | ✅ Checked 17 Dec |
-| Fly-to-cart animation, mobile layout | TC-UI-06…07 | Manual | ✅ Checked |
+| 3D product viewer (drag, zoom, doors/drawers, measurements) | TC-UI-01…03 | Manual | ✅ Pass (run 3) |
+| Finish and fabric swap in 3D | TC-UI-04 | Manual | ✅ Pass (run 3) |
+| Design Your Room (true-size 3D room) | TC-UI-05 | Manual | ✅ Pass (run 3) |
+| Add to cart, mobile layout | TC-UI-06…07 | Manual | ✅ Pass (run 3) |
 
 ## E. Deployment
 
