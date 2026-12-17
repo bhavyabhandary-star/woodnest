@@ -80,3 +80,7 @@ body {
 .wn-truck-bob { animation: wn-bob 0.35s ease-in-out infinite; }
 .wn-road { background: repeating-linear-gradient(90deg, #f4ead8 0 12px, transparent 12px 24px); animation: wn-dash 0.6s linear infinite; opacity: 0.8; }
 @media (prefers-reduced-motion: reduce) { .wn-wheel, .wn-truck-bob, .wn-road { animation: none; } }
+
+/* Assistant panel and teaser appear without delay. */
+.wn-pop-now { animation: wn-pop 0.3s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .wn-pop-now { animation: none; } }

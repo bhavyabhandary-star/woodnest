@@ -74,3 +74,10 @@ Access: **P** public, **S** logged-in shopper (own data only), **A** admin. Erro
 | Method | Path | Access | Phase |
 |---|---|---|---|
 | POST | `/api/events` `{ name, props }` | P | 5 |
+
+## Shop assistant
+
+| Method | Path | Auth | What it does |
+|---|---|---|---|
+| GET | /api/assistant/product/:slug | Public | Pairings and care notes for a product (shown when a shopper opens it) |
+| POST | /api/assistant/chat | Public (uses cart if logged in) | Answers a question: pincode check, "what goes with", product search, or knowledge-base answer with sources |
