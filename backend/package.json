@@ -14,7 +14,11 @@
     "typecheck": "tsc --noEmit",
     "db:embed": "tsx prisma/embed.ts",
     "db:pincodes": "tsx prisma/add-pincodes.mts",
-    "db:themed": "tsx prisma/add-themed.mts"
+    "db:themed": "tsx prisma/add-themed.mts",
+    "eval": "node --test --test-concurrency=1 ../Eval/tests/",
+    "eval:api": "node --test ../Eval/tests/api.test.mjs",
+    "eval:pages": "node --test ../Eval/tests/pages.test.mjs",
+    "eval:cleanup": "tsx prisma/eval-cleanup.mts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
