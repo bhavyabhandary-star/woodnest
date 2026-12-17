@@ -4,6 +4,13 @@
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.crt
+secrets/
+credentials*.json
+service-account*.json
+*.secret
 
 # ---- Dependencies ----
 node_modules/
@@ -25,6 +32,15 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 *.log
+
+# ---- Raw Claude session exports: only redacted copies in logs/*.md are committed ----
+logs/raw/
+*.jsonl
+*.unredacted.*
+
+# ---- Original, uncompressed product photos (kept outside the repo; only resized JPGs are committed) ----
+frontend/public/products/*.png
+frontend/public/products/originals/
 
 # ---- Test output ----
 coverage/
