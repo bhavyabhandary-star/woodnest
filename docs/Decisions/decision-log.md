@@ -32,12 +32,13 @@ Every decision about scope, stack and rules goes here, newest last. "Owner" says
 | D25 | 16 Dec | Interactive product images: tap to draw measurements over the photo; second AI photo shows doors/drawers open (cross-fade); TV unit doors animate open in the 3D room. Photos converted from PNG (about 2 MB each) to 1200 px JPG (about 150 KB) | Bhavya (ask), Claude (approach) | Engaging but small enough to finish by Friday; fast pages | Full 3D model per product |
 | D26 | 16 Dec | (Resolved the same evening: both regenerated and added.) Two generated photos held back: Kaveri coffee table (file was a copy of the sofa photo) and Utsav 6-seater table (shows 4 chairs and a small table). Those keep their drawings until regenerated | Claude | A photo must not contradict the listing | Using them anyway |
 | D27 | 16 Dec | 3D product view on product pages for storage pieces: procedural models (no downloaded 3D files) with hinged doors, sliding drawers, animated dimension lines and a camera close-up. The 3D code loads only when the shopper opens the tab | Bhavya (demo priority), Claude (approach) | Shows size and storage better than photos; no extra assets or dependencies; product pages stay fast | Photo-only; buying 3D models |
+| D28 | 17 Dec | Live site uses the built-in **simulated payment** (pay or fail buttons); no Stripe key is set on Render. Stripe test mode stays in the code and switches on only with an `sk_test_` key | Bhavya | Brief asks for a fake payment; nothing to set up or leak; the demo can't break on a third-party page | Stripe test checkout on the live site (D05) |
 
 ## Open questions
 
 | # | Question | Default if no answer |
 |---|---|---|
-| Q1 | Should Cash on Delivery also be offered (no Stripe step)? | No, Stripe test card only (plus the simulated fallback) |
+| Q1 | Should Cash on Delivery also be offered (no Stripe step)? | **Closed 17 Dec:** no Cash on Delivery; the live site uses the simulated payment (D28) |
 | Q2 | Should a shopper be able to cancel an order before it ships? | Yes, while status is `PLACED` |
 
 ## Sign-off

@@ -15,9 +15,9 @@ Shoppers check delivery for their pincode, pick furniture, add assembly and pay 
 | Backend | Express 5, TypeScript, Zod validation | Render (free) |
 | Database | PostgreSQL via Prisma 6 | Neon (Singapore) |
 | Auth | Email + password (bcrypt), JWT in an httpOnly cookie, first-party through a Next.js `/api` rewrite | |
-| Payment | Stripe Checkout in **test mode**, with a built-in simulated payment as fallback | |
+| Payment | Built-in **simulated payment** on the live site (no real money); Stripe Checkout in test mode switches on only if an `sk_test_` key is set | |
 
-See [docs/](docs/README.md) for the PRD, architecture, ERD, API routes, site map, wireframes, components, decisions and build log.
+See [docs/](docs/README.md) for the PRD, [competitor analysis](docs/PRD/competitor-analysis.md), [architecture](docs/Architecture/overview.md), [AI Room Helper RAG design](docs/Architecture/rag-design.md), ERD, API routes, site map, wireframes, components, decisions and build log.
 
 ## What is built
 
@@ -74,11 +74,12 @@ npm run dev              # store on http://localhost:3000
 
 Run against the live URL on 16 Dec 2026 (scripted through the Vercel site, so the /api rewrite and login cookie were exercised too). To re-check by hand before submitting.
 
+### Main tests (the brief's 8 to 10)
+
 | # | Check | Result |
 |---|---|---|
 | 1 | A new shopper can sign up; logging in with a wrong password shows "Wrong email or password." | Pass |
 | 2 | Searching "sofa" returns only sofas; filtering Study + teak returns only matching products | Pass |
-| 3 | Pincode 560001 shows "Delivers to Bengaluru" with dates 5 and 10 days from today | Pass |
 | 4 | Pincode 999999 shows "Sorry, we don't deliver to 999999 yet" | Pass |
 | 5 | Wrong use: checkout to 999999 is blocked by the server even when called directly (PINCODE_NOT_SERVICEABLE) | Pass |
 | 6 | Wrong use: checkout with an empty cart is blocked ("Your cart is empty.") | Pass |
@@ -87,6 +88,12 @@ Run against the live URL on 16 Dec 2026 (scripted through the Vercel site, so th
 | 9 | Wrong use: logged-out visitor opening /cart is sent to /login; a shopper calling an admin API gets 403 | Pass |
 | 10 | Wrong use: opening another user's order id returns "Order not found" (404) | Pass |
 | 11 | Admin adds a product and it appears in the store; admin edits its price | Pass |
+
+### More checks
+
+| # | Check | Result |
+|---|---|---|
+| 3 | Pincode 560001 shows "Delivers to Bengaluru" with dates 5 and 10 days from today | Pass |
 | 12 | Wrong use: a shopper can't cancel an order once the admin has marked it shipped | Pass |
 | 13 | Wishlist: logged-out call gets 401; saving twice keeps one row; move to cart empties the wishlist and adds to cart | Pass |
 | 14 | Wrong use: reviewing a product you haven't bought is refused (NOT_A_BUYER); after buying, the review posts and the count goes up | Pass |
