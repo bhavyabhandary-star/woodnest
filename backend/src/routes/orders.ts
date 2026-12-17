@@ -66,7 +66,7 @@ ordersRouter.post("/checkout", async (req, res) => {
   if (!pin || !pin.active) {
     throw new HttpError(
       400,
-      `Sorry, we don't deliver to ${body.pincode} yet, so this order can't be placed. Try another address.`,
+      `We don't deliver to ${body.pincode} yet, so this order can't be placed. Try an address in one of the cities we serve.`,
       "PINCODE_NOT_SERVICEABLE",
     );
   }
