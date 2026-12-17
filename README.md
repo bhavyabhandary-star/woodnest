@@ -17,7 +17,7 @@ Shoppers check delivery for their pincode, pick furniture, add assembly and pay 
 | Auth | Email + password (bcrypt), JWT in an httpOnly cookie, first-party through a Next.js `/api` rewrite | |
 | Payment | Built-in **simulated payment** on the live site (no real money); Stripe Checkout in test mode switches on only if an `sk_test_` key is set | |
 
-See [docs/](docs/README.md) for the PRD, [competitor analysis](docs/PRD/competitor-analysis.md), [architecture](docs/Architecture/overview.md), [AI Room Helper RAG design](docs/Architecture/rag-design.md), ERD, API routes, site map, wireframes, components, decisions and build log.
+See [docs/](docs/README.md) for the PRD, [competitor analysis](docs/PRD/competitor-analysis.md), [architecture](docs/Architecture/overview.md), [AI Room Helper RAG design](docs/Architecture/rag-design.md), [flow diagrams](docs/Flow_Diagrams/README.md) (request flow, shopper journey, checkout and payment, order statuses, login and roles, AI flows), ERD, API routes, site map, wireframes, components, decisions and build log.
 
 ## What is built
 
