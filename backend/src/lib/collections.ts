@@ -4,12 +4,12 @@ export const COLLECTIONS: Record<string, { name: string; words: string[]; slugs:
   traveller: {
     name: "Traveller",
     words: ["traveller", "traveler", "travel", "trunk", "explorer", "wanderlust"],
-    slugs: ["yatra-trunk-coffee-table", "safar-campaign-desk", "neem-lounge-armchair", "chandni-bedside-table", "vidya-wall-shelf-set", "panghat-dining-bench"],
+    slugs: ["yatra-trunk-coffee-table", "safar-campaign-desk", "neem-lounge-armchair", "chandni-bedside-table", "vidya-wall-shelf-set", "panghat-dining-bench", "kaveri-coffee-table", "nidra-queen-bed-with-storage", "almira-3-door-wardrobe"],
   },
   chess: {
     name: "Chess Club",
     words: ["chess", "games", "board game", "checkmate", "checkered"],
-    slugs: ["shatranj-chess-coffee-table", "wazir-wingback-armchair", "ekta-round-dining-table", "granth-bookcase-with-doors", "neem-lounge-armchair"],
+    slugs: ["shatranj-chess-coffee-table", "wazir-wingback-armchair", "ekta-round-dining-table", "granth-bookcase-with-doors", "neem-lounge-armchair", "sangam-4-seater-dining-set", "thali-dining-chair-set-of-2"],
   },
   "wizards-library": {
     name: "Wizard's Library",
@@ -19,12 +19,12 @@ export const COLLECTIONS: Record<string, { name: string; words: string[]; slugs:
   artist: {
     name: "Artist's Studio",
     words: ["artist", "art", "studio", "paint", "painter", "creative", "sketch"],
-    slugs: ["chitra-gallery-wall-shelf", "kala-paint-drawer-chest", "lekhan-study-desk", "dhyan-ergonomic-chair", "ridge-5-tier-bookshelf", "swapna-single-bed"],
+    slugs: ["chitra-gallery-wall-shelf", "kala-paint-drawer-chest", "lekhan-study-desk", "dhyan-ergonomic-chair", "ridge-5-tier-bookshelf", "swapna-single-bed", "tala-tv-unit", "rasoi-crockery-unit", "kona-corner-desk"],
   },
   luxury: {
     name: "Luxury",
     words: ["luxury", "luxurious", "royal", "premium", "grand", "palace", "velvet"],
-    slugs: ["maharani-velvet-sofa", "rajmahal-carved-king-bed", "shanti-king-bed", "roop-dresser-with-mirror", "utsav-6-seater-dining-table", "saanjh-l-shaped-sofa"],
+    slugs: ["maharani-velvet-sofa", "rajmahal-carved-king-bed", "shanti-king-bed", "roop-dresser-with-mirror", "utsav-6-seater-dining-table", "saanjh-l-shaped-sofa", "aranya-3-seater-sofa"],
   },
 };
 
