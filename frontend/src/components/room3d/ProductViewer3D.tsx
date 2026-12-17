@@ -54,7 +54,7 @@ function Model({ p, open, wood }: { p: Product; open: boolean; wood: string }) {
     case "wallShelf":
       return <WallShelves {...d} />;
     default:
-      return <FurnitureModel kind={modelKind(p.category)!} lengthCm={p.lengthCm} widthCm={p.widthCm} heightCm={p.heightCm} wood={d.wood} open={open} />;
+      return <FurnitureModel kind={modelKind(p.category)!} lengthCm={p.lengthCm} widthCm={p.widthCm} heightCm={p.heightCm} wood={d.wood} open={open} chess={/chess/i.test(p.name)} />;
   }
 }
 

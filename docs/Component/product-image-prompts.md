@@ -166,3 +166,67 @@ File: `vidya-wall-shelf-set.jpg`
 
 > Vidya Wall Shelf Set — a wall shelf made of pine wood with a white wash finish. Exact size: 90 cm long, 22 cm deep, 30 cm high; keep these proportions. Set of three floating shelves with hidden brackets. Wall plugs included. Shown in a tidy home study with warm white walls, light oak floor and a window with soft daylight.
 
+
+## Themed collections (new pieces, 17 Dec)
+
+Same shared style as above, but swap the room description for the one in each prompt so the theme shows. Keep the furniture the clear subject; theme props stay small and generic (no book, film or brand names, logos or characters).
+
+### Yatra Trunk Coffee Table (Traveller)
+
+File: `yatra-trunk-coffee-table.jpg`
+
+> Yatra Trunk Coffee Table — a coffee table made of mango wood with a dark walnut finish, styled like an old steamer trunk with brass-finish corners and two brown leather-look straps across the top, plus a lower open shelf. Exact size: 100 cm long, 60 cm deep, 45 cm high; keep these proportions. Shown in a living room with an old map print on the wall, a globe and a small stack of travel books on the shelf.
+
+### Safar Campaign Desk (Traveller)
+
+File: `safar-campaign-desk.jpg`
+
+> Safar Campaign Desk — a study desk made of teak wood with a walnut stain finish, in the style of a travelling campaign desk, with brass-finish corner guards and exactly two drawers. Exact size: 110 cm long, 55 cm deep, 76 cm high; keep these proportions. Shown in a study with a vintage suitcase on the floor, a compass and postcards on the desk.
+
+### Shatranj Chess Coffee Table (Chess Club)
+
+File: `shatranj-chess-coffee-table.jpg`
+
+> Shatranj Chess Coffee Table — a square coffee table made of sheesham wood with a dark walnut finish, with a playable 8 x 8 chessboard inlaid in light and dark wood on the top and a lower shelf. Exact size: 90 cm by 90 cm, 42 cm high; keep these proportions. A wooden chess set mid-game on the board. Shown in a calm living room with warm beige walls and a jute rug.
+
+### Wazir Wingback Armchair (Chess Club)
+
+File: `wazir-wingback-armchair.jpg`
+
+> Wazir Wingback Armchair — a high wingback armchair with a teak wood frame in a dark walnut finish and cream linen upholstery. Exact size: 80 cm wide, 82 cm deep, 105 cm high; keep these proportions. Shown beside a small table with a chess set, in a warm living room.
+
+### Jadugar Arched Bookcase (Wizard's Library)
+
+File: `jadugar-arched-bookcase.jpg`
+
+> Jadugar Arched Bookcase — a tall open bookcase made of sheesham wood with a dark walnut finish, with an arched top like an old library and exactly five shelves filled with old leather-bound books, a few glass bottles and a brass lantern. Exact size: 100 cm wide, 38 cm deep, 210 cm high; keep these proportions. Shown in a dim, cosy study with deep blue walls and warm lantern light.
+
+### Taara Writing Desk (Wizard's Library)
+
+File: `taara-writing-desk.jpg`
+
+> Taara Writing Desk — a writing desk made of mango wood with a dark walnut finish, with exactly two drawers. Exact size: 120 cm long, 60 cm deep, 76 cm high; keep these proportions. On top: an open old book, a feather quill in an ink pot and a candle lantern. Shown in a dim, cosy study with deep blue walls and warm candle light.
+
+### Chitra Gallery Wall Shelf (Artist's Studio)
+
+File: `chitra-gallery-wall-shelf.jpg`
+
+> Chitra Gallery Wall Shelf — three slim wall ledges with a front lip, made of pine wood with a white wash finish, mounted on a wall. Exact size: 90 cm long, 20 cm deep, 60 cm tall overall; keep these proportions. Small framed sketches and colourful painted canvases lean on the ledges. Shown in a bright art studio with white walls and daylight.
+
+### Kala Paint Drawer Chest (Artist's Studio)
+
+File: `kala-paint-drawer-chest.jpg`
+
+> Kala Paint Drawer Chest — a chest of exactly four wide, shallow drawers made of mango wood with a natural oil finish. Exact size: 60 cm wide, 45 cm deep, 90 cm high; keep these proportions. One drawer slightly open showing paint tubes; brushes in a jar and an easel nearby. Shown in a bright art studio with white walls and daylight.
+
+### Maharani Velvet Sofa (Luxury)
+
+File: `maharani-velvet-sofa.jpg`
+
+> Maharani Velvet Sofa — a grand three-seater sofa with a teak wood frame in a dark walnut finish, deep emerald green velvet cushions and brass-finish feet. Exact size: 220 cm long, 95 cm deep, 88 cm high; keep these proportions. Shown in an elegant living room with a brass floor lamp and a patterned rug.
+
+### Rajmahal Carved King Bed (Luxury)
+
+File: `rajmahal-carved-king-bed.jpg`
+
+> Rajmahal Carved King Bed — a king-size bed made of teak wood with a honey matte finish, with a tall hand-carved headboard in a palace-inspired floral pattern. Exact size: 205 cm long, 190 cm wide, 125 cm high at the headboard; keep these proportions. Ivory and gold bedding. Shown in an elegant bedroom with warm lighting.

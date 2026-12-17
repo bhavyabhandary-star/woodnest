@@ -9,7 +9,7 @@ import type { Group } from "three";
 import { LINEN, LINEN_DARK, METAL, type ModelKind } from "./materials";
 import { linenWeave, woodGrain } from "./textures";
 
-type Dims = { l: number; w: number; h: number; wood: string; open?: boolean };
+type Dims = { l: number; w: number; h: number; wood: string; open?: boolean; chess?: boolean };
 
 /** A drop-down door hinged at its bottom edge that eases open and shut. */
 function FlapDoor({ open, width, height, wood, delay }: { open: boolean; width: number; height: number; wood: string; delay: number }) {
@@ -166,8 +166,35 @@ function Armchair({ l, w, h, wood }: Dims) {
   return <SofaRun l={l} d={w} h={h} wood={wood} seats={1} />;
 }
 
-function CoffeeTable({ l, w, h, wood }: Dims) {
+function Chessboard({ size, y }: { size: number; y: number }) {
+  const sq = size / 8;
+  return (
+    <group position={[0, y, 0]}>
+      {Array.from({ length: 64 }, (_, i) => {
+        const x = i % 8, z = Math.floor(i / 8);
+        return (
+          <mesh key={i} position={[(x - 3.5) * sq, 0, (z - 3.5) * sq]} receiveShadow>
+            <boxGeometry args={[sq, 0.004, sq]} />
+            <meshStandardMaterial color={(x + z) % 2 ? "#2e1d14" : "#e8d3ae"} roughness={0.4} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+}
+
+function CoffeeTable({ l, w, h, wood, chess }: Dims) {
   const top = 0.045;
+  if (chess) {
+    return (
+      <group>
+        <Box size={[l, top, w]} position={[0, h - top / 2, 0]} radius={0.012}><Wood colour={wood} rough={0.35} /></Box>
+        <Chessboard size={Math.min(l, w) - 0.12} y={h + 0.002} />
+        <Legs l={l - 0.04} w={w - 0.04} h={h - top} colour={wood} inset={0.07} r={0.026} />
+        <Box size={[l - 0.16, 0.025, w - 0.14]} position={[0, 0.12, 0]}><Wood colour={wood} /></Box>
+      </group>
+    );
+  }
   return (
     <group>
       <Box size={[l, top, w]} position={[0, h - top / 2, 0]} radius={0.012}><Wood colour={wood} rough={0.35} /></Box>
@@ -242,8 +269,8 @@ function Bookshelf({ l, w, h, wood }: Dims) {
   );
 }
 
-export function FurnitureModel({ kind, lengthCm, widthCm, heightCm, wood, open = false }: { kind: ModelKind; lengthCm: number; widthCm: number; heightCm: number; wood: string; open?: boolean }) {
-  const d: Dims = { l: lengthCm / 100, w: widthCm / 100, h: heightCm / 100, wood, open };
+export function FurnitureModel({ kind, lengthCm, widthCm, heightCm, wood, open = false, chess = false }: { kind: ModelKind; lengthCm: number; widthCm: number; heightCm: number; wood: string; open?: boolean; chess?: boolean }) {
+  const d: Dims = { l: lengthCm / 100, w: widthCm / 100, h: heightCm / 100, wood, open, chess };
   switch (kind) {
     case "sofa":
       return <Sofa {...d} />;

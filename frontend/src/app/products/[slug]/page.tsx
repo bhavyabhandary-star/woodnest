@@ -9,6 +9,7 @@ import { dims, formatPrice, roomLabel, ROOMS } from "@/lib/format";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductCard } from "@/components/ProductCard";
 import { PincodeChecker } from "@/components/PincodeChecker";
+import { CollectionChips } from "@/components/CollectionChips";
 import { useAuth } from "@/components/AuthProvider";
 import { Reviews } from "@/components/Reviews";
 import { WishlistButton } from "@/components/WishlistButton";
@@ -21,14 +22,14 @@ export default function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
   const { user, setCartCount, toast } = useAuth();
-  const [data, setData] = useState<{ product: Product; related: Product[] } | null>(null);
+  const [data, setData] = useState<{ product: Product; related: Product[]; collections?: string[] } | null>(null);
   const [error, setError] = useState("");
   const [qty, setQty] = useState(1);
   const [assembly, setAssembly] = useState(false);
   const [adding, setAdding] = useState(false);
 
   useEffect(() => {
-    api<{ product: Product; related: Product[] }>(`/products/${slug}`)
+    api<{ product: Product; related: Product[]; collections?: string[] }>(`/products/${slug}`)
       .then(setData)
       .catch((e) => setError(e.message));
   }, [slug]);
@@ -38,7 +39,7 @@ export default function ProductPage() {
   }
   if (!data) return <div className="h-96 animate-pulse rounded-xl bg-surface-alt" />;
 
-  const { product: p, related } = data;
+  const { product: p, related, collections = [] } = data;
   const out = p.stock < 1;
   const maxQty = Math.min(p.stock, 10);
   const lineTotal = p.price * qty + (assembly ? 499 * qty : 0);
@@ -81,6 +82,11 @@ export default function ProductPage() {
               <h1 className="font-display text-3xl md:text-4xl">{p.name}</h1>
               <WishlistButton productId={p.id} withLabel />
             </div>
+            {collections.length > 0 && (
+              <div className="mt-2">
+                <CollectionChips only={collections} label="Part of" />
+              </div>
+            )}
             <div className="mt-3 flex items-center gap-3">
               <span className="text-2xl font-semibold tabular-nums">{formatPrice(p.price)}</span>
               {out ? <Badge tone="danger">Out of stock</Badge> : p.stock <= 3 ? <Badge tone="warning">Only {p.stock} left</Badge> : <Badge tone="success">In stock</Badge>}

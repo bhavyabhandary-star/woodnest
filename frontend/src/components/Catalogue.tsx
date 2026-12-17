@@ -10,7 +10,7 @@ import { Button, EmptyState, Input, Select } from "./ui";
 
 type Facets = { categories: string[]; materials: string[]; minPrice: number; maxPrice: number };
 
-export function Catalogue({ fixedRoom }: { fixedRoom?: Room }) {
+export function Catalogue({ fixedRoom, fixedCollection }: { fixedRoom?: Room; fixedCollection?: string }) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -22,8 +22,9 @@ export function Catalogue({ fixedRoom }: { fixedRoom?: Room }) {
   const query = useMemo(() => {
     const p = new URLSearchParams(params.toString());
     if (fixedRoom) p.set("room", fixedRoom);
+    if (fixedCollection) p.set("collection", fixedCollection);
     return p.toString();
-  }, [params, fixedRoom]);
+  }, [params, fixedRoom, fixedCollection]);
 
   useEffect(() => {
     setQ(params.get("q") ?? "");

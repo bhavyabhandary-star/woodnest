@@ -5,6 +5,7 @@ import { anthropic, embed, noteAiFailure, SUMMARY_MODEL } from "../lib/ai.js";
 import { KB, PAIRS, careFor, type KbChunk } from "../lib/assistantKb.js";
 import { checkIndianPincode } from "../lib/indiaPincode.js";
 import { formatInr } from "../lib/rules.js";
+import { COLLECTIONS, collectionInText } from "../lib/collections.js";
 
 // Shop assistant: answers care, delivery, assembly, returns and payment questions from a small knowledge base,
 // suggests products (search, "what goes with this"), and checks pincodes.
@@ -187,6 +188,18 @@ assistantRouter.post("/chat", async (req, res) => {
       const fallback = cards.length ? `These would complete the look, and they're all in stock:` : "Your picks already cover the essentials for that room. Try asking for something specific, like a bookshelf under ₹15,000.";
       const { text, ai } = await phrase(message, [], cards, fallback);
       return res.json({ reply: text, products: cards, sources: [], suggestions: ["How do I care for it?", "How does assembly work?"], ai } satisfies Reply);
+    }
+  }
+
+  // 2b. Themed collections ("anything for a chess lover?", "luxury pieces")
+  const theme = collectionInText(m);
+  if (theme && !/care|clean|polish|return|refund|deliver|assembl|pay/.test(m)) {
+    const c = COLLECTIONS[theme];
+    const cards = await prisma.product.findMany({ where: { isActive: true, stock: { gt: 0 }, slug: { in: c.slugs } }, select: cardSelect, orderBy: { price: "asc" }, take: 4 });
+    if (cards.length) {
+      const fallback = `Our ${c.name} collection has ${c.slugs.length} pieces. Here are a few, cheapest first. See them all under Collections.`;
+      const { text, ai } = await phrase(message, [], cards, fallback);
+      return res.json({ reply: text, products: cards, sources: [], suggestions: ["What goes with it?", "Show me luxury pieces", "Anything for an artist?"], ai } satisfies Reply);
     }
   }
 

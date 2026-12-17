@@ -2,6 +2,7 @@
 import { PrismaClient, type Room } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { randomBytes } from "node:crypto";
+import { themedProducts } from "./themed-products.js";
 
 try {
   process.loadEnvFile();
@@ -190,7 +191,7 @@ async function seedSampleReviews() {
 }
 
 async function main() {
-  for (const p of products) {
+  for (const p of [...products, ...themedProducts]) {
     const slug = slugify(p.name);
     const data = {
       name: p.name, description: p.description, room: p.room, category: p.category,

@@ -18,12 +18,13 @@ export function Header() {
         <Link href="/" className="font-display text-2xl font-semibold text-primary">
           WoodNest
         </Link>
-        <nav className="hidden items-center gap-4 text-sm md:flex">
+        <nav className="hidden items-center gap-4 whitespace-nowrap text-sm md:flex">
           <Link href="/products" className="hover:text-primary">Shop all</Link>
+          <Link href="/collections" className="hover:text-primary">Collections</Link>
           <Link href="/design-room" className="font-medium text-primary hover:text-primary-hover">Design Your Room</Link>
           <Link href="/room-helper" className="font-medium text-sage hover:text-primary">Room Helper</Link>
           {ROOMS.map((r) => (
-            <Link key={r.value} href={`/rooms/${r.slug}`} className="text-muted hover:text-primary">
+            <Link key={r.value} href={`/rooms/${r.slug}`} className="hidden text-muted hover:text-primary xl:inline">
               {r.label}
             </Link>
           ))}
@@ -86,6 +87,7 @@ export function Header() {
       </div>
       <nav className="flex gap-4 overflow-x-auto px-4 pb-2 text-sm md:hidden">
         <Link href="/products" className="whitespace-nowrap">Shop all</Link>
+        <Link href="/collections" className="whitespace-nowrap">Collections</Link>
         <Link href="/design-room" className="whitespace-nowrap font-medium text-primary">Design Your Room</Link>
         <Link href="/room-helper" className="whitespace-nowrap font-medium text-sage">Room Helper</Link>
         {ROOMS.map((r) => (

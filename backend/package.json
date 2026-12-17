@@ -13,7 +13,8 @@
     "db:seed": "prisma db seed",
     "typecheck": "tsc --noEmit",
     "db:embed": "tsx prisma/embed.ts",
-    "db:pincodes": "tsx prisma/add-pincodes.mts"
+    "db:pincodes": "tsx prisma/add-pincodes.mts",
+    "db:themed": "tsx prisma/add-themed.mts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

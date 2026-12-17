@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { HttpError } from "../lib/errors.js";
+import { COLLECTIONS, collectionKeys, collectionsOf } from "../lib/collections.js";
 
 export const productsRouter = Router();
 
@@ -15,6 +16,7 @@ const listQuery = z.object({
   material: z.string().trim().max(50).optional(),
   minPrice: z.coerce.number().int().min(0).optional(),
   maxPrice: z.coerce.number().int().min(0).optional(),
+  collection: z.string().trim().max(40).optional(),
   sort: z.enum(["newest", "price_asc", "price_desc", "name"]).optional(),
 });
 
@@ -30,6 +32,7 @@ productsRouter.get("/", async (req, res) => {
       { description: { contains: q.q, mode: "insensitive" } },
     ];
   }
+  if (q.collection) where.slug = { in: COLLECTIONS[q.collection]?.slugs ?? [] };
   if (q.room) where.room = q.room;
   if (q.category) where.category = { equals: q.category, mode: "insensitive" };
   if (q.material) where.material = { contains: q.material, mode: "insensitive" };
@@ -65,6 +68,17 @@ productsRouter.get("/facets", async (_req, res) => {
   });
 });
 
+// GET /api/products/collections: each themed collection with how many pieces are on sale.
+productsRouter.get("/collections", async (_req, res) => {
+  const out = await Promise.all(
+    collectionKeys.map(async (key) => {
+      const products = await prisma.product.findMany({ where: { isActive: true, slug: { in: COLLECTIONS[key].slugs } }, select: { slug: true, price: true } });
+      return { key, name: COLLECTIONS[key].name, count: products.length, fromPrice: products.length ? Math.min(...products.map((p) => p.price)) : null, slugs: products.map((p) => p.slug) };
+    }),
+  );
+  res.json({ collections: out });
+});
+
 // GET /api/products/:slug
 productsRouter.get("/:slug", async (req, res) => {
   const product = await prisma.product.findUnique({ where: { slug: req.params.slug } });
@@ -74,5 +88,5 @@ productsRouter.get("/:slug", async (req, res) => {
     take: 4,
     orderBy: { createdAt: "desc" },
   });
-  res.json({ product, related });
+  res.json({ product, related, collections: collectionsOf(product.slug) });
 });
