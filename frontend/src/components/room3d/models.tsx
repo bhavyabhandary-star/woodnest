@@ -1,4 +1,5 @@
 "use client";
+import { mixHex } from "./finishes";
 
 // Furniture built from simple shapes at each product's real size (1 unit = 1 metre).
 // Each model sits on the floor (y = 0) and is centred on x and z.
@@ -45,7 +46,8 @@ function FlapDoor({ open, width, height, wood, delay }: { open: boolean; width: 
 
 export function Wood({ colour, rough = 0.55 }: { colour: string; rough?: number }) {
   const tex = woodGrain();
-  return <meshStandardMaterial color={colour} map={tex?.map ?? null} bumpMap={tex?.bump ?? null} bumpScale={0.6} roughness={rough} metalness={0.02} />;
+  // satin lacquer: a thin clear coat over the grain, like a finished wood surface
+  return <meshPhysicalMaterial color={colour} map={tex?.map ?? null} bumpMap={tex?.bump ?? null} bumpScale={0.6} roughness={rough} metalness={0.02} clearcoat={0.3} clearcoatRoughness={0.45} />;
 }
 /** The upholstery colours in use: main (cushions) and dark (base and back). Set by the product viewer. */
 export const FabricColours = createContext<{ main: string; dark: string }>({ main: LINEN, dark: LINEN_DARK });
@@ -53,7 +55,8 @@ export const FabricColours = createContext<{ main: string; dark: string }>({ mai
 export function Fabric({ colour }: { colour?: string }) {
   const chosen = useContext(FabricColours);
   const c = colour === undefined || colour === LINEN ? chosen.main : colour === LINEN_DARK ? chosen.dark : colour;
-  return <meshStandardMaterial color={c} map={linenWeave()} roughness={0.95} metalness={0} />;
+  // sheen gives upholstery the soft rim light real fabric (and velvet) has
+  return <meshPhysicalMaterial color={c} map={linenWeave()} roughness={0.95} metalness={0} sheen={0.5} sheenRoughness={0.7} sheenColor={mixHex(c, "#ffffff", 0.15)} />;
 }
 
 export function Box({ size, position, children, radius = 0 }: { size: [number, number, number]; position: [number, number, number]; children: ReactNode; radius?: number }) {

@@ -21,7 +21,7 @@ export const FABRICS: FabricChoice[] = [
   { name: "Charcoal", main: "#55524f", dark: "#454240" },
 ];
 
-const EMERALD_VELVET: FabricChoice = { name: "Emerald velvet", main: "#2f5a45", dark: "#244a38" };
+const EMERALD_VELVET: FabricChoice = { name: "Emerald velvet", main: "#1d4231", dark: "#163526" };
 
 /** Fabric options for a product, the one it is sold in first. */
 export function fabricsFor(p: { name: string; description?: string }): FabricChoice[] {

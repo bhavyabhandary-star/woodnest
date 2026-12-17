@@ -8,6 +8,7 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { Product } from "@/lib/types";
 import { FabricColours, FurnitureModel } from "./models";
 import { fabricsFor } from "./finishes";
+import { floorPlanks, wallPlaster } from "./textures";
 import { mixHex } from "./finishes";
 import { BookcaseWithDoors, Chest, Dresser, Sideboard, Wardrobe } from "./storage";
 import { Bed, Bench, ChairPair, CornerDesk, Desk, DiningSet, DiningTable, OfficeChair, WallShelves } from "./more";
@@ -158,6 +159,33 @@ function useMorph(target: string[]) {
   return shown;
 }
 
+/** A corner of the room from our product photos: light oak boards, limewash wall and a skirting board. */
+function PhotoRoom({ l, w, h }: { l: number; w: number; h: number }) {
+  const floor = floorPlanks();
+  const wall = wallPlaster();
+  const span = Math.max(l, w) * 3 + 4;
+  const back = -w / 2 - 0.35;
+  const wallH = Math.max(2.6, h + 1);
+  if (floor) floor.repeat.set(span / 2.4, span / 2.4);
+  if (wall) wall.repeat.set(span / 3, wallH / 3);
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[span, span]} />
+        <meshStandardMaterial map={floor} color="#e8d6bd" roughness={0.55} />
+      </mesh>
+      <mesh position={[0, wallH / 2, back]} receiveShadow>
+        <planeGeometry args={[span, wallH]} />
+        <meshStandardMaterial map={wall} color="#ffffff" roughness={1} />
+      </mesh>
+      <mesh position={[0, 0.05, back + 0.008]}>
+        <boxGeometry args={[span, 0.1, 0.016]} />
+        <meshStandardMaterial color="#f7f2ea" roughness={0.7} />
+      </mesh>
+    </group>
+  );
+}
+
 export default function ProductViewer3D({
   product: p,
   open,
@@ -189,7 +217,8 @@ export default function ProductViewer3D({
   );
   return (
     <Canvas shadows dpr={[1, 2]} camera={{ position: [3, 2, 4], fov: 38 }}>
-      <color attach="background" args={["#f3ede4"]} />
+      <color attach="background" args={["#efe6d8"]} />
+      <fog attach="fog" args={["#efe6d8", 7, 16]} />
       <StudioLight />
       <hemisphereLight args={["#fff4e0", "#b89a74", 0.55]} />
       <directionalLight position={[-2.5, 4, 3]} intensity={1.6} color="#ffe7c4" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-radius={6} />
@@ -198,11 +227,8 @@ export default function ProductViewer3D({
         <Model p={p} open={open} wood={wood} />
       </FabricColours.Provider>
       {dims}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <circleGeometry args={[Math.max(l, w) * 1.6 + 1, 48]} />
-        <meshStandardMaterial color="#e9dfd0" roughness={1} />
-      </mesh>
-      <ContactShadows position={[0, 0.002, 0]} scale={Math.max(l, w) * 2.5 + 1} opacity={0.4} blur={2.2} far={2} />
+      <PhotoRoom l={l} w={w} h={h} />
+      <ContactShadows position={[0, 0.002, 0]} scale={Math.max(l, w) * 2.5 + 1} opacity={0.7} blur={2.2} far={1.6} resolution={1024} />
       <OrbitControls makeDefault enableDamping autoRotate={spin} autoRotateSpeed={2.2} minDistance={0.4} maxDistance={8} maxPolarAngle={Math.PI / 2.05} />
       <CameraRig view={view} l={l} w={w} h={h} />
     </Canvas>

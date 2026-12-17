@@ -98,3 +98,73 @@ export function linenWeave(): Texture | null {
   weave.colorSpace = SRGBColorSpace;
   return weave;
 }
+
+let planks: Texture | null = null;
+let plaster: Texture | null = null;
+
+/** Light oak floorboards, like the room in our product photos. */
+export function floorPlanks(): Texture | null {
+  if (typeof document === "undefined") return null;
+  if (planks) return planks;
+  const size = 1024;
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const g = c.getContext("2d")!;
+  const r = rand(23);
+  const rows = 8;
+  const bh = size / rows;
+  for (let row = 0; row < rows; row++) {
+    let x = -r() * 300;
+    while (x < size) {
+      const len = 260 + r() * 340;
+      const tone = 196 + Math.floor(r() * 26);
+      g.fillStyle = `rgb(${tone},${Math.floor(tone * 0.8)},${Math.floor(tone * 0.6)})`;
+      g.fillRect(x, row * bh, len, bh);
+      for (let i = 0; i < 14; i++) {
+        const y = row * bh + r() * bh;
+        g.strokeStyle = `rgba(110,72,40,${0.05 + r() * 0.12})`;
+        g.lineWidth = 0.6 + r() * 1.6;
+        g.beginPath();
+        g.moveTo(x, y);
+        for (let k = 0; k <= len; k += 20) g.lineTo(x + k, y + Math.sin(k * 0.02 + i) * 2.5);
+        g.stroke();
+      }
+      g.fillStyle = "rgba(70,45,25,0.35)";
+      g.fillRect(x, row * bh, 2, bh); // end joint
+      x += len;
+    }
+    g.fillStyle = "rgba(70,45,25,0.4)";
+    g.fillRect(0, row * bh, size, 2); // long seam
+  }
+  planks = new CanvasTexture(c);
+  planks.wrapS = planks.wrapT = RepeatWrapping;
+  planks.anisotropy = 8;
+  planks.colorSpace = SRGBColorSpace;
+  return planks;
+}
+
+/** Soft, mottled limewash wall. */
+export function wallPlaster(): Texture | null {
+  if (typeof document === "undefined") return null;
+  if (plaster) return plaster;
+  const size = 512;
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const g = c.getContext("2d")!;
+  const r = rand(31);
+  g.fillStyle = "#efe6d8";
+  g.fillRect(0, 0, size, size);
+  for (let i = 0; i < 260; i++) {
+    const x = r() * size, y = r() * size, rad = 20 + r() * 90;
+    const grad = g.createRadialGradient(x, y, 0, x, y, rad);
+    const light = r() > 0.5;
+    grad.addColorStop(0, light ? "rgba(255,252,245,0.05)" : "rgba(200,180,150,0.035)");
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = grad;
+    g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  plaster = new CanvasTexture(c);
+  plaster.wrapS = plaster.wrapT = RepeatWrapping;
+  plaster.colorSpace = SRGBColorSpace;
+  return plaster;
+}
