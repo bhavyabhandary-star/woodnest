@@ -15,6 +15,7 @@ import { Bed, Bench, ChairPair, CornerDesk, Desk, DiningSet, DiningTable, Office
 import { modelKind, woodColour } from "./materials";
 import { StudioLight } from "./StudioLight";
 import { viewerKind } from "./viewerInfo";
+import { ArchedBookcase, CampaignDesk, CaneLounge, CarvedBed, TrunkTable, Wingback } from "./themed";
 
 function Model({ p, open, wood }: { p: Product; open: boolean; wood: string }) {
   const d = { l: p.lengthCm / 100, w: p.widthCm / 100, h: p.heightCm / 100, wood, open };
@@ -53,6 +54,18 @@ function Model({ p, open, wood }: { p: Product; open: boolean; wood: string }) {
       return <CornerDesk {...d} />;
     case "officeChair":
       return <OfficeChair {...d} />;
+    case "trunkTable":
+      return <TrunkTable {...d} />;
+    case "campaignDesk":
+      return <CampaignDesk {...d} />;
+    case "archedBookcase":
+      return <ArchedBookcase {...d} />;
+    case "carvedBed":
+      return <CarvedBed {...d} />;
+    case "wingback":
+      return <Wingback {...d} />;
+    case "caneChair":
+      return <CaneLounge {...d} />;
     case "wallShelf":
       return <WallShelves {...d} />;
     default:

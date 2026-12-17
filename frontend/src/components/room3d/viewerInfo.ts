@@ -3,7 +3,8 @@ import { modelKind } from "./materials";
 
 type ViewerKind =
   | "wardrobe" | "dresser" | "bedside" | "drawers" | "bookcaseDoors" | "sideboard" | "living"
-  | "storageBed" | "bed" | "slattedBed" | "table" | "roundTable" | "diningSet" | "chairPair" | "bench" | "desk" | "cornerDesk" | "officeChair" | "wallShelf";
+  | "storageBed" | "bed" | "slattedBed" | "table" | "roundTable" | "diningSet" | "chairPair" | "bench" | "desk" | "cornerDesk" | "officeChair" | "wallShelf"
+  | "trunkTable" | "campaignDesk" | "archedBookcase" | "carvedBed" | "wingback" | "caneChair";
 
 const OPEN_LABEL: Partial<Record<ViewerKind, [string, string]>> = {
   wardrobe: ["Open the doors", "Close the doors"],
@@ -14,6 +15,7 @@ const OPEN_LABEL: Partial<Record<ViewerKind, [string, string]>> = {
   sideboard: ["Open doors and drawers", "Close them"],
   storageBed: ["Lift the storage", "Close the storage"],
   desk: ["Open the drawers", "Close the drawers"],
+  campaignDesk: ["Open the drawers", "Close the drawers"],
 };
 
 export function viewerKind(p: Pick<Product, "category" | "name">): ViewerKind | null {
@@ -29,6 +31,7 @@ export function viewerKind(p: Pick<Product, "category" | "name">): ViewerKind | 
     case "sideboard":
       return "sideboard";
     case "bed":
+      if (/carved/i.test(p.name)) return "carvedBed";
       return /storage/i.test(p.name) ? "storageBed" : /king/i.test(p.name) ? "slattedBed" : "bed";
     case "dining table":
       return /round/i.test(p.name) ? "roundTable" : "table";
@@ -39,13 +42,19 @@ export function viewerKind(p: Pick<Product, "category" | "name">): ViewerKind | 
     case "bench":
       return "bench";
     case "study desk":
+      if (/campaign/i.test(p.name)) return "campaignDesk";
       return /corner/i.test(p.name) ? "cornerDesk" : "desk";
     case "study chair":
       return "officeChair";
     case "wall shelf":
       return "wallShelf";
     case "bookshelf":
+      if (/arched/i.test(p.name)) return "archedBookcase";
       return /door/i.test(p.name) ? "bookcaseDoors" : "living";
+    case "coffee table":
+      return /trunk/i.test(p.name) ? "trunkTable" : "living";
+    case "armchair":
+      return /wingback/i.test(p.name) ? "wingback" : /lounge/i.test(p.name) ? "caneChair" : "living";
     default:
       return modelKind(p.category) ? "living" : null;
   }

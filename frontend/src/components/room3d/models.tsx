@@ -5,8 +5,8 @@ import { mixHex } from "./finishes";
 // Each model sits on the floor (y = 0) and is centred on x and z.
 import { RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { createContext, useContext, useRef, type ReactNode } from "react";
-import type { Group } from "three";
+import { createContext, useContext, useMemo, useRef, type ReactNode } from "react";
+import { ExtrudeGeometry, Shape, type Group } from "three";
 import { LINEN, LINEN_DARK, METAL, type ModelKind } from "./materials";
 import { linenWeave, woodGrain } from "./textures";
 
@@ -169,6 +169,32 @@ function Armchair({ l, w, h, wood }: Dims) {
   return <SofaRun l={l} d={w} h={h} wood={wood} seats={1} />;
 }
 
+/** A table top with well-rounded corners (Kaveri), extruded from a rounded rectangle. */
+function RoundedSlab({ l, w, t, r, y, wood }: { l: number; w: number; t: number; r: number; y: number; wood: string }) {
+  const geo = useMemo(() => {
+    const s = new Shape();
+    const x0 = -l / 2, z0 = -w / 2;
+    s.moveTo(x0 + r, z0);
+    s.lineTo(x0 + l - r, z0);
+    s.quadraticCurveTo(x0 + l, z0, x0 + l, z0 + r);
+    s.lineTo(x0 + l, z0 + w - r);
+    s.quadraticCurveTo(x0 + l, z0 + w, x0 + l - r, z0 + w);
+    s.lineTo(x0 + r, z0 + w);
+    s.quadraticCurveTo(x0, z0 + w, x0, z0 + w - r);
+    s.lineTo(x0, z0 + r);
+    s.quadraticCurveTo(x0, z0, x0 + r, z0);
+    const g = new ExtrudeGeometry(s, { depth: t, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 3, curveSegments: 16 });
+    g.rotateX(Math.PI / 2);
+    g.translate(0, t, 0);
+    return g;
+  }, [l, w, t, r]);
+  return (
+    <mesh geometry={geo} position={[0, y, 0]} castShadow receiveShadow>
+      <Wood colour={wood} rough={0.35} />
+    </mesh>
+  );
+}
+
 function Chessboard({ size, y }: { size: number; y: number }) {
   const sq = size / 8;
   return (
@@ -200,8 +226,8 @@ function CoffeeTable({ l, w, h, wood, chess }: Dims) {
   }
   return (
     <group>
-      <Box size={[l, top, w]} position={[0, h - top / 2, 0]} radius={0.012}><Wood colour={wood} rough={0.35} /></Box>
-      <Legs l={l - 0.04} w={w - 0.04} h={h - top} colour={wood} inset={0.07} r={0.026} />
+      <RoundedSlab l={l} w={w} t={top} r={Math.min(0.14, w / 3)} y={h - top} wood={wood} />
+      <Legs l={l - 0.04} w={w - 0.04} h={h - top} colour={wood} inset={0.1} r={0.026} />
       {/* lower shelf */}
       <Box size={[l - 0.16, 0.025, w - 0.14]} position={[0, 0.12, 0]}><Wood colour={wood} /></Box>
       {/* decor: two books and a bowl */}

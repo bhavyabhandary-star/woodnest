@@ -168,3 +168,30 @@ export function wallPlaster(): Texture | null {
   plaster.colorSpace = SRGBColorSpace;
   return plaster;
 }
+
+let cane: Texture | null = null;
+
+/** Woven cane (rattan) panel. */
+export function caneWeave(): Texture | null {
+  if (typeof document === "undefined") return null;
+  if (cane) return cane;
+  const size = 256;
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#3b2a1c"; // gaps
+  g.fillRect(0, 0, size, size);
+  g.strokeStyle = "#d8b47a";
+  g.lineWidth = 5;
+  for (let i = -size; i < size * 2; i += 16) {
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i, size); g.stroke();
+    g.beginPath(); g.moveTo(0, i); g.lineTo(size, i); g.stroke();
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i + size, size); g.stroke();
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i - size, size); g.stroke();
+  }
+  cane = new CanvasTexture(c);
+  cane.wrapS = cane.wrapT = RepeatWrapping;
+  cane.repeat.set(3, 3);
+  cane.colorSpace = SRGBColorSpace;
+  return cane;
+}

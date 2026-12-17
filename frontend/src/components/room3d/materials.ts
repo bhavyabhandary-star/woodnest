@@ -2,7 +2,7 @@
 const FINISH_COLOURS: Record<string, string> = {
   "honey matte": "#a8703c",
   "walnut stain": "#5b3a26",
-  "dark walnut": "#3d281b",
+  "dark walnut": "#4a3020",
   "light oak": "#cdaa78",
   "natural oil": "#9c6b40",
   "white wash": "#e6dfd2",

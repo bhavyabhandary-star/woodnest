@@ -9,6 +9,8 @@ import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { FabricColours, FurnitureModel } from "./models";
 import { fabricsFor } from "./finishes";
+import { ArchedBookcase, CaneLounge, TrunkTable, Wingback } from "./themed";
+import { viewerKind } from "./viewerInfo";
 import { modelKind, woodColour } from "./materials";
 import { clampToRoom, halfExtents, type Placed } from "./layout";
 
@@ -149,7 +151,22 @@ function Item({ placed, product, selected, clash, open, roomL, roomW, onSelect, 
     <group position={[placed.x, 0, placed.z]}>
       <group rotation={[0, (-placed.rot * Math.PI) / 180, 0]} onPointerDown={down} onPointerMove={move} onPointerUp={up}>
         <FabricColours.Provider value={fabricsFor(product)[0]}>
-          <FurnitureModel kind={kind} lengthCm={product.lengthCm} widthCm={product.widthCm} heightCm={product.heightCm} wood={woodColour(product.finish)} open={open} chess={/chess/i.test(product.name)} />
+          {(() => {
+            // pieces with a shape of their own use the same model as their product page
+            const d = { l: product.lengthCm / 100, w: product.widthCm / 100, h: product.heightCm / 100, wood: woodColour(product.finish), open };
+            switch (viewerKind(product)) {
+              case "trunkTable":
+                return <TrunkTable {...d} />;
+              case "wingback":
+                return <Wingback {...d} />;
+              case "caneChair":
+                return <CaneLounge {...d} />;
+              case "archedBookcase":
+                return <ArchedBookcase {...d} />;
+              default:
+                return <FurnitureModel kind={kind} lengthCm={product.lengthCm} widthCm={product.widthCm} heightCm={product.heightCm} wood={d.wood} open={open} chess={/chess/i.test(product.name)} />;
+            }
+          })()}
         </FabricColours.Provider>
       </group>
       {(selected || clash) && (
