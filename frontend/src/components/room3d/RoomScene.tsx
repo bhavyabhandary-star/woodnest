@@ -7,7 +7,8 @@ import { StudioLight } from "./StudioLight";
 import { CanvasTexture, Plane, RepeatWrapping, SRGBColorSpace, Vector3 } from "three";
 import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
-import { FurnitureModel } from "./models";
+import { FabricColours, FurnitureModel } from "./models";
+import { fabricsFor } from "./finishes";
 import { modelKind, woodColour } from "./materials";
 import { clampToRoom, halfExtents, type Placed } from "./layout";
 
@@ -147,7 +148,9 @@ function Item({ placed, product, selected, clash, open, roomL, roomW, onSelect, 
   return (
     <group position={[placed.x, 0, placed.z]}>
       <group rotation={[0, (-placed.rot * Math.PI) / 180, 0]} onPointerDown={down} onPointerMove={move} onPointerUp={up}>
-        <FurnitureModel kind={kind} lengthCm={product.lengthCm} widthCm={product.widthCm} heightCm={product.heightCm} wood={woodColour(product.finish)} open={open} />
+        <FabricColours.Provider value={fabricsFor(product)[0]}>
+          <FurnitureModel kind={kind} lengthCm={product.lengthCm} widthCm={product.widthCm} heightCm={product.heightCm} wood={woodColour(product.finish)} open={open} chess={/chess/i.test(product.name)} />
+        </FabricColours.Provider>
       </group>
       {(selected || clash) && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]}>
