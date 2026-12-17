@@ -6,6 +6,7 @@
 | [Architecture/](Architecture/) | [System overview](Architecture/overview.md), [AI Room Helper RAG design](Architecture/rag-design.md), [ERD](Architecture/erd.md), [API routes](Architecture/api-routes.md), [analytics spec](Architecture/analytics-spec.md) |
 | [Sitemap/](Sitemap/sitemap.md) | Every page, who can open it, and how pages connect |
 | [Component/](Component/) | [Design tokens](Component/design-tokens.md) and the [component inventory](Component/component-inventory.md) |
+| [Flow_Diagrams/](Flow_Diagrams/README.md) | Diagrams of how the app works: request flow, shopper journey, checkout and payment, order statuses, login and roles, AI flows |
 | [Wireframes/](Wireframes/wireframes.md) | Page layouts: catalogue, product, cart, checkout, orders, login, admin |
 | [Decisions/](Decisions/decision-log.md) | Every decision, who made it and why, open questions and design sign-off |
 | [Audit_Logs/](Audit_Logs/build-log.md) | Dated record of what was built, changed and checked, with commits |
