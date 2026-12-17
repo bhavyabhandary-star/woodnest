@@ -38,8 +38,8 @@ export const KB: KbChunk[] = [
   {
     id: "care-fabric",
     title: "Caring for linen and fabric upholstery",
-    tags: ["fabric", "linen", "sofa", "cushion", "armchair", "upholstery", "stain", "clean", "vacuum"],
-    text: "Vacuum cushions weekly with a soft brush. Blot spills straight away with a clean white cloth; do not rub. For marks, use a little mild soap in water, test on a hidden spot first, and let it air-dry. Turn and plump seat cushions every week so they wear evenly. Keep fabric out of strong sun to stop fading.",
+    tags: ["fabric", "linen", "velvet", "sofa", "cushion", "armchair", "upholstery", "stain", "clean", "vacuum"],
+    text: "Vacuum cushions weekly with a soft brush (brush velvet along its pile). Blot spills straight away with a clean white cloth; do not rub. For marks, use a little mild soap in water, test on a hidden spot first, and let it air-dry. Turn and plump seat cushions every week so they wear evenly. Keep fabric out of strong sun to stop fading.",
   },
   {
     id: "care-mesh-chair",

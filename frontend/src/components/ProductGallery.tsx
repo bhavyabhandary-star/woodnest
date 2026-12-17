@@ -4,7 +4,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { viewerInfo } from "./room3d/viewerInfo";
-import { FABRICS, WOOD_FINISHES, swapOptions, type FabricChoice } from "./room3d/finishes";
+import { WOOD_FINISHES, fabricsFor, swapOptions, type FabricChoice } from "./room3d/finishes";
 import type { Product } from "@/lib/types";
 import { ProductImage, productPhotos } from "./ProductImage";
 
@@ -58,6 +58,7 @@ export function ProductGallery({ product: p }: { product: Product }) {
   const [spin, setSpin] = useState(false);
   const [finish, setFinish] = useState<string | null>(null); // null: the listing's own finish
   const [fabric, setFabric] = useState<FabricChoice | null>(null);
+  const FABRICS = fabricsFor(p);
   const swaps = swapOptions(p.category);
   const listingFinish = WOOD_FINISHES.find((f) => f.name.toLowerCase() === p.finish.trim().toLowerCase());
   const shownFinish = finish ?? listingFinish?.name ?? p.finish;
@@ -287,7 +288,7 @@ export function ProductGallery({ product: p }: { product: Product }) {
             </div>
           )}
           <p className="text-[11px] text-muted">
-            Preview only: this listing is made in {p.finish.toLowerCase()}{swaps.fabric ? " with natural linen" : ""}. Other options are shown on the 3D model.
+            Preview only: this listing is made in {p.finish.toLowerCase()}{swaps.fabric ? ` with ${FABRICS[0].name.toLowerCase()}` : ""}. Other options are shown on the 3D model.
           </p>
         </div>
       )}

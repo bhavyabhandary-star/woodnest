@@ -7,6 +7,7 @@ import { Vector3, type Group } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { Product } from "@/lib/types";
 import { FabricColours, FurnitureModel } from "./models";
+import { fabricsFor } from "./finishes";
 import { mixHex } from "./finishes";
 import { BookcaseWithDoors, Chest, Dresser, Sideboard, Wardrobe } from "./storage";
 import { Bed, Bench, ChairPair, CornerDesk, Desk, DiningSet, DiningTable, OfficeChair, WallShelves } from "./more";
@@ -24,7 +25,7 @@ function Model({ p, open, wood }: { p: Product; open: boolean; wood: string }) {
     case "bedside":
       return <Chest {...d} drawers={1} shelfBelow />;
     case "drawers":
-      return <Chest {...d} drawers={3} legs={0.06} />;
+      return <Chest {...d} drawers={/drawer chest/i.test(p.name) ? 4 : 3} legs={0.06} />;
     case "bookcaseDoors":
       return <BookcaseWithDoors {...d} />;
     case "sideboard":
@@ -174,7 +175,7 @@ export default function ProductViewer3D({
   finish?: string;
   fabric?: { main: string; dark: string } | null;
 }) {
-  const [wood, fabMain, fabDark] = useMorph([woodColour(finish ?? p.finish), fabric?.main ?? "#d8cbb2", fabric?.dark ?? "#c4b497"]);
+  const [wood, fabMain, fabDark] = useMorph([woodColour(finish ?? p.finish), fabric?.main ?? fabricsFor(p)[0].main, fabric?.dark ?? fabricsFor(p)[0].dark]);
   const l = p.lengthCm / 100;
   const w = p.widthCm / 100;
   const h = p.heightCm / 100;

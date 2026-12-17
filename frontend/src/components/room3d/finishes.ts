@@ -21,6 +21,13 @@ export const FABRICS: FabricChoice[] = [
   { name: "Charcoal", main: "#55524f", dark: "#454240" },
 ];
 
+const EMERALD_VELVET: FabricChoice = { name: "Emerald velvet", main: "#2f5a45", dark: "#244a38" };
+
+/** Fabric options for a product, the one it is sold in first. */
+export function fabricsFor(p: { name: string; description?: string }): FabricChoice[] {
+  return /velvet/i.test(`${p.name} ${p.description ?? ""}`) ? [EMERALD_VELVET, ...FABRICS] : FABRICS;
+}
+
 const UPHOLSTERED = ["sofa", "armchair", "dining chair", "dining set"];
 const NO_WOOD = ["study chair"];
 

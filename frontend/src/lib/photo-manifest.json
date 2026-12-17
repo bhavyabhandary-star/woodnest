@@ -10,6 +10,9 @@
     "/products/chandni-bedside-table.jpg",
     "/products/chandni-bedside-table_2.jpg"
   ],
+  "chitra-gallery-wall-shelf": [
+    "/products/chitra-gallery-wall-shelf.jpg"
+  ],
   "dhyan-ergonomic-chair": [
     "/products/dhyan-ergonomic-chair.jpg"
   ],
@@ -19,6 +22,12 @@
   "granth-bookcase-with-doors": [
     "/products/granth-bookcase-with-doors.jpg"
   ],
+  "jadugar-arched-bookcase": [
+    "/products/jadugar-arched-bookcase.jpg"
+  ],
+  "kala-paint-drawer-chest": [
+    "/products/kala-paint-drawer-chest.jpg"
+  ],
   "kaveri-coffee-table": [
     "/products/kaveri-coffee-table.jpg"
   ],
@@ -27,6 +36,9 @@
   ],
   "lekhan-study-desk": [
     "/products/lekhan-study-desk.jpg"
+  ],
+  "maharani-velvet-sofa": [
+    "/products/maharani-velvet-sofa.jpg"
   ],
   "neem-lounge-armchair": [
     "/products/neem-lounge-armchair.jpg"
@@ -41,6 +53,9 @@
   "patra-filing-cabinet": [
     "/products/patra-filing-cabinet.jpg"
   ],
+  "rajmahal-carved-king-bed": [
+    "/products/rajmahal-carved-king-bed.jpg"
+  ],
   "rasoi-crockery-unit": [
     "/products/rasoi-crockery-unit.jpg"
   ],
@@ -54,6 +69,9 @@
   "saanjh-l-shaped-sofa": [
     "/products/saanjh-l-shaped-sofa.jpg"
   ],
+  "safar-campaign-desk": [
+    "/products/safar-campaign-desk.jpg"
+  ],
   "sangam-4-seater-dining-set": [
     "/products/sangam-4-seater-dining-set.jpg"
   ],
@@ -61,8 +79,14 @@
     "/products/shanti-king-bed.jpg",
     "/products/shanti-king-bed_2.jpg"
   ],
+  "shatranj-chess-coffee-table": [
+    "/products/shatranj-chess-coffee-table.jpg"
+  ],
   "swapna-single-bed": [
     "/products/swapna-single-bed.jpg"
+  ],
+  "taara-writing-desk": [
+    "/products/taara-writing-desk.jpg"
   ],
   "tala-tv-unit": [
     "/products/tala-tv-unit.jpg"
@@ -75,5 +99,11 @@
   ],
   "vidya-wall-shelf-set": [
     "/products/vidya-wall-shelf-set.jpg"
+  ],
+  "wazir-wingback-armchair": [
+    "/products/wazir-wingback-armchair.jpg"
+  ],
+  "yatra-trunk-coffee-table": [
+    "/products/yatra-trunk-coffee-table.jpg"
   ]
 }
