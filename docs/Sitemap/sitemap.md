@@ -19,6 +19,9 @@ flowchart TD
   Home --> Login["/login"] & Register["/register"]
   Home --> Wishlist["/wishlist"]
   Home --> Helper["/room-helper AI Room Helper"]
+  Home --> Design["/design-room Design Your Room (3D)"]
+  Home --> Collections["/collections Themed collections"] --> Collection["/collections/[key]"]
+  Collection --> Product
   Admin["/admin Dashboard"] --> AProducts["/admin/products"] --> AProductForm["/admin/products/new, /admin/products/[id]"]
   Admin --> APincodes["/admin/pincodes"]
   Admin --> AOrders["/admin/orders"]
@@ -38,3 +41,7 @@ flowchart TD
 | `/room-helper` | Public (results), add to cart needs login | 3 |
 | `/wishlist` | Shopper | 3 |
 | `/admin/returns` | Admin | 4 |
+| `/design-room` | Public, add to cart needs login | 4 |
+| `/collections`, `/collections/[key]` | Public | 5 |
+
+The "Ask WoodNest" shop assistant is a floating button on every shopper page, not a page of its own (hidden on `/admin`).

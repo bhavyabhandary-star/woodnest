@@ -11,4 +11,6 @@
 | [Decisions/](Decisions/decision-log.md) | Every decision, who made it and why, open questions and design sign-off |
 | [Audit_Logs/](Audit_Logs/build-log.md) | Dated record of what was built, changed and checked, with commits |
 
+The evaluation pack (feature checklist, test cases, automated tests and results) is in the repo-level [`Eval/`](../Eval/README.md) folder.
+
 Claude Code session transcripts (from `/export`) live in the repo-level [`logs/`](../logs/) folder, as the brief asks.

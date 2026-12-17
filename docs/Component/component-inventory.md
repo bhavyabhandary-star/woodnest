@@ -41,6 +41,16 @@ Every reusable piece of UI, built once in `frontend/src/components/`. States in 
 | `OrderTimeline` | Placed → Paid → Shipped → Delivered | - |
 | `ReturnPolicyNote` | "30-day easy returns" + link | - |
 
+## Extras
+
+| Component | Shows |
+|---|---|
+| `ShopAssistant` | Floating "Ask WoodNest" chat, product teaser "Goes well with this", "+ Add" buttons and suggestion chips |
+| `CollectionBanner`, `CollectionChips` | Theme banner with its drawn motif; theme chips on the shop and product pages |
+| `ProductViewer3D` | 3D product view in a room: turn, zoom, open doors and drawers, size lines, close-up, finish and fabric swap |
+| `RoomScene` | Design Your Room: true-size pieces to drag, rotate and add to cart |
+| `themed` models | Photo-matched 3D shapes: trunk table, campaign desk, arched bookcase, carved bed, wingback, cane-back chair |
+
 ## Admin
 
 | Component | Shows |

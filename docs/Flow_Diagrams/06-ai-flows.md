@@ -47,6 +47,27 @@ flowchart TD
     C -->|"fails"| K
 ```
 
+## 6c. Shop assistant ("Ask WoodNest")
+
+Code: [backend/src/routes/assistant.ts](../../backend/src/routes/assistant.ts), [backend/src/lib/assistantKb.ts](../../backend/src/lib/assistantKb.ts), [frontend/src/components/ShopAssistant.tsx](../../frontend/src/components/ShopAssistant.tsx).
+
+```mermaid
+flowchart TD
+    O["Shopper opens a product"] --> P["GET /api/assistant/product/:slug"]
+    P --> PP["Pairings from the database<br/>(matching categories, same finish first)<br/>+ care note for its material"]
+    Q["Shopper types a question"] --> R{"What is it?"}
+    R -->|"6-digit pincode"| PIN["Pincode check: city and 5 to 10 day window"]
+    R -->|"goes with / my cart"| GW["Pairings for the product or cart"]
+    R -->|"theme name"| COL["Products in that collection"]
+    R -->|"budget, room, category or material"| S["Product search in the database<br/>(prices and sizes from the database)"]
+    R -->|"anything else"| KB["Retrieve the closest notes<br/>(Voyage vectors, or keywords)"]
+    KB --> PH{"Claude available?"}
+    PH -->|"yes"| C["Claude Haiku words the answer<br/>from the retrieved notes only"]
+    PH -->|"no"| N["Show the note text as it is"]
+```
+
+The assistant never makes up products or prices: every product it shows comes from the database, and the answer always lists which notes it used ("From our notes: …").
+
 **In plain words**
 
 - Claude never sees the whole catalogue and can't add products: it gets a short numbered list that already fits the room and budget, and any id it returns that isn't on the list is thrown away.

@@ -6,7 +6,7 @@ flowchart LR
   V -->|"rewrite /api/* (same-origin, cookie stays first-party)"| R["Express API on Render"]
   R -->|"Prisma + raw SQL"| N[("PostgreSQL on Neon, with pgvector")]
   R -->|"embed products and shopper's style text"| Y["Voyage embeddings"]
-  R -.->|"optional: only when API credit is set"| A["Claude API (Room Helper picks, review summaries)"]
+  R -.->|"optional: only when API credit is set"| A["Claude API (Room Helper picks, review summaries, assistant wording)"]
   R -.->|"optional: only when an sk_test_ key is set"| S["Stripe (test mode)"]
   B -->|"Use my location: lat/long to pincode, on click only"| G["BigDataCloud reverse geocode"]
 ```
@@ -25,6 +25,9 @@ payment uses the **built-in simulated payment** (no Stripe key set), and the Roo
 | Payments | Simulated payment on the live site (pay or fail buttons); Stripe test mode only if an `sk_test_` key is set | `backend/src/lib/payments.ts`, `backend/src/routes/orders.ts` |
 | AI Room Helper (RAG) | SQL + pgvector retrieval, fit and budget checks in code, optional Claude picks | `backend/src/routes/roomHelper.ts`, `backend/src/lib/ai.ts`, [RAG design](rag-design.md) |
 | Review summary | Claude Haiku summary at 3+ reviews, labelled AI-generated (needs Claude credit) | `backend/src/lib/reviewSummary.ts` |
+| Shop assistant (chat) | "Ask WoodNest" button: pairings and care tips for the open product, answers from a 13-note knowledge base (Voyage vectors or keywords), product search by budget/room/category/material, pincode checks. Works without Claude | `backend/src/routes/assistant.ts`, `backend/src/lib/assistantKb.ts`, `frontend/src/components/ShopAssistant.tsx` |
+| Themed collections | 5 themes; membership is a slug list on the server, filtered with `?collection=` | `backend/src/lib/collections.ts`, `frontend/src/app/collections` |
+| Evaluation pack | Feature checklist, test cases, automated API and page tests (`npm run eval`) | [`Eval/`](../../Eval/README.md) |
 
 ## Where secrets live
 

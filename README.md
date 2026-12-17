@@ -6,6 +6,9 @@ Shoppers check delivery for their pincode, pick furniture, add assembly and pay 
 - **Live store:** https://woodnest-black.vercel.app
 - **API health:** https://woodnest-api.onrender.com/health (free Render server: the first request after a quiet spell can take about a minute)
 - **Repo:** https://github.com/bhavyabhandary-star/woodnest
+- **Evaluation pack:** [Eval/](Eval/README.md): feature checklist, 80 test cases, automated tests (`npm run eval`) and the latest [results](Eval/results.md)
+
+At a glance: 34 products across four rooms, 48 serviceable pincodes, simulated payment, AI Room Helper (RAG), a shop assistant chat, 3D product views and themed collections.
 
 ## Tech stack
 
@@ -34,11 +37,11 @@ See [docs/](docs/README.md) for the PRD, [competitor analysis](docs/PRD/competit
 - **AI Room Helper** (`/room-helper`): enter room type, size in cm, style and budget. Retrieval first: the server picks in-stock products from the database that fit the room (each piece at most half the floor) and the budget, ranked by meaning with pgvector + Voyage embeddings when that key is set, or by keywords otherwise. Then Claude (Sonnet 5.5, structured output) chooses 3 or 4 of those and says why. Its picks are checked against the list, the budget and the floor space before they are shown. Without an AI key it falls back to the best-ranked matches and says so.
 - **Reviews with an AI summary**: only shoppers who bought a product can review it (one review each, editable). Once a product has 3 reviews, Claude (Haiku 5.5) writes a short "Customers say" summary with tags, labelled as AI-generated.
 - **Design Your Room** (`/design-room`, in the main menu): a 3D living room built with React Three Fiber. It starts with the Aranya sofa, Kaveri coffee table and Tala TV unit, and any living-room piece with a model can be added (sofas including the L-shape, armchair, coffee table, TV unit, bookshelf). Each model is drawn from the product's real length, width and height in cm and coloured by its finish. Drag to move (snaps to 5 cm, stays inside the walls), rotate in 90° steps, set the room size, see overlaps in red and the share of floor used, then add everything to the cart. The layout is saved in the browser. Living-room product pages have a "See it in a 3D room" button.
-- **Product photos and interactive images**: all 24 products have photos Bhavya generated with an AI image tool from prompts that give each product's exact size, wood and finish ([prompts](docs/Component/product-image-prompts.md)); they are labelled as AI-generated on the product page. Tapping a product picture draws its length, height and depth over it. Products with storage have a second photo that opens the piece: "Open the doors" (wardrobe), "Open the drawer(s)" (bedside table, dresser), "Lift the storage" (queen bed), with a cross-fade. In Design Your Room, the TV unit's doors drop open in 3D.
+- **Product photos and interactive images**: all 34 products have photos Bhavya generated with an AI image tool from prompts that give each product's exact size, wood and finish ([prompts](docs/Component/product-image-prompts.md)); they are labelled as AI-generated on the product page. Tapping a product picture draws its length, height and depth over it. Products with storage have a second photo that opens the piece: "Open the doors" (wardrobe), "Open the drawer(s)" (bedside table, dresser), "Lift the storage" (queen bed), with a cross-fade. In Design Your Room, the TV unit's doors drop open in 3D.
 - **Themed collections**: Traveller, Chess Club, Wizard's Library, Artist's Studio and Luxury, at `/collections`, with theme chips on the shop page and "Part of" chips on product pages. 10 new themed pieces (the chess table has a playable board in its 3D view).
 - **Shop assistant (chat)**: "Ask WoodNest" button on shopper pages. On a product page it pops up "Goes well with this" picks and care tips for that material. It answers care, delivery, assembly, returns and payment questions from a small knowledge base (retrieval over our own notes, `backend/src/lib/assistantKb.ts`), finds products ("dining chairs under 20k"), checks pincodes, and suggests what goes with your cart. Picks have "+ Add" buttons.
 - **Finish and fabric preview**: wood finish swatches (and fabric colours on upholstered pieces) morph the 3D model live. A real photo is shown instead when one exists named `<slug>--<finish>.jpg` in `frontend/public/products`.
-- **3D product view**: all 24 products have a "3D view" tab, and tapping the product photo plays it: the model opens up (doors swing, drawers slide, the storage bed lifts), measurement lines draw in, then it turns slowly. Models use a drawn wood-grain texture, a linen weave and soft studio lighting. The model is drawn to the listed size and finish; you can turn and zoom it, open its doors and drawers (they swing and slide with a short stagger), show measurement lines that draw in with labels, and glide to a close-up.
+- **3D product view**: all 34 products have a "3D view" tab, and tapping the product photo plays it: the model opens up (doors swing, drawers slide, the storage bed lifts), measurement lines draw in, then it turns slowly. Models use a drawn wood-grain texture, a linen weave and soft studio lighting. The model is drawn to the listed size and finish; you can turn and zoom it, open its doors and drawers (they swing and slide with a short stagger), show measurement lines that draw in with labels, and glide to a close-up. Each piece stands in a room like the photos (oak floorboards, limewash wall), with a satin finish on wood and sheen on fabric. Every 3D model was checked against its photo; pieces with a distinctive shape have their own model (Yatra trunk table, Safar X-leg desk, Jadugar arched bookcase, Rajmahal carved bed, Wazir wingback, Neem cane-back chair, Shatranj chessboard top).
 - **Wishlist**: heart on every product, `/wishlist` page, move to cart.
 - **30-day returns**: a delivered order shows "Request a return" for 30 days. Admin approves (refund marked, stock restored) or rejects on `/admin/returns`.
 - **Use my location** at checkout: with the shopper's permission, the browser location is turned into a pincode and city (BigDataCloud's free client-side lookup). It is used once and not stored.
@@ -74,6 +77,16 @@ npm run dev              # store on http://localhost:3000
 3. Set Render's `FRONTEND_URL` to the Vercel URL so Stripe sends shoppers back to the right site.
 
 ## Tests
+
+**Automated (17 Dec 2026):** the [Eval pack](Eval/README.md) has 68 automated tests (53 API tests that follow a shopper and the admin end to end, and 15 page checks) plus 12 UI cases. All 80 pass on the live site; see [Eval/results.md](Eval/results.md). To run them:
+
+```powershell
+cd backend
+npm run eval          # needs the backend on :4000 and frontend on :3000, or set EVAL_API_URL / EVAL_WEB_URL
+npm run eval:cleanup  # removes the test shoppers, orders and products
+```
+
+The hand-run checks below were done first, on 16 and 17 Dec.
 
 Run against the live URL on 16 Dec 2026 (scripted through the Vercel site, so the /api rewrite and login cookie were exercised too). To re-check by hand before submitting.
 
