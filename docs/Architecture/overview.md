@@ -27,6 +27,7 @@ payment uses the **built-in simulated payment** (no Stripe key set), and the Roo
 | Review summary | Claude Haiku summary at 3+ reviews, labelled AI-generated (needs Claude credit) | `backend/src/lib/reviewSummary.ts` |
 | Shop assistant (chat) | "Ask WoodNest" button: pairings and care tips for the open product, answers from a 13-note knowledge base (Voyage vectors or keywords), product search by budget/room/category/material, pincode checks. Works without Claude | `backend/src/routes/assistant.ts`, `backend/src/lib/assistantKb.ts`, `frontend/src/components/ShopAssistant.tsx` |
 | Themed collections | 5 themes; membership is a slug list on the server, filtered with `?collection=` | `backend/src/lib/collections.ts`, `frontend/src/app/collections` |
+| Showroom | `/showroom` scroll story: procedural 3D Neem Lounge Armchair whose pose (turn, explode, camera) is blended from five scroll keyframes; lazy-loaded canvas, DPR ≤ 1.5, SVG fallback, reduced-motion support. Reads the product from the existing API; no new backend code | `frontend/src/app/showroom`, `frontend/src/components/showroom` |
 | Evaluation pack | Feature checklist, test cases, automated API and page tests (`npm run eval`) | [`Eval/`](../../Eval/README.md) |
 
 ## Where secrets live

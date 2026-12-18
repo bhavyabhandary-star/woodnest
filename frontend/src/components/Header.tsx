@@ -23,6 +23,7 @@ export function Header() {
           <Link href="/collections" className="hover:text-primary">Collections</Link>
           <Link href="/design-room" className="font-medium text-primary hover:text-primary-hover">Design Your Room</Link>
           <Link href="/room-helper" className="font-medium text-sage hover:text-primary">Room Helper</Link>
+          <Link href="/showroom" className="font-medium text-ink hover:text-primary">Showroom</Link>
           {ROOMS.map((r) => (
             <Link key={r.value} href={`/rooms/${r.slug}`} className="hidden text-muted hover:text-primary xl:inline">
               {r.label}
@@ -90,6 +91,7 @@ export function Header() {
         <Link href="/collections" className="whitespace-nowrap">Collections</Link>
         <Link href="/design-room" className="whitespace-nowrap font-medium text-primary">Design Your Room</Link>
         <Link href="/room-helper" className="whitespace-nowrap font-medium text-sage">Room Helper</Link>
+        <Link href="/showroom" className="whitespace-nowrap font-medium text-ink">Showroom</Link>
         {ROOMS.map((r) => (
           <Link key={r.value} href={`/rooms/${r.slug}`} className="whitespace-nowrap text-muted">
             {r.label}

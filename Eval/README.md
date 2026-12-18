@@ -7,7 +7,7 @@ This folder is the evaluation kit for Evaluation 1.
 | [feature-checklist.md](feature-checklist.md) | Every feature, with how it is tested and its status |
 | [test-cases.md](test-cases.md) | All test cases. "Auto" ones run from the scripts; "Manual" ones are clicked through before the demo |
 | [tests/api.test.mjs](tests/api.test.mjs) | 53 automated API tests that follow one shopper and the admin end to end |
-| [tests/pages.test.mjs](tests/pages.test.mjs) | 15 automated checks that every page loads |
+| [tests/pages.test.mjs](tests/pages.test.mjs) | 16 automated checks that every page loads |
 | [results.md](results.md) | Latest run results |
 
 ## Run the tests

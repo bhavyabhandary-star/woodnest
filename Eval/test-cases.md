@@ -2,7 +2,7 @@
 
 Auto tests live in [tests/](tests/) and run with `npm run eval` (see [README.md](README.md)). Each test name in the code starts with the ID below. Manual cases are clicked through on the live site before the demo.
 
-## Automated (68)
+## Automated (69)
 
 | ID | Area | Test | Type |
 |---|---|---|---|
@@ -74,6 +74,7 @@ Auto tests live in [tests/](tests/) and run with `npm run eval` (see [README.md]
 | TC-WEB-13 | Pages | /products/kala-paint-drawer-chest.jpg loads | Page |
 | TC-WEB-14 | Pages | unknown page shows the 404 page | Page |
 | TC-WEB-15 | Pages | the site proxies /api to the backend | Page |
+| TC-WEB-16 | Pages | /showroom loads | Page |
 
 ## Manual UI cases (before the demo)
 
@@ -91,3 +92,4 @@ Auto tests live in [tests/](tests/) and run with `npm run eval` (see [README.md]
 | TC-UI-10 | Full purchase: log in as demo shopper, add with assembly, checkout to 560110, pay (simulated) | Order WN-… placed, ₹499 per assembled unit, delivery 5–10 days, shows in My orders |
 | TC-UI-11 | Admin: log in, add a product, edit its price, hide it | Changes appear in and disappear from the shop |
 | TC-UI-12 | Admin: add a pincode, turn one off | Checking that pincode follows the change |
+| TC-UI-13 | Showroom: open /showroom and scroll to the end (also at 360 px wide and with reduced motion on) | Chair turns to its side profile (78 × 80 × 88 cm), comes apart into frame, seat, back and pillow, reassembles, and ends centred above "View the chair · ₹15,499"; the chair leans toward the pointer; on a phone the text sits below the chair; with reduced motion it snaps between poses without floating |
