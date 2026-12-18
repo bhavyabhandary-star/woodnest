@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
-/* WoodNest design tokens (docs/01-design-tokens.md) */
+/* WoodNest design tokens (docs/Component/design-tokens.md).
+   18 Dec: premium dark look, matching the Showroom: #0B0C10 background, #F2A65A accent. */
 :root {
-  --bg: #faf7f2;
-  --surface: #ffffff;
-  --surface-alt: #f3ede4;
-  --ink: #1f1b16;
-  --ink-muted: #6b6259;
-  --border: #e7dfd4;
-  --primary: #5b3a29;
-  --primary-hover: #472d20;
-  --accent: #c8a27a;
-  --sage: #7a8b6f;
-  --success: #2f7d4f;
-  --warning: #b7791f;
-  --danger: #b3261e;
+  --bg: #0b0c10;
+  --surface: #121419;
+  --surface-alt: #191c23;
+  --ink: #eeece7;
+  --ink-muted: #9ba1ac;
+  --border: #252932;
+  --primary: #f2a65a;
+  --primary-hover: #f6b878;
+  --accent: #f2a65a;
+  --sage: #a9bd98;
+  --success: #5fc68e;
+  --warning: #e6b85c;
+  --danger: #f07064;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -32,10 +34,10 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-grotesk), system-ui, sans-serif;
   --radius-card: 12px;
-  --shadow-card: 0 1px 2px rgb(31 27 22 / 0.06), 0 4px 12px rgb(31 27 22 / 0.04);
-  --shadow-pop: 0 8px 24px rgb(31 27 22 / 0.12);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 10px 30px rgb(0 0 0 / 0.35);
+  --shadow-pop: 0 18px 50px rgb(0 0 0 / 0.55);
 }
 
 body {
@@ -96,3 +98,21 @@ body:has(.showroom-bleed) {
 .showroom-bleed.font-body {
   font-family: var(--font-showroom-body), var(--font-inter), sans-serif;
 }
+
+/* Text sitting on the orange accent must be dark to stay readable. */
+.bg-primary.text-white,
+.hover\:bg-primary-hover:hover.text-white,
+.hover\:bg-danger:hover.hover\:text-white:hover {
+  color: #0b0c10;
+}
+h1, h2, .font-display {
+  letter-spacing: -0.02em;
+}
+::selection {
+  background: rgb(242 166 90 / 0.35);
+}
+
+/* Page entrance: each page rises in gently (app/template.tsx). */
+@keyframes wn-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.wn-page { animation: wn-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .wn-page { animation: none; } }

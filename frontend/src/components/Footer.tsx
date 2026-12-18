@@ -3,7 +3,7 @@ export function Footer() {
     <footer className="mt-16 border-t border-line bg-surface-alt">
       <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-10 text-sm md:grid-cols-4 md:px-6">
         <div>
-          <p className="font-display text-xl text-primary">WoodNest</p>
+          <p className="font-display text-xl text-ink">WoodNest<span className="text-primary">.</span></p>
           <p className="mt-2 text-muted">Solid-wood furniture for Indian homes, delivered to your door.</p>
         </div>
         <div>

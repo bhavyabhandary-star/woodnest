@@ -31,11 +31,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
   return (
     <div className="grid gap-8 md:grid-cols-[180px_1fr]">
       <nav className="flex gap-2 overflow-x-auto md:flex-col">
-        <p className="hidden px-3 text-xs font-medium uppercase tracking-widest text-muted md:block">Admin</p>
+        <p className="hidden px-3 pb-1 text-xs font-medium uppercase tracking-[0.2em] text-primary md:block">WoodNest Admin</p>
         {NAV.map((n) => {
           const active = n.href === "/admin" ? pathname === "/admin" : pathname.startsWith(n.href);
           return (
-            <Link key={n.href} href={n.href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm ${active ? "bg-primary text-white" : "hover:bg-surface-alt"}`}>
+            <Link key={n.href} href={n.href} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm transition-colors duration-200 ${active ? "bg-primary text-white font-medium" : "text-muted hover:bg-surface-alt hover:text-ink"}`}>
               {n.label}
             </Link>
           );

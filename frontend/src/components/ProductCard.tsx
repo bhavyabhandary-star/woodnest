@@ -11,17 +11,19 @@ export function ProductCard({ product }: { product: Product }) {
     <div className="relative">
     <Link
       href={`/products/${product.slug}`}
-      className={`group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-card transition-transform duration-150 hover:-translate-y-0.5 ${out ? "opacity-60" : ""}`}
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-primary/40 hover:shadow-pop ${out ? "opacity-60" : ""}`}
     >
       <div className="aspect-[4/3] overflow-hidden bg-surface-alt">
-        <ProductImage product={product} />
+        <div className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
+          <ProductImage product={product} />
+        </div>
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         <div className="flex items-center gap-2">
           <Badge tone="sage">{roomLabel(product.room)}</Badge>
           <span className="text-xs text-muted">{product.category}</span>
         </div>
-        <h3 className="font-display text-lg leading-snug group-hover:text-primary">{product.name}</h3>
+        <h3 className="font-display text-lg leading-snug transition-colors duration-300 group-hover:text-primary">{product.name}</h3>
         <p className="text-xs text-muted">
           {dims(product)} · {product.material}
         </p>

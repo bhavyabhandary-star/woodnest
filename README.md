@@ -6,7 +6,7 @@ Shoppers check delivery for their pincode, pick furniture, add assembly and pay 
 - **Live store:** https://woodnest-black.vercel.app
 - **API health:** https://woodnest-api.onrender.com/health (free Render server: the first request after a quiet spell can take about a minute)
 - **Repo:** https://github.com/bhavyabhandary-star/woodnest
-- **Evaluation pack:** [Eval/](Eval/README.md): feature checklist, 82 test cases, automated tests (`npm run eval`) and the latest [results](Eval/results.md)
+- **Evaluation pack:** [Eval/](Eval/README.md): feature checklist, 83 test cases, automated tests (`npm run eval`) and the latest [results](Eval/results.md)
 
 At a glance: 34 products across four rooms, 48 serviceable pincodes, simulated payment, AI Room Helper (RAG), a shop assistant chat, 3D product views, themed collections and a 3D scroll-story Showroom.
 
@@ -14,7 +14,7 @@ At a glance: 34 products across four rooms, 48 serviceable pincodes, simulated p
 
 | Layer | Technology | Hosting |
 |---|---|---|
-| Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4 | Vercel |
+| Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4; premium dark theme (#0B0C10, amber #F2A65A, Space Grotesk + Inter) | Vercel |
 | Backend | Express 5, TypeScript, Zod validation | Render (free) |
 | Database | PostgreSQL via Prisma 6 | Neon (Singapore) |
 | Auth | Email + password (bcrypt), JWT in an httpOnly cookie, first-party through a Next.js `/api` rewrite | |
@@ -79,7 +79,7 @@ npm run dev              # store on http://localhost:3000
 
 ## Tests
 
-**Automated (17 Dec 2026):** the [Eval pack](Eval/README.md) has 69 automated tests (53 API tests that follow a shopper and the admin end to end, and 16 page checks) plus 13 UI cases. All 82 pass on the live site; see [Eval/results.md](Eval/results.md). To run them:
+**Automated (17 Dec 2026):** the [Eval pack](Eval/README.md) has 69 automated tests (53 API tests that follow a shopper and the admin end to end, and 16 page checks) plus 14 UI cases. All 83 pass on the live site; see [Eval/results.md](Eval/results.md). To run them:
 
 ```powershell
 cd backend
