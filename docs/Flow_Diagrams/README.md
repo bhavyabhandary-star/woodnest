@@ -12,3 +12,4 @@ They follow the code as it is on 17 Dec 2026; the file and function named under 
 | 4 | [04-order-lifecycle.md](04-order-lifecycle.md) | Every order status, who can move it, cancellations and returns |
 | 5 | [05-auth-and-roles.md](05-auth-and-roles.md) | Sign-up, login cookie, and how shopper and admin routes are guarded |
 | 6 | [06-ai-flows.md](06-ai-flows.md) | AI Room Helper and the "Customers say" review summary, with their non-AI fallbacks |
+| 7 | [07-user-and-admin-flow.md](07-user-and-admin-flow.md) | The whole app on one page: shopper journey and admin workflow, and how they connect |
