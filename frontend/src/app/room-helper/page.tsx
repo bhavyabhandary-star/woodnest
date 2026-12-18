@@ -114,10 +114,17 @@ export default function RoomHelperPage() {
                   {result.overview && <p className="text-sm leading-relaxed">{result.overview}</p>}
                   <div className="grid gap-4 sm:grid-cols-2">
                     {result.picks.map(({ product: p, reason }) => (
-                      <Card key={p.id} className="overflow-hidden">
-                        <div className="aspect-[4/3] bg-surface-alt"><ProductImage product={p} /></div>
+                      <Card
+                        key={p.id}
+                        className="group overflow-hidden transition-all duration-500 has-[a:hover]:border-primary/50 has-[a:hover]:shadow-[0_22px_50px_rgb(0_0_0/0.45)]"
+                      >
+                        <Link href={`/products/${p.slug}`} tabIndex={-1} aria-hidden="true" className="block aspect-[4/3] cursor-pointer overflow-hidden bg-surface-alt">
+                          <div className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-has-[a:hover]:scale-[1.04]">
+                            <ProductImage product={p} />
+                          </div>
+                        </Link>
                         <div className="space-y-1.5 p-4 text-sm">
-                          <Link href={`/products/${p.slug}`} className="font-display text-lg hover:text-primary">{p.name}</Link>
+                          <Link href={`/products/${p.slug}`} className="block cursor-pointer font-display text-lg transition-colors duration-300 group-has-[a:hover]:text-primary">{p.name}</Link>
                           <p className="text-xs text-muted">{dims(p)} · {p.material}, {p.finish}</p>
                           <p>{reason}</p>
                           <p className="font-semibold tabular-nums">{formatPrice(p.price)}</p>
