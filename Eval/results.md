@@ -7,6 +7,8 @@
 | 1 | Local (my PC: backend :4000, frontend :3000) | 68 | 68 | 0 | 0 | 26 s |
 | 2 | Live (Render API + Vercel site) | 68 | 68 | 0 | 0 | 22 s |
 | 3 | Live, rerun on request | 68 | 68 | 0 | 0 | 25 s |
+| 4a | Live, 18 Dec, before the showroom deploy | 68 | 67 | 1 | 0 | 24 s |
+| 4b | Live, 18 Dec, after the showroom deploy | 69 | 69 | 0 | 0 | 22 s |
 
 Test data was removed after each run with `npm run eval:cleanup` (catalogue back to 34 products).
 
@@ -33,6 +35,9 @@ Afterwards the test pincode, test accounts, the test order and the test product 
 
 ## Bugs found
 
+**18 Dec (run 4a):** TC-PIN-03 failed because its sample "real but unserved" pincode, 560999, is not a real pincode. Once the India Post lookup answered, the app correctly called it invalid. The app was right and the test was wrong, so the test now uses 792001 (Lohit, Arunachal Pradesh), a real pincode we don't serve. After the deploy, TC-WEB-16 (/showroom loads) was added and TC-UI-13 (showroom scroll story) was checked in the browser on the live site, with no console errors.
+
+**17 Dec:** 
 No bugs in the app. One test expectation was wrong on the first run: TC-WEB-08 looked for the heading "Design your room" in the server HTML, but that page draws its heading in the browser. The check now looks for the site name instead; the page itself was checked in the browser.
 
 ## Pass list (live run)
