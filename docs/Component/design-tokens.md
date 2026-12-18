@@ -24,6 +24,8 @@ Tokens become CSS variables in `frontend/src/app/globals.css` and Tailwind theme
 
 Contrast: ivory on chocolate is about 13:1, espresso text on gold about 8:1, latte on chocolate about 7:1 (all pass WCAG AA).
 
+Layout (D39): image-led home with a full-width photo hero, photo room tiles and photo-first product cards; slim gold announcement bar.
+
 Details: gold gradient buttons whose sheen slides on hover, gold hairlines under the header and above the footer, letter-spaced gold eyebrow labels, a double gold frame on the home hero, Roman numerals on the room cards.
 
 Motion: pages rise in over 0.7 s; home sections and product cards fade up as they scroll into view (Motion); the Showroom chair follows the scroll through GSAP ScrollTrigger; the gold words in the home heading shimmer slowly. Everything respects "reduce motion".

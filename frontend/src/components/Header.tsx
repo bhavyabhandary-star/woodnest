@@ -14,6 +14,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-bg/85 backdrop-blur-md after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[linear-gradient(90deg,transparent,rgb(217_180_95/0.6),transparent)]">
+      <div className="border-b border-primary/15 bg-[#1f130c] text-center text-[0.68rem] uppercase tracking-[0.3em] text-primary/90">
+        <p className="mx-auto max-w-[1200px] truncate px-4 py-1.5">Delivery in 5 to 10 days · Assembly ₹499 an item · 30-day returns</p>
+      </div>
       <div className="mx-auto flex max-w-[1200px] items-center gap-4 px-4 py-3 md:px-6">
         <Link href="/" className="flex flex-col leading-none">
           <span className="wn-gold-text font-display text-[1.7rem] font-semibold tracking-wide">WoodNest</span>

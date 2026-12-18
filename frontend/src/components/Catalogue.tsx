@@ -52,7 +52,7 @@ export function Catalogue({ fixedRoom, fixedCollection }: { fixedRoom?: Room; fi
 
   return (
     <div className="grid gap-8 md:grid-cols-[220px_1fr]">
-      <aside className="space-y-4 md:sticky md:top-24 md:self-start">
+      <aside className="space-y-4 md:sticky md:top-32 md:self-start">
         <form
           onSubmit={(e) => {
             e.preventDefault();

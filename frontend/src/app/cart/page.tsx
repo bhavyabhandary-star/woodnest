@@ -89,7 +89,7 @@ export default function CartPage() {
             </li>
           ))}
         </ul>
-        <div className="lg:sticky lg:top-24 lg:self-start">
+        <div className="lg:sticky lg:top-32 lg:self-start">
           <OrderSummary cart={cart}>
             <Button size="lg" className="mt-5 w-full" onClick={() => router.push("/checkout")}>Checkout</Button>
             <p className="mt-3 text-center text-xs text-muted">Delivery in 5 to 10 days · 30-day returns</p>

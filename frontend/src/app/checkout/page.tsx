@@ -171,7 +171,7 @@ function CheckoutInner() {
             )}
           </Card>
         </div>
-        <div className="lg:sticky lg:top-24 lg:self-start">
+        <div className="lg:sticky lg:top-32 lg:self-start">
           <OrderSummary cart={cart}>
             <ul className="mt-4 space-y-1 border-t border-line pt-3 text-xs text-muted">
               {cart.items.map((i) => (
