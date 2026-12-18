@@ -1493,9 +1493,9 @@ PORT=4000
 FRONTEND_URL=http://localhost:3000
 # Optional: Stripe TEST key (sk_test_...). Empty = simulated payment.
 STRIPE_SECRET_KEY=
-SEED_ADMIN_EMAIL=admin@woodnest.test
+SEED_ADMIN_EMAIL=[REDACTED]
 SEED_ADMIN_PASSWORD=
-SEED_SHOPPER_EMAIL=shopper@woodnest.test
+SEED_SHOPPER_EMAIL=[REDACTED]
 SEED_SHOPPER_PASSWORD=
 EOF
 cat > src/lib/payments.ts <<'EOF'
@@ -3881,8 +3881,8 @@ cd "C:/Users/DELL/Documents/Bhavya/AI Residency/WoodNest/woodnest/backend" && np
 <details><summary>Result</summary>
 
 ```
-ADMIN login ready: admin@woodnest.test
-USER login ready: shopper@woodnest.test
+ADMIN login ready: [REDACTED]
+USER login ready: [REDACTED]
 Products: 24, active pincodes: 18
 Per room: LIVING 6, DINING 6, STUDY 6, BEDROOM 6
 Shell cwd was reset to C:\Users\DELL\Documents\Bhavya\AI Residency\Sahil ChatGPT
@@ -4778,8 +4778,8 @@ Status updated.
 **WoodNest is live at https://woodnest-black.vercel.app, and all 8 core features plus the WoodNest rules pass on the live site.** I ran the same 26 checks as before, this time through the live Vercel URL, including the login cookie. I then removed the test data, and added the live URLs and a 12-row Pass/Fail test table to the [README](https://github.com/bhavyabhandary-star/woodnest#tests).
 
 **Your demo logins:**
-- Admin: `admin@woodnest.test`
-- Shopper: `shopper@woodnest.test`
+- Admin: `[REDACTED]`
+- Shopper: `[REDACTED]`
 - The passwords are in `backend\.env`.
 
 **Still on your side:**
@@ -4845,7 +4845,7 @@ Acknowledged — no reply sent.
       2. In the left menu, click **Environment**.
       3. Click **Edit**, change the `FRONTEND_URL` value to `https://woodnest-black.vercel.app`, then click **Save changes** (or **Save and deploy**).
       
-      Good news: WoodNest is fully live, and all 26 checks passed on the live site. The live URLs and a Pass/Fail test table are now in the [README]. To log in for the demo, use `admin@woodnest.test` or `shopper@woodnest.test`. The passwords are in `backend\.env`.
+      Good news: WoodNest is fully live, and all 26 checks passed on the live site. The live URLs and a Pass/Fail test table are now in the [README]. To log in for the demo, use `[REDACTED]` or `[REDACTED]`. The passwords are in `backend\.env`.
       
       Before Friday, you still need to rewrite PLAN.md in your own words and `/export` the session logs into `logs/`. The extras are next: the AI Room Helper, reviews with an AI summary, a wishlist, returns, and "Use my location". Shall I start on them?
   </cited>
