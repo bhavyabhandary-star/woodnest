@@ -4,6 +4,7 @@ An online furniture store built for LEAP AI Residency Evaluation 1, from an empt
 Shoppers check delivery for their pincode, pick furniture, add assembly and pay in test mode. Admins manage products, serviceable pincodes and orders.
 
 - **Live store:** https://woodnest-black.vercel.app
+- **Classic design:** https://woodnest-classic.vercel.app (the earlier design, deployed from the git tag `backup-furniture-portal-2026-12-18` as a separate Vercel project; it uses the same backend and database as the live store and is not redeployed when `main` changes)
 - **API health:** https://woodnest-api.onrender.com/health (free Render server: the first request after a quiet spell can take about a minute)
 - **Repo:** https://github.com/bhavyabhandary-star/woodnest
 - **Evaluation pack:** [Eval/](Eval/README.md): feature checklist, 83 test cases, automated tests (`npm run eval`) and the latest [results](Eval/results.md)
