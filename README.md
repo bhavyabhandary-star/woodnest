@@ -6,9 +6,9 @@ Shoppers check delivery for their pincode, pick furniture, add assembly and pay 
 - **Live store:** https://woodnest-black.vercel.app
 - **API health:** https://woodnest-api.onrender.com/health (free Render server: the first request after a quiet spell can take about a minute)
 - **Repo:** https://github.com/bhavyabhandary-star/woodnest
-- **Evaluation pack:** [Eval/](Eval/README.md): feature checklist, 80 test cases, automated tests (`npm run eval`) and the latest [results](Eval/results.md)
+- **Evaluation pack:** [Eval/](Eval/README.md): feature checklist, 82 test cases, automated tests (`npm run eval`) and the latest [results](Eval/results.md)
 
-At a glance: 34 products across four rooms, 48 serviceable pincodes, simulated payment, AI Room Helper (RAG), a shop assistant chat, 3D product views and themed collections.
+At a glance: 34 products across four rooms, 48 serviceable pincodes, simulated payment, AI Room Helper (RAG), a shop assistant chat, 3D product views, themed collections and a 3D scroll-story Showroom.
 
 ## Tech stack
 
@@ -42,6 +42,7 @@ See [docs/](docs/README.md) for the PRD, [competitor analysis](docs/PRD/competit
 - **Shop assistant (chat)**: "Ask WoodNest" button on shopper pages. On a product page it pops up "Goes well with this" picks and care tips for that material. It answers care, delivery, assembly, returns and payment questions from a small knowledge base (retrieval over our own notes, `backend/src/lib/assistantKb.ts`), finds products ("dining chairs under 20k"), checks pincodes, and suggests what goes with your cart. Picks have "+ Add" buttons.
 - **Finish and fabric preview**: wood finish swatches (and fabric colours on upholstered pieces) morph the 3D model live. A real photo is shown instead when one exists named `<slug>--<finish>.jpg` in `frontend/public/products`.
 - **3D product view**: all 34 products have a "3D view" tab, and tapping the product photo plays it: the model opens up (doors swing, drawers slide, the storage bed lifts), measurement lines draw in, then it turns slowly. Models use a drawn wood-grain texture, a linen weave and soft studio lighting. The model is drawn to the listed size and finish; you can turn and zoom it, open its doors and drawers (they swing and slide with a short stagger), show measurement lines that draw in with labels, and glide to a close-up. Each piece stands in a room like the photos (oak floorboards, limewash wall), with a satin finish on wood and sheen on fabric. Every 3D model was checked against its photo; pieces with a distinctive shape have their own model (Yatra trunk table, Safar X-leg desk, Jadugar arched bookcase, Rajmahal carved bed, Wazir wingback, Neem cane-back chair, Shatranj chessboard top).
+- **Showroom** (`/showroom`, in the main menu): a dark, editorial scroll story for the Neem Lounge Armchair. The chair is drawn in 3D from simple shapes at its real 78 × 80 × 88 cm; it floats gently and leans toward the pointer, and scrolling turns it to its side profile, takes it apart into frame, seat, back and pillow, puts it back together and ends on "View the chair". Text uses only the product's listed facts and WoodNest's rules (₹499 assembly, 5 to 10 day delivery). The 3D loads lazily with resolution capped at 1.5×; a line drawing shows while it loads or without WebGL; reduced-motion settings stop the floating and snap between poses; the layout works down to 360 px. Space Grotesk headings and Inter body text, background #0B0C10, accent #F2A65A. Presentation only: it links into the existing product page and Design Your Room.
 - **Wishlist**: heart on every product, `/wishlist` page, move to cart.
 - **30-day returns**: a delivered order shows "Request a return" for 30 days. Admin approves (refund marked, stock restored) or rejects on `/admin/returns`.
 - **Use my location** at checkout: with the shopper's permission, the browser location is turned into a pincode and city (BigDataCloud's free client-side lookup). It is used once and not stored.
@@ -78,7 +79,7 @@ npm run dev              # store on http://localhost:3000
 
 ## Tests
 
-**Automated (17 Dec 2026):** the [Eval pack](Eval/README.md) has 68 automated tests (53 API tests that follow a shopper and the admin end to end, and 15 page checks) plus 12 UI cases. All 80 pass on the live site; see [Eval/results.md](Eval/results.md). To run them:
+**Automated (17 Dec 2026):** the [Eval pack](Eval/README.md) has 69 automated tests (53 API tests that follow a shopper and the admin end to end, and 16 page checks) plus 13 UI cases. All 82 pass on the live site; see [Eval/results.md](Eval/results.md). To run them:
 
 ```powershell
 cd backend
@@ -96,7 +97,7 @@ Run against the live URL on 16 Dec 2026 (scripted through the Vercel site, so th
 |---|---|---|
 | 1 | A new shopper can sign up; logging in with a wrong password shows "Wrong email or password." | Pass |
 | 2 | Searching "sofa" returns only sofas; filtering Study + teak returns only matching products | Pass |
-| 4 | Pincode 999999 shows "999999 isn't a valid Indian pincode"; a real but unserved pincode (560999) shows "valid pincode in Karnataka, but we don't deliver there yet" with the list of cities | Pass |
+| 4 | Pincode 999999 shows "999999 isn't a valid Indian pincode"; a real but unserved pincode (792001) shows "valid pincode in Lohit, Arunachal Pradesh, but we don't deliver there yet" with the list of cities | Pass |
 | 5 | Wrong use: checkout to 999999 is blocked by the server even when called directly (PINCODE_NOT_SERVICEABLE) | Pass |
 | 6 | Wrong use: checkout with an empty cart is blocked ("Your cart is empty.") | Pass |
 | 7 | 2 sofas with assembly + 1 desk without: assembly adds ₹998 (499 × 2) only for the sofas | Pass |

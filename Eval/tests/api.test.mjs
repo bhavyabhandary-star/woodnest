@@ -134,7 +134,7 @@ test("TC-PIN-02 invalid pincode is called invalid", async () => {
   assert.equal(r.data.valid, false);
 });
 test("TC-PIN-03 real but unserved pincode says we don't deliver there yet", async () => {
-  const r = await guest.get("/api/pincodes/560999/check");
+  const r = await guest.get("/api/pincodes/792001/check");
   assert.equal(r.data.serviceable, false);
   assert.equal(r.data.valid, true);
   assert.match(r.data.message, /don't deliver/);

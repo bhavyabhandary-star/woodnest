@@ -18,6 +18,7 @@ const pages = [
   ["TC-WEB-11", "/cart", "WoodNest"],
   ["TC-WEB-12", "/admin", "WoodNest"],
   ["TC-WEB-13", "/products/kala-paint-drawer-chest.jpg", null],
+  ["TC-WEB-16", "/showroom", "Showroom"],
 ];
 
 for (const [id, path, text] of pages) {

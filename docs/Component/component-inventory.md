@@ -49,6 +49,7 @@ Every reusable piece of UI, built once in `frontend/src/components/`. States in 
 | `CollectionBanner`, `CollectionChips` | Theme banner with its drawn motif; theme chips on the shop and product pages |
 | `ProductViewer3D` | 3D product view in a room: turn, zoom, open doors and drawers, size lines, close-up, finish and fabric swap |
 | `RoomScene` | Design Your Room: true-size pieces to drag, rotate and add to cart |
+| `ShowroomStory`, `LoungeChair3D`, `ChairFallback` | Showroom scroll story: sticky 3D stage with five text beats and a progress rail; procedural lounge chair (explodes into parts); SVG line drawing fallback |
 | `themed` models | Photo-matched 3D shapes: trunk table, campaign desk, arched bookcase, carved bed, wingback, cane-back chair |
 
 ## Admin

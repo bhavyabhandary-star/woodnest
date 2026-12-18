@@ -20,6 +20,7 @@ flowchart TD
   Home --> Wishlist["/wishlist"]
   Home --> Helper["/room-helper AI Room Helper"]
   Home --> Design["/design-room Design Your Room (3D)"]
+  Home --> Showroom["/showroom Showroom scroll story"] --> Product
   Home --> Collections["/collections Themed collections"] --> Collection["/collections/[key]"]
   Collection --> Product
   Admin["/admin Dashboard"] --> AProducts["/admin/products"] --> AProductForm["/admin/products/new, /admin/products/[id]"]
@@ -43,5 +44,6 @@ flowchart TD
 | `/admin/returns` | Admin | 4 |
 | `/design-room` | Public, add to cart needs login | 4 |
 | `/collections`, `/collections/[key]` | Public | 5 |
+| `/showroom` | Public | 6 |
 
 The "Ask WoodNest" shop assistant is a floating button on every shopper page, not a page of its own (hidden on `/admin`).
