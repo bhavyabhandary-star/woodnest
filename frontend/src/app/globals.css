@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 /* WoodNest design tokens (docs/Component/design-tokens.md).
-   18 Dec: premium dark look, matching the Showroom: #0B0C10 background, #F2A65A accent. */
+   18 Dec: coffee and chocolate brown with gold, so the walnut and teak in the photos sit in the same palette. Warm wood tones with burnished gold details. */
 :root {
-  --bg: #0b0c10;
-  --surface: #121419;
-  --surface-alt: #191c23;
-  --ink: #eeece7;
-  --ink-muted: #9ba1ac;
-  --border: #252932;
-  --primary: #f2a65a;
-  --primary-hover: #f6b878;
-  --accent: #f2a65a;
-  --sage: #a9bd98;
-  --success: #5fc68e;
-  --warning: #e6b85c;
-  --danger: #f07064;
+  --bg: #2a1a11;
+  --surface: #352218;
+  --surface-alt: #402a1d;
+  --ink: #f7eddd;
+  --ink-muted: #cfb796;
+  --border: #56392a;
+  --primary: #cfa64e;
+  --primary-hover: #e2c274;
+  --accent: #d9b45f;
+  --sage: #c2b48c;
+  --success: #93c79c;
+  --warning: #e6b65a;
+  --danger: #ea8571;
+  --gold-grad: linear-gradient(135deg, #f1d58e 0%, #d4ab55 38%, #a87b2c 72%, #d9b45f 100%);
   color-scheme: dark;
 }
 
@@ -34,14 +35,18 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-grotesk), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
   --radius-card: 12px;
   --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 10px 30px rgb(0 0 0 / 0.35);
   --shadow-pop: 0 18px 50px rgb(0 0 0 / 0.55);
 }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgb(207 166 78 / 0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgb(150 92 50 / 0.25), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--ink);
 }
 
@@ -92,27 +97,98 @@ body:has(.showroom-bleed) {
   overflow-x: clip;
 }
 .showroom-bleed .font-display {
-  font-family: var(--font-showroom-display), var(--font-inter), sans-serif;
+  font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
 .showroom-bleed.font-body {
   font-family: var(--font-showroom-body), var(--font-inter), sans-serif;
 }
 
-/* Text sitting on the orange accent must be dark to stay readable. */
+/* ---------- Luxury details (dark brown and gold) ---------- */
+
+/* Gold buttons and active states: burnished gradient, dark espresso text. */
+.bg-primary {
+  background-image: var(--gold-grad);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  transition: background-position 0.6s ease, box-shadow 0.4s ease, color 0.2s ease;
+}
+.bg-primary:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 8px 28px rgb(207 166 78 / 0.28);
+}
 .bg-primary.text-white,
-.hover\:bg-primary-hover:hover.text-white,
+.bg-primary .text-white,
 .hover\:bg-danger:hover.hover\:text-white:hover {
-  color: #0b0c10;
+  color: #1c120b;
 }
-h1, h2, .font-display {
-  letter-spacing: -0.02em;
+
+/* Serif display type with a little air, like a printed catalogue. */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.005em;
 }
+h1 { line-height: 1.08; }
+
+/* Gold text and hairlines. */
+.wn-gold-text {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wn-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(217 180 95 / 0.65), transparent);
+}
+.wn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.wn-eyebrow::before,
+.wn-eyebrow::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* Panels: warm wood surface with a faint gold edge. */
+.shadow-card {
+  box-shadow: 0 1px 0 rgb(241 213 142 / 0.06) inset, 0 18px 40px rgb(0 0 0 / 0.35);
+}
+.wn-frame {
+  position: relative;
+  border: 1px solid rgb(217 180 95 / 0.35);
+}
+.wn-frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgb(217 180 95 / 0.14);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
 ::selection {
-  background: rgb(242 166 90 / 0.35);
+  background: rgb(207 166 78 / 0.35);
+}
+input, select, textarea {
+  caret-color: var(--accent);
 }
 
 /* Page entrance: each page rises in gently (app/template.tsx). */
-@keyframes wn-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.wn-page { animation: wn-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@media (prefers-reduced-motion: reduce) { .wn-page { animation: none; } }
+@keyframes wn-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.wn-page { animation: wn-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Slow gold sheen across the hero title. */
+@keyframes wn-sheen { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+.wn-sheen { background-size: 200% 200%; animation: wn-sheen 6s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .wn-page, .wn-sheen { animation: none; } }

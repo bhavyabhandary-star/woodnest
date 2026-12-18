@@ -133,10 +133,10 @@ function Chair({ progress, reduced }: { progress: RefObject<number>; reduced: bo
 export default function LoungeChair3D({ progress, reduced }: { progress: RefObject<number>; reduced: boolean }) {
   return (
     <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0.75, 3.1], fov: 32 }} gl={{ antialias: true, powerPreference: "low-power" }}>
-      <color attach="background" args={["#0B0C10"]} />
+      <color attach="background" args={["#2A1A11"]} />
       <ambientLight intensity={0.45} />
       <directionalLight position={[-2.5, 3, 2.5]} intensity={1.6} color="#fff3e2" />
-      <spotLight position={[2.2, 2.4, -2.2]} intensity={7} angle={0.6} penumbra={0.8} color="#F2A65A" />
+      <spotLight position={[2.2, 2.4, -2.2]} intensity={7} angle={0.6} penumbra={0.8} color="#D4AB55" />
       <pointLight position={[0, 0.6, 2]} intensity={1.2} color="#ffffff" />
       <Chair progress={progress} reduced={reduced} />
       <ContactShadows position={[0, -0.001, 0]} opacity={0.65} scale={4} blur={2.4} far={1.4} resolution={512} color="#000000" />

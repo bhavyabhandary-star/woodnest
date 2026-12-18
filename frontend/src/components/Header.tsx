@@ -13,10 +13,11 @@ export function Header() {
   const [menu, setMenu] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-bg/85 backdrop-blur-md after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[linear-gradient(90deg,transparent,rgb(217_180_95/0.6),transparent)]">
       <div className="mx-auto flex max-w-[1200px] items-center gap-4 px-4 py-3 md:px-6">
-        <Link href="/" className="font-display text-2xl font-semibold tracking-tight text-ink">
-          WoodNest<span className="text-primary">.</span>
+        <Link href="/" className="flex flex-col leading-none">
+          <span className="wn-gold-text font-display text-[1.7rem] font-semibold tracking-wide">WoodNest</span>
+          <span className="mt-0.5 hidden text-[0.55rem] uppercase tracking-[0.42em] text-muted sm:block">Fine wood furniture</span>
         </Link>
         <nav className="hidden items-center gap-4 whitespace-nowrap text-sm md:flex">
           <Link href="/products" className="hover:text-primary">Shop all</Link>

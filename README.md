@@ -14,7 +14,7 @@ At a glance: 34 products across four rooms, 48 serviceable pincodes, simulated p
 
 | Layer | Technology | Hosting |
 |---|---|---|
-| Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4; premium dark theme (#0B0C10, amber #F2A65A, Space Grotesk + Inter) | Vercel |
+| Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4; coffee, chocolate and gold theme (Cormorant Garamond + Inter); Motion and GSAP ScrollTrigger for animation | Vercel |
 | Backend | Express 5, TypeScript, Zod validation | Render (free) |
 | Database | PostgreSQL via Prisma 6 | Neon (Singapore) |
 | Auth | Email + password (bcrypt), JWT in an httpOnly cookie, first-party through a Next.js `/api` rewrite | |

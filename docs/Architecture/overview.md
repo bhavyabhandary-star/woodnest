@@ -18,6 +18,7 @@ payment uses the **built-in simulated payment** (no Stripe key set), and the Roo
 | Part | Job | Where the code is |
 |---|---|---|
 | Next.js frontend | Pages, forms, shows data; never decides prices | `frontend/src/app`, `frontend/src/components` |
+| Look and motion | Coffee, chocolate and gold theme set by design tokens in `globals.css` (D38). Motion fades sections in on scroll; GSAP ScrollTrigger drives the Showroom chair | `frontend/src/app/globals.css`, `frontend/src/components/Reveal.tsx`, `frontend/src/app/template.tsx` |
 | 3D views | Design Your Room (a living room with real-size furniture) and the 3D product view, drawn with React Three Fiber from each product's cm sizes and finish. Runs only in the browser and loads only when opened | `frontend/src/components/room3d`, `frontend/src/app/design-room` |
 | Login redirect | Sends logged-out visitors to /login for private pages | `frontend/src/proxy.ts` |
 | Express API | All business rules: auth, pincode, pricing, assembly, delivery dates, payment checks, roles, returns | `backend/src/routes`, `backend/src/lib/rules.ts` |

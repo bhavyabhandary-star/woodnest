@@ -55,7 +55,7 @@ Status as of 17 Dec 2026, after the run in [results.md](results.md). "Auto" mean
 | Finish and fabric swap in 3D | TC-UI-04 | Manual | ✅ Pass (run 3) |
 | Design Your Room (true-size 3D room) | TC-UI-05 | Manual | ✅ Pass (run 3) |
 | Add to cart, mobile layout | TC-UI-06…07 | Manual | ✅ Pass (run 3) |
-| Premium dark look across shop and admin (presentation only) | TC-UI-14 | Manual | ✅ Pass (run 5) |
+| Coffee, chocolate and gold look across shop, Showroom and admin (presentation only) | TC-UI-14 | Manual | ✅ Pass (run 5) |
 | Showroom: scroll-story 3D presentation of the Neem Lounge Armchair (presentation only; links into the existing product page and Design Your Room) | TC-WEB-16, TC-UI-13 | Both | ✅ Pass (run 4) |
 
 ## E. Deployment

@@ -10,12 +10,12 @@ type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export function buttonClass(variant: BtnProps["variant"] = "primary", size: BtnProps["size"] = "md") {
   return cx(
-    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed",
+    "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed",
     size === "sm" && "px-3 py-1.5 text-sm",
     size === "md" && "px-5 py-2.5 text-sm",
     size === "lg" && "px-6 py-3 text-base",
     variant === "primary" && "bg-primary text-white hover:bg-primary-hover",
-    variant === "secondary" && "border border-primary text-primary hover:bg-surface-alt",
+    variant === "secondary" && "border border-primary/70 text-primary hover:border-primary hover:bg-primary/10",
     variant === "ghost" && "text-primary hover:bg-surface-alt",
     variant === "danger" && "border border-danger text-danger hover:bg-danger hover:text-white",
   );

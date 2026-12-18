@@ -4,6 +4,8 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChairFallback } from "./ChairFallback";
 import { beatAt } from "./story";
 
@@ -54,39 +56,33 @@ export function ShowroomStory() {
       .catch(() => {});
   }, []);
 
+  // GSAP ScrollTrigger turns the scroll through the story into 0..1 progress (scrub smooths it).
   useEffect(() => {
-    let raf = 0;
-    const read = () => {
-      raf = 0;
-      const el = outer.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const span = r.height - window.innerHeight;
-      const v = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-      progress.current = v;
-      setBeat(beatAt(v));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(read);
-    };
-    read();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
+    const el = outer.current;
+    if (!el) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const st = ScrollTrigger.create({
+      trigger: el,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (self) => {
+        progress.current = self.progress;
+        setBeat(beatAt(self.progress));
+      },
+    });
+    progress.current = st.progress;
+    setBeat(beatAt(st.progress));
+    return () => st.kill();
   }, []);
 
   const size = p ? `${p.lengthCm} × ${p.widthCm} × ${p.heightCm} cm` : "78 × 80 × 88 cm";
   const price = p ? inr(p.price) : null;
   const cta = (
     <div className="mt-7 flex flex-wrap items-center gap-3">
-      <Link href={`/products/${SLUG}`} className="rounded-full bg-[#F2A65A] px-6 py-3 text-sm font-semibold text-[#0B0C10] transition hover:bg-[#f6b878] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2A65A]">
+      <Link href={`/products/${SLUG}`} className="rounded-full bg-[#D4AB55] px-6 py-3 text-sm font-semibold text-[#2A1A11] transition hover:bg-[#E2C274] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AB55]">
         View the chair{price ? ` · ${price}` : ""}
       </Link>
-      <Link href="/design-room" className="rounded-full border border-white/20 px-5 py-3 text-sm font-medium text-white/85 transition hover:border-[#F2A65A] hover:text-white">
+      <Link href="/design-room" className="rounded-full border border-white/20 px-5 py-3 text-sm font-medium text-white/85 transition hover:border-[#D4AB55] hover:text-white">
         Try it in Design Your Room
       </Link>
     </div>
@@ -128,10 +124,10 @@ export function ShowroomStory() {
       title: "What it's made of",
       body: (
         <ul className="space-y-2">
-          <li><span className="text-[#F2A65A]">Frame</span> · {p?.material ?? "Mango wood"}, {(p?.finish ?? "Natural oil").toLowerCase()} finish</li>
-          <li><span className="text-[#F2A65A]">Back</span> · woven-back look</li>
-          <li><span className="text-[#F2A65A]">Seat</span> · cushion on wooden rails</li>
-          <li><span className="text-[#F2A65A]">Pillow</span> · loose back pillow</li>
+          <li><span className="text-[#D4AB55]">Frame</span> · {p?.material ?? "Mango wood"}, {(p?.finish ?? "Natural oil").toLowerCase()} finish</li>
+          <li><span className="text-[#D4AB55]">Back</span> · woven-back look</li>
+          <li><span className="text-[#D4AB55]">Seat</span> · cushion on wooden rails</li>
+          <li><span className="text-[#D4AB55]">Pillow</span> · loose back pillow</li>
           <li className="pt-1 text-xs text-white/45">Parts shown as modelled in our 3D view, for illustration.</li>
         </ul>
       ),
@@ -158,7 +154,7 @@ export function ShowroomStory() {
   const still = gl === false || reduced;
 
   return (
-    <div className="showroom-bleed font-body relative -my-8 ml-[calc(50%-50vw)] w-screen bg-[#0B0C10] text-white">
+    <div className="showroom-bleed font-body relative -my-8 ml-[calc(50%-50vw)] w-screen bg-[#2A1A11] text-white">
       <div ref={outer} className="relative">
         {/* sticky stage */}
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden" aria-hidden="true">
@@ -173,7 +169,7 @@ export function ShowroomStory() {
           {/* progress rail */}
           <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">
             {beats.map((_, i) => (
-              <span key={i} className={`h-1.5 rounded-full transition-all ${i === beat ? "w-8 bg-[#F2A65A]" : "w-3 bg-white/20"}`} />
+              <span key={i} className={`h-1.5 rounded-full transition-all ${i === beat ? "w-8 bg-[#D4AB55]" : "w-3 bg-white/20"}`} />
             ))}
           </div>
         </div>
@@ -187,11 +183,11 @@ export function ShowroomStory() {
               className={`flex min-h-[100svh] items-end px-5 pb-16 sm:px-10 md:pb-0 ${b.side === "center" ? "justify-center md:items-end md:pb-24" : `md:items-center ${b.side === "right" ? "md:justify-end" : "md:justify-start"}`}`}
             >
               <div
-                className={`max-w-md rounded-2xl border border-white/10 bg-[#0B0C10]/70 p-6 backdrop-blur-sm sm:p-8 md:bg-[#0B0C10]/40 ${b.side === "center" ? "text-center" : ""} ${
+                className={`max-w-md rounded-2xl border border-white/10 bg-[#2A1A11]/70 p-6 backdrop-blur-sm sm:p-8 md:bg-[#2A1A11]/40 ${b.side === "center" ? "text-center" : ""} ${
                   reduced ? "" : "transition-all duration-700 ease-out"
                 } ${i === beat ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
               >
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#F2A65A]">{b.kicker}</p>
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#D4AB55]">{b.kicker}</p>
                 {i === 0 ? (
                   <h1 className="font-display mt-3 text-4xl leading-tight sm:text-5xl">{b.title}</h1>
                 ) : (

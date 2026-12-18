@@ -1,38 +1,40 @@
 # Design tokens
 
-Theme idea (from 18 Dec): **premium dark showroom**. A quiet, high-end store where the wood glows against a near-black room, with one warm amber accent. It matches the Showroom page.
-Tokens become CSS variables in `frontend/src/app/globals.css` and Tailwind theme names, so a change here is a change everywhere (the admin portal included).
+Theme idea (from 18 Dec): **coffee, chocolate and gold**. A warm, high-end store in deep chocolate browns with burnished gold details, so the walnut, teak and sheesham in the product photos sit in the same palette.
+Tokens become CSS variables in `frontend/src/app/globals.css` and Tailwind theme names, so a change here is a change everywhere (the admin portal and Showroom included).
 
 ## Colour
 
 | Token | Hex | Use |
 |---|---|---|
-| `--color-bg` | `#0B0C10` | Page background |
-| `--color-surface` | `#121419` | Cards, forms, panels |
-| `--color-surface-alt` | `#191C23` | Image wells, table rows, inputs on panels |
-| `--color-ink` | `#EEECE7` | Headings and body text |
-| `--color-ink-muted` | `#9BA1AC` | Secondary text, labels |
-| `--color-border` | `#252932` | Hairline dividers, input borders |
-| `--color-primary` | `#F2A65A` | Amber: primary buttons, links, active states |
-| `--color-primary-hover` | `#F6B878` | Primary button hover |
-| `--color-on-primary` | `#0B0C10` | Text on amber |
-| `--color-accent` | `#F2A65A` | Focus ring, highlights |
-| `--color-sage` | `#A9BD98` | Room chips, Room Helper link |
-| `--color-success` | `#5FC68E` | Pincode serviceable, payment success |
-| `--color-warning` | `#E6B85C` | Low stock |
-| `--color-danger` | `#F07064` | Pincode not served, errors, payment failed |
+| `--color-bg` | `#2A1A11` | Page background (dark chocolate), with a soft gold glow top right |
+| `--color-surface` | `#352218` | Cards, forms, panels |
+| `--color-surface-alt` | `#402A1D` | Image wells, table rows, inputs |
+| `--color-ink` | `#F7EDDD` | Headings and body text (ivory) |
+| `--color-ink-muted` | `#CFB796` | Secondary text, labels (latte) |
+| `--color-border` | `#56392A` | Dividers, input borders |
+| `--color-primary` | `#CFA64E` | Gold: buttons (as a burnished gold gradient), links, prices, active states |
+| `--color-primary-hover` | `#E2C274` | Hover |
+| `--color-on-primary` | `#1C120B` | Text on gold |
+| `--color-accent` | `#D9B45F` | Eyebrow labels, hairlines, focus ring |
+| `--color-sage` | `#C2B48C` | Room chips |
+| `--color-success` | `#93C79C` | Pincode serviceable, payment success |
+| `--color-warning` | `#E6B65A` | Low stock |
+| `--color-danger` | `#EA8571` | Pincode not served, errors, payment failed |
 
-Contrast: ink on bg is about 17:1, dark text on amber about 9:1, muted on bg about 7:1 (all pass WCAG AA). Product photos and 3D scenes keep their own light room so the furniture reads true to colour.
+Contrast: ivory on chocolate is about 13:1, espresso text on gold about 8:1, latte on chocolate about 7:1 (all pass WCAG AA).
 
-Motion: pages rise in over 0.55 s, product cards lift with a slow image zoom on hover, the Showroom chair floats and leans to the pointer. Everything respects "reduce motion".
+Details: gold gradient buttons whose sheen slides on hover, gold hairlines under the header and above the footer, letter-spaced gold eyebrow labels, a double gold frame on the home hero, Roman numerals on the room cards.
 
-The earlier light theme (linen #FAF7F2, walnut #5B3A29, Fraunces headings) is kept in the backup tag `backup-furniture-portal-2026-12-18`.
+Motion: pages rise in over 0.7 s; home sections and product cards fade up as they scroll into view (Motion); the Showroom chair follows the scroll through GSAP ScrollTrigger; the gold words in the home heading shimmer slowly. Everything respects "reduce motion".
+
+The earlier light theme (linen #FAF7F2, walnut #5B3A29) is kept in the backup tag `backup-furniture-portal-2026-12-18`.
 
 ## Type
 
 | Token | Value | Use |
 |---|---|---|
-| `--font-display` | Space Grotesk, fallback system-ui | Logo, page titles, product names, headings |
+| `--font-display` | Cormorant Garamond (serif, 500 to 700, italic for accents), fallback Georgia | Logo, page titles, product names, headings |
 | `--font-body` | Inter, fallback system-ui | Everything else |
 | Scale | 12 / 14 / 16 / 18 / 20 / 24 / 30 / 36 / 48 px | `text-xs` to `text-5xl` |
 | Line height | 1.5 body, 1.2 headings | |

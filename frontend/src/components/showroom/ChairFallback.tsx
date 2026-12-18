@@ -3,7 +3,7 @@
 export function ChairFallback({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 320 300" role="img" aria-label="Neem Lounge Armchair, side view" className={className}>
-      <g fill="none" stroke="#F2A65A" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+      <g fill="none" stroke="#D4AB55" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M70 250 L95 150" />
         <path d="M230 250 L215 150" />
         <path d="M80 150 L240 150" />
