@@ -9,6 +9,7 @@
 | 3 | Live, rerun on request | 68 | 68 | 0 | 0 | 25 s |
 | 4a | Live, 18 Dec, before the showroom deploy | 68 | 67 | 1 | 0 | 24 s |
 | 4b | Live, 18 Dec, after the showroom deploy | 69 | 69 | 0 | 0 | 22 s |
+| 5 | Live, 18 Dec, after the coffee, chocolate and gold redesign | 69 | 69 | 0 | 0 | 44 s |
 
 Test data was removed after each run with `npm run eval:cleanup` (catalogue back to 34 products).
 
