@@ -7,7 +7,7 @@ Shoppers check delivery for their pincode, pick furniture, add assembly and pay 
 - **Classic design:** https://woodnest-classic.vercel.app (the earlier design, deployed from the git tag `backup-furniture-portal-2026-12-18` as a separate Vercel project; it uses the same backend and database as the live store and is not redeployed when `main` changes)
 - **API health:** https://woodnest-api.onrender.com/health (free Render server: the first request after a quiet spell can take about a minute)
 - **Repo:** https://github.com/bhavyabhandary-star/woodnest
-- **Evaluation pack:** [Eval/](Eval/README.md): feature checklist, 85 test cases, automated tests (`npm run eval`) and the latest [results](Eval/results.md)
+- **Evaluation pack:** [Eval/](Eval/README.md): feature checklist, 87 test cases, automated tests (`npm run eval`) and the latest [results](Eval/results.md)
 
 At a glance: 34 products across four rooms, 48 serviceable pincodes, simulated payment, AI Room Helper (RAG), a shop assistant chat, 3D product views, themed collections and a 3D scroll-story Showroom.
 
@@ -27,7 +27,7 @@ See [docs/](docs/README.md) for the PRD, [competitor analysis](docs/PRD/competit
 
 - Sign up, log in, log out. Roles (USER / ADMIN) stored in the database and checked on the server.
 - One login for everyone: an admin is sent straight to `/admin` after logging in. The shop's account menu has no Admin link, the same as real stores.
-- Catalogue from PostgreSQL with search and filters (room, category, material, price) and sorting. A page per room.
+- Catalogue from PostgreSQL with search (each word is matched separately across name, room, category, material, finish and description, so "study table" finds study desks) and filters (room, category, material, price) and sorting. A page per room.
 - Product page with length × width × height in cm, material, finish, stock, pincode check and delivery dates.
 - Cart saved per user in the database, with an assembly toggle per line (₹499 × quantity).
 - Checkout: the server re-checks the pincode, the cart and stock, prices everything from the database, saves the order with its delivery window (order date + 5 to + 10 days), then takes a test payment.

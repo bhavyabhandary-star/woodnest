@@ -8,7 +8,7 @@ Status as of 17 Dec 2026, after the run in [results.md](results.md). "Auto" mean
 |---|---|---|---|---|---|
 | FR01 | User registration / login | Users can register and authenticate | TC-AUTH-01…07 | Yes | ✅ Pass |
 | FR02 | Product catalogue | Products load from PostgreSQL | TC-CAT-01…03 | Yes | ✅ Pass |
-| FR03 | Search / filter | Search by name, room or category | TC-SRCH-01…06 | Yes | ✅ Pass |
+| FR03 | Search / filter | Search by name, room or category; each word is matched separately ("study table") | TC-SRCH-01…08 | Yes | ✅ Pass |
 | FR04 | Product details | Dimensions, material, finish and price | TC-PDP-01…02 | Yes | ✅ Pass |
 | FR05 | Shopping cart | Cart persists per user in database | TC-CART-01…06 | Yes | ✅ Pass |
 | FR06 | Checkout | Simulated payment and order creation | TC-CHK-01…05 | Yes | ✅ Pass |

@@ -2,7 +2,7 @@
 
 Auto tests live in [tests/](tests/) and run with `npm run eval` (see [README.md](README.md)). Each test name in the code starts with the ID below. Manual cases are clicked through on the live site before the demo.
 
-## Automated (69)
+## Automated (71)
 
 | ID | Area | Test | Type |
 |---|---|---|---|
@@ -23,6 +23,8 @@ Auto tests live in [tests/](tests/) and run with `npm run eval` (see [README.md]
 | TC-SRCH-04 | FR03 Search/filter | filter by price range and sort by price | API |
 | TC-SRCH-05 | FR03 Search/filter | search with no match returns an empty list, not an error | API |
 | TC-SRCH-06 | FR03 Search/filter | filter dropdown values come from the data | API |
+| TC-SRCH-07 | FR03 Search/filter | multi-word search matches each word ("study table" finds study desks) | API |
+| TC-SRCH-08 | FR03 Search/filter | "table" matches word starts only, not "adjustable" | API |
 | TC-PDP-01 | FR04 Product details | product details include size, material, finish and price | API |
 | TC-PDP-02 | FR04 Product details | unknown product gives 404 | API |
 | TC-PIN-01 | Pincode and delivery | serviceable pincode shows city and a 5 to 10 day window | API |
