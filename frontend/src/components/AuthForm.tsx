@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { api } from "@/lib/api";
+import type { User } from "@/lib/types";
 import { useAuth } from "./AuthProvider";
 import { Alert, Button, Card, Field, Input } from "./ui";
 
@@ -24,9 +25,12 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     setLoading(true);
     try {
       const body = mode === "login" ? { email: form.email, password: form.password } : form;
-      await api(`/auth/${mode}`, { method: "POST", body });
+      const res = await api<{ user: User }>(`/auth/${mode}`, { method: "POST", body });
       await refresh();
-      router.push(safeNext);
+      // One login for everyone: admins land in the admin area (or the admin page they were sent from),
+      // shoppers go back to where they were.
+      const isAdmin = res?.user?.role === "ADMIN";
+      router.push(isAdmin ? (safeNext.startsWith("/admin") ? safeNext : "/admin") : safeNext);
       router.refresh();
     } catch (err) {
       setError((err as Error).message);
