@@ -67,9 +67,6 @@ export function Header() {
                 <div className="absolute right-0 mt-2 w-48 overflow-hidden rounded-xl border border-line bg-surface text-sm shadow-pop" onClick={() => setMenu(false)}>
                   <Link href="/orders" className="block px-4 py-2.5 hover:bg-surface-alt">My orders</Link>
                   <Link href="/wishlist" className="block px-4 py-2.5 hover:bg-surface-alt">Wishlist</Link>
-                  {user.role === "ADMIN" && (
-                    <Link href="/admin" className="block px-4 py-2.5 hover:bg-surface-alt">Admin</Link>
-                  )}
                   <button
                     className="block w-full px-4 py-2.5 text-left hover:bg-surface-alt"
                     onClick={async () => {

@@ -23,7 +23,7 @@ Every reusable piece of UI, built once in `frontend/src/components/`. States in 
 
 | Component | Shows | States |
 |---|---|---|
-| `Header` | Logo, search box, Shop by room menu, Wishlist, Cart (count), Account menu | *logged out (Log in / Sign up), shopper, admin (Admin link)* |
+| `Header` | Logo, search box, Shop by room menu, Wishlist, Cart (count), Account menu | *logged out (Log in / Sign up), shopper, admin (no Admin link: admins are sent to /admin at login)* |
 | `Footer` | About, delivery and returns policy, contact | - |
 | `ProductCard` | Image, name, room chip, L x W x H cm, material, price, heart | *hover lift, out of stock (greyed, no Add)* |
 | `ProductGrid` | Responsive grid of cards | *loading (skeletons), empty* |
