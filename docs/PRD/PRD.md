@@ -60,7 +60,7 @@ Mermaid source: [07-user-and-admin-flow.md](../Flow_Diagrams/07-user-and-admin-f
 |---|---|---|---|
 | FR01 | Registration and login | A new shopper can register and log in; a wrong password is rejected. Passwords are bcrypt-hashed; the session is a JWT in an httpOnly cookie | Done |
 | FR02 | Catalogue from the database | Products load from PostgreSQL, not hard-coded UI data | Done |
-| FR03 | Search and filter | Search by name; filter by room, category, material, price and collection; sort | Done |
+| FR03 | Search and filter | Search by name, room, category, material or description, each word matched separately ("study table" finds study desks); filter by room, category, material, price and collection; sort | Done |
 | FR04 | Product details | Page shows L × W × H in cm, material, finish, price, stock, photos and a 3D view | Done |
 | FR05 | Shopping cart | Cart is stored in the database per user and survives logout and login | Done |
 | FR06 | Checkout | Server re-checks pincode, cart and stock, prices from the database, saves the order, then takes a simulated payment | Done |

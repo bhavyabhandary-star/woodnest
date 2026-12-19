@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { HttpError } from "../lib/errors.js";
+import { matchesSearch, searchWhere } from "../lib/search.js";
 import { COLLECTIONS, collectionKeys, collectionsOf } from "../lib/collections.js";
 
 export const productsRouter = Router();
@@ -25,12 +26,9 @@ productsRouter.get("/", async (req, res) => {
   const q = listQuery.parse(req.query);
   const where: Prisma.ProductWhereInput = { isActive: true };
   if (q.q) {
-    where.OR = [
-      { name: { contains: q.q, mode: "insensitive" } },
-      { category: { contains: q.q, mode: "insensitive" } },
-      { material: { contains: q.q, mode: "insensitive" } },
-      { description: { contains: q.q, mode: "insensitive" } },
-    ];
+    // Each word must match some field (see lib/search.ts), so "study table" works.
+    const words = searchWhere(q.q);
+    if (words.length) where.AND = words;
   }
   if (q.collection) where.slug = { in: COLLECTIONS[q.collection]?.slugs ?? [] };
   if (q.room) where.room = q.room;
@@ -48,7 +46,8 @@ productsRouter.get("/", async (req, res) => {
           ? { name: "asc" }
           : { createdAt: "desc" };
 
-  const products = await prisma.product.findMany({ where, orderBy });
+  const found = await prisma.product.findMany({ where, orderBy });
+  const products = q.q ? found.filter((p) => matchesSearch(p, q.q!)) : found;
   res.json({ products });
 });
 

@@ -39,6 +39,10 @@ Afterwards the test pincode, test accounts, the test order and the test product 
 
 Admins now land on /admin after login and the shop's account menu no longer has an Admin link. This was a frontend-only change (`AuthForm.tsx`, `Header.tsx`), so the API did not change and the 69 automated tests are unaffected. Type check, lint and `next build` passed, and Vercel deployed it to the live site. TC-UI-15 and TC-UI-16 were added for it and are to be clicked through on the live site before the demo.
 
+## 19 Dec 2026: multi-word search fix
+
+Searching "study table" returned nothing, because search matched the whole phrase against one field at a time and the room was not searched at all. No product has the exact text "study table" (study pieces are called desks). Search now splits the query into words and every word must match somewhere: name, category, material, finish, description or room. "table" also finds desks, and words match from the start of a word, so "table" no longer picks up the "adjustable" chair. TC-SRCH-07 and TC-SRCH-08 were added, making 71 automated tests. Backend type check passed; the new tests are to be run against the live site after Render deploys.
+
 ## Bugs found
 
 **18 Dec (run 4a):** TC-PIN-03 failed because its sample "real but unserved" pincode, 560999, is not a real pincode. Once the India Post lookup answered, the app correctly called it invalid. The app was right and the test was wrong, so the test now uses 792001 (Lohit, Arunachal Pradesh), a real pincode we don't serve. After the deploy, TC-WEB-16 (/showroom loads) was added and TC-UI-13 (showroom scroll story) was checked in the browser on the live site, with no console errors.

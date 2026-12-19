@@ -101,6 +101,17 @@ test("TC-SRCH-05 search with no match returns an empty list, not an error", asyn
   assert.equal(r.status, 200);
   assert.equal(r.data.products.length, 0);
 });
+test("TC-SRCH-07 multi-word search matches each word, so 'study table' finds study desks", async () => {
+  const r = await guest.get("/api/products?q=study%20table");
+  assert.equal(r.status, 200);
+  assert.ok(r.data.products.some((p) => p.slug === "lekhan-study-desk"));
+  assert.ok(r.data.products.every((p) => p.room === "STUDY"));
+});
+test("TC-SRCH-08 search words match whole word starts, so 'table' does not return the 'adjustable' chair", async () => {
+  const r = await guest.get("/api/products?q=table");
+  assert.ok(r.data.products.some((p) => p.slug === "kaveri-coffee-table"));
+  assert.ok(!r.data.products.some((p) => p.slug === "dhyan-ergonomic-chair"));
+});
 test("TC-SRCH-06 filter dropdown values come from the data", async () => {
   const r = await guest.get("/api/products/facets");
   assert.ok(r.data.categories.includes("Sofa"));
