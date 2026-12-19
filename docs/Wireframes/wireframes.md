@@ -120,5 +120,6 @@ Order detail adds the OrderTimeline, items, address, and (if delivered, within 3
 +--------------+---------------------------------------------------------+
 ```
 Product form: name, slug (auto), room, category, L/W/H cm, material, finish, price, stock, image URL, description, active; preview card on the right.
+Reached by logging in at /login with an admin account: admins are sent here straight after login (no Admin link in the shop menu).
 Pincodes: table with code, city, state, Active toggle, and an Add row.
 Orders: all orders, filter by status, change status.

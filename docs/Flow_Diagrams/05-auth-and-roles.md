@@ -50,4 +50,5 @@ flowchart TD
 - The login token sits in an httpOnly cookie, so JavaScript in the page cannot read or steal it.
 - The role is checked on the server for every admin call. Hiding admin buttons in the UI is only for looks; the 403 from the server is the real protection.
 - The cart and order queries always include the logged-in user's id, so one shopper can never load another shopper's data.
+- After login the browser reads the role from the login reply: an admin is sent to `/admin` (or the admin page they were sent from), and a shopper goes back to the page they came from (`?next=`). The shop's menu has no Admin link ([frontend/src/components/AuthForm.tsx](../../frontend/src/components/AuthForm.tsx)).
 - Logging out clears the cookie (`POST /api/auth/logout`).

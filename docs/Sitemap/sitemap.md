@@ -1,7 +1,7 @@
 # Site map
 
 Access: **Public** anyone, **Shopper** logged in, **Admin** logged in with role ADMIN.
-A logged-out visitor opening a Shopper page is sent to `/login?next=<page>`. A shopper opening `/admin` gets "Admins only" (checked on the server too).
+A logged-out visitor opening a Shopper page is sent to `/login?next=<page>`. A shopper opening `/admin` gets "Admins only" (checked on the server too). An admin is sent to `/admin` right after logging in; the shop menu has no Admin link.
 
 ```mermaid
 flowchart TD

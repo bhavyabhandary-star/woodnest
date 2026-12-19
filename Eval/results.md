@@ -35,6 +35,10 @@ Run by Claude Code in a real browser. The cases that need a login ran on my PC a
 
 Afterwards the test pincode, test accounts, the test order and the test product were removed, and stock was put back. Catalogue is 34 products, with 48 active pincodes.
 
+## 19 Dec 2026: admin login change
+
+Admins now land on /admin after login and the shop's account menu no longer has an Admin link. This was a frontend-only change (`AuthForm.tsx`, `Header.tsx`), so the API did not change and the 69 automated tests are unaffected. Type check, lint and `next build` passed, and Vercel deployed it to the live site. TC-UI-15 and TC-UI-16 were added for it and are to be clicked through on the live site before the demo.
+
 ## Bugs found
 
 **18 Dec (run 4a):** TC-PIN-03 failed because its sample "real but unserved" pincode, 560999, is not a real pincode. Once the India Post lookup answered, the app correctly called it invalid. The app was right and the test was wrong, so the test now uses 792001 (Lohit, Arunachal Pradesh), a real pincode we don't serve. After the deploy, TC-WEB-16 (/showroom loads) was added and TC-UI-13 (showroom scroll story) was checked in the browser on the live site, with no console errors.

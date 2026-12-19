@@ -52,9 +52,9 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-    ALOG(["Admin opens /admin and logs in"]) --> ROLE{"Role is ADMIN?<br/>(checked on the server)"}
+    ALOG(["Admin logs in at /login<br/>(same login as shoppers)"]) --> ROLE{"Role is ADMIN?<br/>(checked on the server)"}
     ROLE -->|"no"| DENY["403 Admins only"]
-    ROLE -->|"yes"| DASH["Admin dashboard<br/>store stats"]
+    ROLE -->|"yes: sent straight to /admin"| DASH["Admin dashboard<br/>store stats"]
     DASH --> APROD["Products<br/>add / edit with live preview, hide"]
     DASH --> APIN["Serviceable pincodes<br/>add, pause, resume"]
     DASH --> AORD["Orders<br/>all shoppers' orders"]
@@ -78,6 +78,8 @@ flowchart TB
 ```
 
 **How the two sides connect**
+
+- There is one login page for everyone. After login, an admin goes straight to `/admin`; a shopper goes back to the page they came from. The shop's menu has no Admin link.
 
 - A product the admin adds or edits shows in the store straight away; hiding it removes it from the shop.
 - The admin's serviceable pincode list is what the product-page pincode check and the server-side checkout check use.

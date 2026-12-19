@@ -82,7 +82,7 @@ Mermaid source: [07-user-and-admin-flow.md](../Flow_Diagrams/07-user-and-admin-f
 
 | ID | Extension | What was built | Status |
 |---|---|---|---|
-| FR09 | Roles and private pages | `requireAuth` and `requireAdmin` on the server; cart, checkout, orders and wishlist need login; admin APIs return 403 to shoppers | Done |
+| FR09 | Roles and private pages | `requireAuth` and `requireAdmin` on the server; cart, checkout, orders and wishlist need login; admin APIs return 403 to shoppers. One login for everyone: admins land on `/admin` after login, and the shop menu has no Admin link (19 Dec) | Done |
 | FR10 | Shop by room | A page per room with material and price filters | Done |
 | FR11 | 30-day returns | Delivered orders show "Request a return" for 30 days; admin approves (refund marked, stock restored) or rejects | Done |
 | FR12 | AI Room Helper (RAG) | Room type, size in cm, style and budget. Server filters in-stock products that fit the room and budget, ranks them with Voyage embeddings in pgvector (keyword fallback), and returns 3 to 4 picks with a server-computed total and share of floor. On live, picks are explained from product data and labelled so | Done |
